@@ -4,27 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZHUO 拙 — Early-stage design and structural logic for mass timber</title>
-<style>@font-face{font-family:"Zhuo Sans";font-weight:300;font-display:swap;src:url("assets/fonts/barlow-latin-300-normal.woff2") format("woff2")}@font-face{font-family:"Zhuo Sans";font-weight:400;font-display:swap;src:url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"Zhuo Sans";font-weight:600;font-display:swap;src:url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2")}
-  :root { --ink:#161616; --soft:#6b6b6b; --line:#dcdcd8; --bg:#fff; }
+<!-- 首页模板（2026-12-05）。build.py 把 @font-face{font-family:"Zhuo Sans";font-weight:300;font-display:swap;src:url("assets/fonts/barlow-latin-300-normal.woff2") format("woff2")}@font-face{font-family:"Zhuo Sans";font-weight:400;font-display:swap;src:url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"Zhuo Sans";font-weight:600;font-display:swap;src:url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2")}       <a class="case" href="studies/timber-tower/index.html"><div class="pic"><img src="studies/timber-tower/card.webp" alt="Hochsitz" loading="lazy"></div><h3>Hochsitz</h3><p class="q">How far can one bolt through several layers carry a timber tower?</p><p class="by">Original design: Tobias Möndel</p></a>
+      <a class="case" href="studies/kawasaki/index.html"><div class="pic"><img src="studies/kawasaki/card.webp" alt="House in Kawasaki" loading="lazy"></div><h3>House in Kawasaki</h3><p class="q">How does a house become a bridge across a slope?</p><p class="by">Original design: Go Hasegawa, with Taiki Yoshino</p></a>
+      <a class="case" href="studies/haus-gables/index.html"><div class="pic"><img src="studies/haus-gables/card.webp" alt="Haus Gables" loading="lazy"></div><h3>Haus Gables</h3><p class="q">Can a folded CLT roof be cut into panels a truck can carry?</p><p class="by">Original design: Jennifer Bonner (MALL)</p></a>
+  换成内容；案例卡片按 项目\*\project.json 的 order 和 featured 生成。 -->
+<style>
+  @font-face{font-family:"Zhuo Sans";font-weight:300;font-display:swap;src:url("assets/fonts/barlow-latin-300-normal.woff2") format("woff2")}@font-face{font-family:"Zhuo Sans";font-weight:400;font-display:swap;src:url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"Zhuo Sans";font-weight:600;font-display:swap;src:url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2")}
+  :root { --ink:#18181A; --soft:#66666B; --line:#D4D4D6; --bg:#FBFBFA; --card:#F2F2EF; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { background:var(--bg); color:var(--ink); font-family:"Zhuo Sans","Bahnschrift","DIN Alternate","Segoe UI","Microsoft YaHei UI",sans-serif; font-weight:300; font-size:18px; line-height:1.55; }
+  body { background:var(--bg); color:var(--ink); font-family:"Zhuo Sans","Bahnschrift","DIN Alternate","Segoe UI",sans-serif; font-weight:300; font-size:18px; line-height:1.55; }
   a { color:inherit; }
-  .cover { min-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:48px 24px; }
-  .cover h1 { font-weight:400; font-size:clamp(38px,8vw,55px); letter-spacing:.4em; padding-left:.4em; }
+  .cover { min-height:62vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:56px 24px 40px; }
+  .cover h1 { font-weight:300; font-size:clamp(38px,8vw,55px); letter-spacing:.4em; padding-left:.4em; }
   .cover .zh { font-family:"FangSong","STFangsong",serif; font-size:clamp(34px,7vw,45px); margin-top:6px; }
-  .cover .line { font-size:clamp(20px,3vw,24px); max-width:36em; margin-top:56px; }
+  .cover .line { font-size:clamp(20px,3vw,24px); max-width:36em; margin-top:44px; }
   .cover .sub { color:var(--soft); max-width:34em; margin-top:12px; }
-  nav { margin-top:48px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 32px; font-size:15px; }
+  nav { margin-top:36px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 32px; font-size:15px; }
   nav a { text-decoration:none; border-bottom:1px solid var(--line); }
-  section { max-width:860px; margin:0 auto; padding:64px 24px; border-top:1px solid var(--line); display:grid; grid-template-columns:180px 1fr; gap:24px 40px; }
+  section { max-width:1080px; margin:0 auto; padding:56px 24px; border-top:1px solid var(--line); display:grid; grid-template-columns:180px 1fr; gap:24px 40px; }
   h2 { font-weight:400; font-size:15px; letter-spacing:.18em; text-transform:uppercase; }
   h3 { font-weight:400; font-size:21px; }
-  .item + .item { margin-top:32px; }
-  .soft { color:var(--soft); }
-  .small { font-size:15px; }
-  footer { max-width:860px; margin:0 auto; padding:32px 24px 56px; border-top:1px solid var(--line); color:var(--soft); font-size:13px; }
-  @media (max-width:640px) { section { grid-template-columns:1fr; padding:48px 24px; } }
+  .soft { color:var(--soft); } .small { font-size:15px; }
+  .item + .item { margin-top:28px; }
+  #cases { border-top:0; padding-top:8px; display:block; }
+  #cases > h2 { margin-bottom:28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:40px 28px; }
+  .case { display:block; text-decoration:none; }
+  .case .pic { aspect-ratio:4/3; background:var(--card); overflow:hidden; }
+  .case img { width:100%; height:100%; object-fit:contain; display:block; transition:transform .4s; }
+  .case:hover img { transform:scale(1.03); }
+  .case h3 { margin-top:14px; font-size:19px; }
+  .case .q { margin-top:4px; font-size:16px; line-height:1.45; }
+  .case .by { margin-top:6px; font-size:13px; color:var(--soft); }
+  .case:hover h3 { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+  .note { margin-top:28px; font-size:14px; color:var(--soft); }
+  .more { margin-top:24px; font-size:15px; }
+  .roles { list-style:none; margin-top:10px; }
+  .roles li { display:grid; grid-template-columns:160px 1fr; gap:12px; padding:8px 0; border-top:1px solid var(--line); font-size:16px; }
+  .roles li b { font-weight:400; }
+  footer { max-width:1080px; margin:0 auto; padding:32px 24px 56px; border-top:1px solid var(--line); color:var(--soft); font-size:13px; }
+  @media (max-width:720px) { section { grid-template-columns:1fr; padding:44px 20px; } #cases { padding-top:0; } .roles li { grid-template-columns:1fr; gap:0; } }
 </style>
 </head>
 <body>
@@ -33,56 +53,46 @@
   <h1>ZHUO</h1>
   <div class="zh" lang="zh">拙</div>
   <p class="line">Early-stage design and structural logic consultancy for mass timber.</p>
-  <p class="sub">I help design teams treat architecture and structure as one problem, so a design can be fabricated from the start.</p>
+  <p class="sub">Before a scheme is fixed, we help architects get mass timber right: structurally sound, buildable, and ready to assemble.</p>
   <nav>
+    <a href="#cases">Case studies</a>
     <a href="#services">Services</a>
-    <a href="#studies">Studies</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
+
+<section id="cases">
+  <h2>Case studies</h2>
+  <div>
+    <div class="grid">
+      <a class="case" href="studies/timber-tower/index.html"><div class="pic"><img src="studies/timber-tower/card.webp" alt="Hochsitz" loading="lazy"></div><h3>Hochsitz</h3><p class="q">How far can one bolt through several layers carry a timber tower?</p><p class="by">Original design: Tobias Möndel</p></a>
+      <a class="case" href="studies/kawasaki/index.html"><div class="pic"><img src="studies/kawasaki/card.webp" alt="House in Kawasaki" loading="lazy"></div><h3>House in Kawasaki</h3><p class="q">How does a house become a bridge across a slope?</p><p class="by">Original design: Go Hasegawa, with Taiki Yoshino</p></a>
+      <a class="case" href="studies/haus-gables/index.html"><div class="pic"><img src="studies/haus-gables/card.webp" alt="Haus Gables" loading="lazy"></div><h3>Haus Gables</h3><p class="q">Can a folded CLT roof be cut into panels a truck can carry?</p><p class="by">Original design: Jennifer Bonner (MALL)</p></a>
+
+    </div>
+
+    <p class="note">Independent studies of built work, using our own models and drawings. We were not part of the original project teams.</p>
+  </div>
+</section>
 
 <section id="services">
   <h2>Services</h2>
   <div>
     <div class="item">
       <h3>Structural logic review</h3>
-      <p class="soft">Is the load path clear, and does it hold together? Early-stage review of a scheme before it is fixed.</p>
+      <p class="soft">Is the load path clear, and can it be made and assembled? A review of the scheme before it is fixed.</p>
+      <p class="small soft" style="margin-top:6px">Delivered as Grasshopper tools, drawings and web pages.</p>
     </div>
     <div class="item">
-      <h3>Parametric tools</h3>
-      <p class="soft">Rhino and Grasshopper models and small custom tools built for a project.</p>
+      <h3>Who does what</h3>
+      <ul class="roles">
+        <li><b>Architect</b><span class="soft">keeps the design lead</span></li>
+        <li><b>ZHUO team</b><span class="soft">system, grid, joint principles and buildability at early stage</span></li>
+        <li><b>Structural engineer</b><span class="soft">code design and sign-off</span></li>
+      </ul>
     </div>
-    <div class="item">
-      <h3>Visualisation</h3>
-      <p class="soft">Analysis results turned into drawings and web pages that a design team can read.</p>
-    </div>
-    <p class="item small">I work as a design consultant, not as the designer. The design stays with your team.</p>
-  </div>
-</section>
-
-<section id="studies">
-  <h2>Studies</h2>
-  <div>
-    <div class="item">
-      <h3>House in Kawasaki</h3>
-      <p class="small">Original design: Go Hasegawa, with Taiki Yoshino</p>
-      <p class="soft">A house designed the way a bridge is built: trusses carry it over a slope, and their logic arranges members and space.</p>
-      <p class="small"><a href="studies/kawasaki/index.html">View the study</a></p>
-    </div>
-    <div class="item">
-      <h3>Haus Gables</h3>
-      <p class="small">Original design: Jennifer Bonner (MALL)</p>
-      <p class="soft">A house planned from its roof: a folded CLT shell sets the rooms below, and is cut into panels that can be made, trucked and assembled.</p>
-      <p class="small"><a href="studies/haus-gables/index.html">View the study</a></p>
-    </div>
-    <div class="item">
-      <h3>Hochsitz</h3>
-      <p class="small">Original design: Hochsitz by Tobias Möndel (2026); structure as modified in this study</p>
-      <p class="soft">A small timber lookout tower held up by braces and four timber struts, joined by single bolts through the layers, standing on screw piles to be proven by a pull test.</p>
-      <p class="small"><a href="studies/timber-tower/index.html">View the study</a></p>
-    </div>
-    <p class="item small soft">Independent studies of built work, using my own models and drawings. I was not part of the original project teams.</p>
+    <p class="item small">Sometimes the useful answer is that timber is not right here.</p>
   </div>
 </section>
 
@@ -90,16 +100,16 @@
   <h2>About</h2>
   <div>
     <p>Trained in architecture, with a master’s degree in architectural engineering. About ten years with international design practices, including CallisonRTKL and Cannon Design, on large commercial projects.</p>
-    <p class="item">Based in New Zealand. My interest is in plain, quiet buildings in timber, where order comes from the structure.</p>
+    <p class="item">Based in New Zealand. I prefer to take things away: timber buildings where order comes from the structure.</p>
   </div>
 </section>
 
 <section id="contact">
   <h2>Contact</h2>
   <div>
-    <p><a href="mailto:press@zhuo.nz">press@zhuo.nz</a></p>
+    <p><a href="mailto:williamzhangdg@gmail.com">williamzhangdg@gmail.com</a></p>
     <p class="soft">English or Chinese.</p>
-    <p class="item small soft">Scope: advice at concept and early design stage only. I am not a registered architect or engineer in New Zealand and do not sign off designs; final structural design rests with a qualified engineer.</p>
+    <p class="item small soft">Scope: advice at concept and early design stage only. ZHUO does not sign off designs. Final structural design rests with a qualified engineer.</p>
   </div>
 </section>
 

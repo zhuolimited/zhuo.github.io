@@ -158,12 +158,12 @@ svg text[fill="#2E9BD0"]{fill:var(--text)}
 body[data-take="assembly"] #stage{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 90%,transparent 100%),linear-gradient(to bottom,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 90%,transparent 100%),linear-gradient(to bottom,#000 88%,transparent 100%);mask-composite:intersect}
 }
 /* 振动、屈曲页现在也有四个视角（2026-12-03） */
-</style><style>.ov-img img{filter:none!important}.ov-img img.cv-d{display:none}.dark .ov-img img.cv-l,:root[data-theme="dark"] .ov-img img.cv-l{display:none}.dark .ov-img img.cv-d,:root[data-theme="dark"] .ov-img img.cv-d{display:block}</style></head>
+.ov-img img{filter:none!important}.ov-img img.cv-d{display:none}.dark .ov-img img.cv-l,:root[data-theme="dark"] .ov-img img.cv-l{display:none}.dark .ov-img img.cv-d,:root[data-theme="dark"] .ov-img img.cv-d{display:block}</style></head>
 <body>
 <nav id="nav" aria-label="Pages"></nav>
 <main>
   <section id="frame">
-    <header id="head"><div><h1>Haus Gables</h1><p id="sub">Original design: Jennifer Bonner (MALL) · Independent study with my own model, not the original engineering</p></div><div id="kind"></div></header>
+    <header id="head"><div><h1>Haus Gables</h1><p id="sub">Original design: Jennifer Bonner (MALL) · Independent study with our own model, not the original engineering</p></div><div id="kind"></div></header>
     <div id="stage"></div>
     <aside id="info"></aside>
     <footer id="foot">Preliminary analysis for design exploration only. Not for construction. To be verified by a qualified structural engineer.</footer>
@@ -673,7 +673,7 @@ function renderOptimization(){
 }
 
 function renderOverview(){
-  $('stage').innerHTML="<div class=\"ov-img\"><img class=\"cv-l\" src=\"cover-light.webp\" alt=\"Section through the house, from my own model\"><img class=\"cv-d\" src=\"cover-dark.webp\" alt=\"Section through the CLT shell, from my own model\"></div>";
+  $('stage').innerHTML="<div class=\"ov-img\"><img class=\"cv-l\" src=\"cover-light.webp\" alt=\"Section through the house, from our own model\"><img class=\"cv-d\" src=\"cover-dark.webp\" alt=\"Section through the CLT shell, from our own model\"></div>";
   $('info').innerHTML="<p class=\"ov-head\">A house planned from its roof: a folded CLT shell sets the rooms below, and is cut into panels that can be made, trucked and assembled.</p><dl class=\"ov-facts\"><dt>Location</dt><dd>Atlanta, GA, USA</dd></dl><div class=\"ov-sec\"><h3>About the original</h3><p><a href=\"https://archdaily.com/916457/haus-gables-mall\" target=\"_blank\" rel=\"noopener\">ArchDaily ↗</a></p><p><a href=\"https://www.dezeen.com/2019/05/20/haus-gables-jennifer-bonners-mall-atlanta/\" target=\"_blank\" rel=\"noopener\">Dezeen ↗</a></p></div><div class=\"ov-sec\"><h3>Assumed</h3><p>Thickness, loads, strengths and connections. Shear capacity of walls, floor and roof is a placeholder.</p></div><div class=\"ov-sec\"><h3>Not checked</h3><p>Vibration, rolling shear, snow, earthquake and fire.</p></div>";
   $('info').scrollTop=0;$('bar').innerHTML='';
 }
