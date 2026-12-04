@@ -1,0 +1,99 @@
+﻿id,role,section,length_m,utilization_pct,governing_check,combination,N_envelope_kN,M_envelope_kNm
+B55,beam floor long,GL24h_200x300,1.57,88,bending + tension,ULS_WYp,-11.3,35.2
+B38,beam floor sec,GL24h_200x300,1.57,75,compression,ULS_WYn,-17.3,25.6
+B39,beam floor sec,GL24h_200x300,1.57,74,compression,ULS_WYp,-18.9,24.4
+B67,beam floor long,GL24h_200x300,1.57,73,bending + tension,ULS_WYp,-11.6,26.5
+B37,beam floor long,GL24h_200x300,0.88,72,bending + tension,ULS_WYn,-11.5,29.9
+C25,post,GL24h_250x250,1.07,71,compression,ULS_WYn,-46.5,26.6
+C21,post,GL24h_250x250,1.07,65,compression,ULS_WYn,-51.6,20.2
+C16,post,GL24h_250x250,3.01,61,compression,ULS_WYp,-147.2,15.0
+B42,beam roof joist,GL24h_200x300,3.14,61,compression,ULS_WYp,5.5,23.8
+B23,beam floor long,GL24h_200x300,0.92,60,compression,ULS_WYp,-28.5,18.4
+C13,post,GL24h_250x250,3.01,60,compression,ULS_WYn,-130.4,16.0
+C18,post,GL24h_250x250,3.01,60,compression,ULS_WYp,-12.5,22.2
+C24,ground post,S355_HEA200,0.73,58,von Mises,ULS_WYp,-155.6,22.9
+C22,ground post,S355_HEA200,0.73,57,von Mises,ULS_WYn,-121.5,23.5
+B13,beam floor long,GL24h_200x300,1.42,55,compression,ULS_WYn,-11.1,14.5
+B26,beam floor long,GL24h_200x300,1.42,55,compression,ULS_WYp,-11.6,14.8
+C23,post,GL24h_250x250,1.07,55,compression,ULS_WYp,-103.6,13.4
+B31,beam floor long,GL24h_200x300,2.86,54,compression,ULS_QF_WYp,-24.7,21.9
+C15,ground post,S355_HEA200,0.69,54,von Mises,ULS_WYp,-214.4,19.2
+C14,ground post,S355_HEA200,0.69,53,von Mises,ULS_WYn,-195.9,19.4
+B17,beam floor long,GL24h_200x300,2.69,52,compression,ULS_WYn,-34.0,14.3
+B19,beam floor long,GL24h_200x300,2.86,50,compression,ULS_QF_WYn,-22.1,20.1
+C8,upper post,GL24h_250x250,4.56,48,buckling,ULS_WYp,-33.8,18.0
+B56,beam floor long,GL24h_200x300,1.57,47,compression,ULS_WYp,-12.3,13.9
+B32,beam floor long,GL24h_200x300,2.86,46,compression,ULS_QF_WYp,-14.7,20.5
+B64,beam floor long,GL24h_200x300,2.20,46,compression,ULS_QF_WYp,-20.2,16.8
+B40,beam floor long,GL24h_200x300,0.88,44,compression,ULS_WYn,-5.3,13.9
+B1,beam roof joist,GL24h_200x300,3.14,43,compression,ULS_WYp,-3.4,14.7
+B21,beam floor long,GL24h_200x300,2.86,43,bending + tension,ULS_QF_WYn,-13.1,18.4
+B45,beam floor long,GL24h_200x300,2.69,42,bending + tension,ULS_WYn,-5.5,10.9
+B4,beam floor long,GL24h_200x300,1.58,41,bending + tension,ULS_WYp,-2.6,12.1
+B29,beam floor long,GL24h_200x300,1.77,41,compression,ULS_WYp,-28.5,12.0
+B68,beam floor long,S355_HEA200,1.57,41,von Mises,ULS_WYn,-40.6,40.3
+B16,beam floor long,GL24h_200x300,2.69,40,compression,ULS_QF_WXp,-25.0,14.7
+B28,beam floor long,GL24h_200x300,1.09,40,compression,ULS_WYp,28.1,10.5
+B35,beam roof joist,GL24h_200x300,5.52,40,bending + tension,ULS_WYn,35.6,10.4
+B50,beam floor long,GL24h_200x300,2.69,39,bending + tension,ULS_WYp,5.1,9.8
+B30,beam floor long,GL24h_200x300,0.53,38,compression,ULS_QF_WYp,-20.2,13.8
+B34,beam roof joist,GL24h_200x300,5.65,38,compression,ULS_WYn,26.0,10.4
+B36,beam floor long,GL24h_200x300,1.80,38,compression,ULS_QF_WXn,-5.7,14.0
+B2,beam floor long,GL24h_200x300,0.82,37,bending + tension,ULS_WYn,-5.9,11.1
+B63,beam floor long,GL24h_200x300,2.17,37,bending + tension,ULS_WXp,-7.7,14.5
+B8,beam floor long,GL24h_200x300,1.57,36,compression,ULS_WYp,3.5,9.4
+C7,upper post,GL24h_250x250,4.58,36,buckling,ULS_WYp,-44.9,12.5
+B54,beam floor long,GL24h_200x300,0.69,36,bending + tension,ULS_WYn,-10.1,16.0
+B60,beam roof joist,GL24h_200x300,3.14,36,compression,ULS_WYp,-2.0,13.0
+B41,beam floor long,GL24h_200x300,1.80,35,bending + tension,ULS_WXn,-6.3,11.5
+B7,beam floor long,GL24h_200x300,1.57,34,compression,ULS_WYn,3.7,9.0
+B9,beam floor long,GL24h_200x300,1.57,34,bending + tension,ULS_WYp,-5.7,14.1
+B18,beam floor long,GL24h_200x300,2.96,34,compression,ULS_WYn,26.4,8.4
+B24,beam floor long,GL24h_200x300,2.79,34,compression,ULS_WYp,-2.5,11.9
+B0,beam floor long,GL24h_200x300,3.14,33,compression,ULS_WYp,-1.2,9.7
+C4,upper post,GL24h_250x250,4.56,33,buckling,ULS_WYp,-28.5,12.6
+B62,beam roof joist,GL24h_200x300,5.52,33,bending + tension,ULS_WYn,32.2,10.6
+C3,upper post,GL24h_250x250,4.56,31,bending + tension,ULS_WYp,-17.5,12.3
+B22,beam roof joist,GL24h_200x300,5.65,31,buckling,ULS_WYp,23.4,10.6
+B49,beam floor long,GL24h_200x300,1.09,31,bending + tension,ULS_WYp,9.5,7.7
+C26,post,S355_HEA120,2.04,31,von Mises,ULS_WYp,-7.5,4.0
+B48,beam floor long,GL24h_200x300,2.69,29,compression,ULS_QF_WYp,-4.8,10.0
+B69,beam floor long,S355_HEA200,1.57,28,von Mises,ULS_WYp,-33.3,28.1
+B11,beam floor long,GL24h_200x300,0.88,27,bending + tension,ULS_WYn,-6.4,12.4
+B15,beam floor long,GL24h_200x300,2.83,27,bending + tension,ULS_WYn,1.9,10.2
+C10,post,GL24h_250x250,3.68,27,bending + tension,ULS_WYp,16.6,10.2
+B46,beam floor long,GL24h_200x300,1.09,27,bending + tension,ULS_WYn,5.4,8.2
+C9,upper post,GL24h_250x250,4.72,26,buckling,ULS_WYp,-38.0,8.1
+B25,beam floor long,GL24h_200x300,1.42,26,compression,ULS_WYp,-5.4,6.7
+B14,beam floor long,GL24h_200x300,1.42,25,compression,ULS_WYn_Gfav,-5.1,6.5
+C12,post,GL24h_250x250,3.01,25,bending + tension,ULS_WYp,13.6,7.7
+B12,beam floor long,GL24h_200x300,1.77,24,compression,ULS_QF_WXp,-3.4,8.6
+C5,post,GL24h_250x250,3.01,24,bending + tension,ULS_WYn,13.6,7.4
+B52,beam floor long,GL24h_200x300,2.15,24,bending + tension,ULS_QF_WYp,2.2,8.0
+C19,post,GL24h_250x250,3.68,24,bending + tension,ULS_WYp,29.5,8.4
+B6,beam floor long,GL24h_200x300,2.17,23,compression,ULS_WYp,-19.3,10.3
+C2,post,GL24h_250x250,3.68,23,bending + tension,ULS_WYn,14.6,8.6
+C17,post,GL24h_250x250,3.01,23,compression,ULS_WYp,-1.5,9.1
+B59,beam floor long,GL24h_200x300,1.87,23,bending + tension,EQU_WYp,-5.4,6.7
+C27,post,S355_HEA120,2.04,23,von Mises,ULS_WYn,-11.2,3.1
+B20,beam floor long,GL24h_200x300,3.15,22,compression,ULS_WYp,-33.4,5.2
+C11,upper post,GL24h_250x250,4.62,22,buckling,ULS_WYp,-56.5,6.0
+B57,beam floor long,GL24h_200x300,0.69,22,compression,ULS_WYp,-9.2,5.5
+B65,beam floor long,GL24h_200x300,2.69,22,compression,ULS_QF_WXn,-3.1,7.8
+B3,beam floor long,GL24h_200x300,0.74,20,compression,ULS_WYp,-5.9,6.8
+B47,beam floor long,GL24h_200x300,2.83,20,bending + tension,ULS_QF_WYn,-5.3,7.8
+B53,beam floor long,GL24h_200x300,2.83,20,compression,ULS_QF_WYn,-4.2,8.1
+B66,beam floor long,GL24h_200x300,0.69,20,compression,ULS_WYp,-20.3,7.5
+C6,post,GL24h_250x250,3.68,19,bending + tension,ULS_WYn,28.4,6.6
+B33,beam floor long,GL24h_200x300,3.15,19,compression,ULS_WYn,-37.2,4.5
+B51,beam floor long,GL24h_200x300,0.53,19,bending + tension,ULS_WYp,2.2,5.5
+B10,beam floor long,GL24h_200x300,0.69,18,bending + tension,ULS_WYn,-5.4,7.2
+B58,beam floor long,GL24h_200x300,0.69,18,bending + tension,ULS_WYp,-5.5,4.5
+B5,beam floor long,GL24h_200x300,2.17,17,shear,ULS_QF_WYp,-6.6,4.0
+C1,upper post,GL24h_250x250,4.72,17,buckling,ULS_WYn,-36.5,5.5
+B27,beam floor long,GL24h_200x300,1.87,17,compression,ULS_WYp,29.5,4.7
+C20,upper post,GL24h_250x250,4.64,17,buckling,ULS_WYn,-53.1,6.7
+B61,beam floor long,GL24h_200x300,1.57,16,bending + tension,ULS_WYp,-4.5,4.2
+B44,beam floor long,GL24h_200x300,2.15,13,compression,ULS_WYp,-1.5,3.5
+B43,beam floor long,GL24h_200x300,0.53,11,shear,ULS_WYp,-1.5,2.5
+C0,upper post,GL24h_250x250,4.27,9,bending + tension,ULS_WYp,29.4,3.0

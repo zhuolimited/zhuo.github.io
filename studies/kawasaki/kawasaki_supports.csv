@@ -1,0 +1,5 @@
+﻿support,x_m,y_m,z_m,down_max_kN,down_combination,uplift_max_kN,uplift_combination,sideways_max_kN,sideways_combination
+S1,0.00,-3.14,-0.00,195.9,ULS_WYn,13.4,EQU_WYp,39.5,ULS_WYn
+S2,0.00,0.00,0.00,214.4,ULS_WYp,7.0,EQU_WYn,38.7,ULS_WYp
+S3,5.38,-3.14,1.89,121.5,ULS_WYn,22.0,EQU_WYp,61.1,ULS_WYn
+S4,5.38,0.00,1.89,155.6,ULS_WYp,8.7,EQU_WYn,54.4,ULS_WYp

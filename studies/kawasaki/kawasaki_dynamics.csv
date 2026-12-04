@@ -1,0 +1,8 @@
+﻿check,case,result,unit,guide,guide_source,note
+Global buckling,"Lowest load multiplier, worst of 18 ULS / seismic combinations",29.8,-,>= 10,EN 1993-1-1 5.2.1 (borrowed),"ULS_WYp; governed by one diagonal, L = 4.62 m, N = 56 kN"
+Global buckling,"Same, timber stiffness divided by 1.25",23.8,-,>= 10,EN 1993-1-1 5.2.1 (borrowed),
+Global buckling,Hand check of the governing diagonal (Euler),31.4,-,,,5% from the model
+Floor vibration,"Floor vertical f1, dead-load mass",9.9,Hz,> 8,EN 1995-1-1 7.3.3,
+Floor vibration,"Floor vertical f1, plus 0.3 x live load",8.7,Hz,8,reference only,Margin is small
+Floor vibration,Roof vertical,8.3 - 9.1,Hz,none for roofs,,Reference
+Floor vibration,"Sway, modes 1 / 2",3.06 / 4.23,Hz,not checked,,Both along Y

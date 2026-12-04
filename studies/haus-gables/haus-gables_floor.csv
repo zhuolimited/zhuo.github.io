@@ -1,0 +1,5 @@
+﻿case,description,long_term_deflection_cm_no_beams,bending_pct_no_beams,long_term_deflection_cm_with_beams,bending_pct_with_beams
+A,"Current model, floor edges fixed to walls",0.17,12,0.17,11
+B,Floor edges hinged,0.20,12,0.20,11
+C,"Upper-floor interior walls removed, edges fixed",0.93,28,0.92,27
+D,"Upper-floor interior walls removed, edges hinged (worst case)",2.06,35,1.41,24

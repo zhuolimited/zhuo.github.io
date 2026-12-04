@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZHUO 拙 — Early-stage design and structural logic for mass timber</title>
-<style>
+<style>@font-face{font-family:"Zhuo Sans";font-weight:300;font-display:swap;src:url("assets/fonts/barlow-latin-300-normal.woff2") format("woff2")}@font-face{font-family:"Zhuo Sans";font-weight:400;font-display:swap;src:url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"Zhuo Sans";font-weight:600;font-display:swap;src:url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2")}
   :root { --ink:#161616; --soft:#6b6b6b; --line:#dcdcd8; --bg:#fff; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { background:var(--bg); color:var(--ink); font-family:"Times New Roman",Times,serif; font-size:18px; line-height:1.55; }
+  body { background:var(--bg); color:var(--ink); font-family:"Zhuo Sans","Bahnschrift","DIN Alternate","Segoe UI","Microsoft YaHei UI",sans-serif; font-weight:300; font-size:18px; line-height:1.55; }
   a { color:inherit; }
   .cover { min-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:48px 24px; }
   .cover h1 { font-weight:400; font-size:clamp(38px,8vw,55px); letter-spacing:.4em; padding-left:.4em; }
   .cover .zh { font-family:"FangSong","STFangsong",serif; font-size:clamp(34px,7vw,45px); margin-top:6px; }
-  .cover .line { font-size:clamp(20px,3vw,24px); max-width:30em; margin-top:56px; }
+  .cover .line { font-size:clamp(20px,3vw,24px); max-width:36em; margin-top:56px; }
   .cover .sub { color:var(--soft); max-width:34em; margin-top:12px; }
   nav { margin-top:48px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 32px; font-size:15px; }
   nav a { text-decoration:none; border-bottom:1px solid var(--line); }
@@ -66,15 +66,21 @@
   <div>
     <div class="item">
       <h3>House in Kawasaki</h3>
-      <p class="small">Original design: Go Hasegawa</p>
-      <p class="soft">Reading the house as a bridge across a slope: how the truss logic arranges members and space.</p>
-      <p class="small soft">Project page in preparation.</p>
+      <p class="small">Original design: Go Hasegawa, with Taiki Yoshino</p>
+      <p class="soft">A house designed the way a bridge is built: trusses carry it over a slope, and their logic arranges members and space.</p>
+      <p class="small"><a href="studies/kawasaki/index.html">View the study</a></p>
     </div>
     <div class="item">
       <h3>Haus Gables</h3>
-      <p class="small">Original design: Jennifer Bonner</p>
-      <p class="soft">A folded CLT roof, followed from panels to connections.</p>
-      <p class="small soft">Project page in preparation.</p>
+      <p class="small">Original design: Jennifer Bonner (MALL)</p>
+      <p class="soft">A house planned from its roof: a folded CLT shell sets the rooms below, and is cut into panels that can be made, trucked and assembled.</p>
+      <p class="small"><a href="studies/haus-gables/index.html">View the study</a></p>
+    </div>
+    <div class="item">
+      <h3>Hochsitz</h3>
+      <p class="small">Original design: Hochsitz by Tobias Möndel (2026); structure as modified in this study</p>
+      <p class="soft">A small timber lookout tower held up by braces and four timber struts, joined by single bolts through the layers, standing on screw piles to be proven by a pull test.</p>
+      <p class="small"><a href="studies/timber-tower/index.html">View the study</a></p>
     </div>
     <p class="item small soft">Independent studies of built work, using my own models and drawings. I was not part of the original project teams.</p>
   </div>
