@@ -520,7 +520,7 @@ function convex(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b
   P.slice().reverse().forEach(p=>{while(U.length>1&&cr(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p);});L.pop();U.pop();return L.concat(U);}
 
 // ---------- 版式 ----------
-const GROUPS=[['',[['overview','Overview']]],['Performance',[['load','Load summary'],['flow','Force flow'],['utilization','Utilization'],['deform','Deformation'],['moment','Bending moment'],['reactions','Support reactions'],['buckling','Global buckling'],['vib','Vibration'],['fire','Fire']]],['Joints and ground',[['bolted','Bolted joints'],['found','Foundations']]],['Build',[['fab','Cut list'],['cc','Supply and carbon']]]];
+const GROUPS=[['',[['overview','Overview']]],['Performance',[['load','Load summary'],['flow','Force flow'],['utilization','Utilization'],['deform','Deformation'],['moment','Bending moment'],['reactions','Support reactions'],['buckling','Global buckling'],['vib','Vibration'],['fire','Fire']]],['Joints and ground',[['bolted','Bolted joints'],['found','Foundations']]],['Build',[['assembly','Assembly'],['fab','Cut list'],['cc','Supply and carbon']]]];
 const TITLE={};GROUPS.forEach(g=>g[1].forEach(p=>TITLE[p[0]]=p[1]));
 function nav(){
   const n=$('nav');n.innerHTML='<a class="home" href="../../index.html">ZHUO 拙</a>'+GROUPS.map(g=>(g[0]?`<h2>${g[0]}</h2>`:'')+g[1].map(p=>`<button data-p="${p[0]}" aria-pressed="${p[0]===page}">${p[1]}</button>`).join('')).join('')+'<button id="theme"></button>';
@@ -542,8 +542,21 @@ function bindPicks(){
   document.querySelectorAll('#panel .pick,#panel table.cut tr[data-o],#panel table.cut tr[data-m],#svg .pickp').forEach(r=>r.onclick=()=>{const d=r.dataset;if(d.o){sel[page]=d.o;}else if(d.f){fnd=d.f;}else if(d.mm){msel=msel===d.mm?'':d.mm;}else if(d.s!==undefined){vibSet=+d.s;}else if(d.m!==undefined){vibMode=+d.m;}else if(d.t!==undefined){fireStop();fireMin=+d.t;}else if(d.k!==undefined){stock=+d.k;}else{defCase=d.c;}phase=1;draw();});
 }
 let relay=0;
+function assembly(){
+  const on=page==='assembly', st=$('stage');let f=document.getElementById('asm');
+  $('draw').style.display=$('panel').style.display=$('bar').style.display=on?'none':'';
+  if(!on){if(f)f.remove();return false;}
+  const th=dark()?'dark':'light';
+  if(!f){f=document.createElement('iframe');f.id='asm';f.title='Assembly animation';f.src='assembly/index.html?theme='+th;
+    f.style.cssText='flex:1;width:100%;min-height:'+(innerWidth<=900?'90vh':'0')+';border:0';st.append(f);}
+  else f.contentWindow.postMessage({theme:th},'*');
+  $('kind').textContent=TITLE[page];
+  $('take').innerHTML='<b>'+E("A small glulam tower held together by one repeated idea: members lap flat against each other, and a single bolt clamps two, three or four layers at once.")+'</b>';
+  return true;
+}
 function draw(){
   nav();
+  if(assembly())return;
   const box=$('svgbox'),W=box.clientWidth||700,H=box.clientHeight||440;
   const v=VIEWS[view];
   const F=fit(v,W,H,page==='reactions'?70:page==='vib'?62:0);F.cx=W/2;
