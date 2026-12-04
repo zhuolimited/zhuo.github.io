@@ -49,7 +49,7 @@ button{font-weight:400}
 #stage canvas{position:absolute;left:0;top:0}
 #info{min-height:0;overflow:auto}
 #chapters{margin-bottom:6px}
-@media(max-width:860px){html,body{overflow:auto}#frame{height:auto;grid-template-rows:60vh auto auto;padding:0}#stage{min-height:0}}
+@media(max-width:640px){html,body{overflow:auto}#frame{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:60vh auto auto;padding:0}#stage{min-height:0}}
 </style></head><body>
 <div id="frame">
  <header><h1>Timber tower · assembly</h1>
@@ -60,7 +60,7 @@ button{font-weight:400}
   <div class="chap" id="chap"></div>
   <p class="verdict" id="title"></p>
   <ul id="notes"></ul>
-  <dl><dt>Timber</dt><dd>Glulam GL24h</dd><dt>Structural members</dt><dd id="nS"></dd><dt>Bolts in timber</dt><dd>48 × M16</dd>
+  <dl><dt>Height</dt><dd>about 6.5 m</dd><dt>Timber</dt><dd>Glulam GL24h</dd><dt>Structural members</dt><dd id="nS"></dd><dt>Bolts in timber</dt><dd>48 × M16</dd>
    <dt>Layers clamped</dt><dd>2 · 3 · 4</dd><dt>Foundations</dt><dd>8 helical piles</dd></dl>
   <div class="keys" id="keys"></div>
   <p class="note">Indicative details. Pile sizes, strut-foot plate, toothed plates and edge distances to be confirmed by the supplier and engineer.</p>
@@ -251,7 +251,7 @@ function update(t){
   // 片头
   const tf=1-ramp(t,4.3,5.1);teaser.visible=tf>0;
   if(tf>0)tparts.forEach(tp=>{const s=eBack(Math.max(0,Math.min(1,(t-(.5+tp.order*.38+tp.delay*.6))/.5)));tp.grp.position.y=tp.off*(1-s);tp.grp.rotation.y=tp.spin*(1-s);tp.mats.forEach(o=>setOp(o,tf));});
-  $('readout').textContent=`structure ${nS}/${D.nTimber} · bolts ${nB}/48 · fit-out ${nA}/${D.nAcc} · top ${((top-D.G)/1000).toFixed(2)} m`;
+  $('readout').textContent=`structure ${nS}/${D.nTimber} · bolts ${nB}/48 · fit-out ${nA}/${D.nAcc}`;
 }
 
 // ---------- 界面 ----------

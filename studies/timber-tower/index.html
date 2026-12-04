@@ -149,10 +149,10 @@ let defCase='LC8', phase=1, playing=false, anim=null;
 
 const PAGES={
 overview(F,V){
-  const s=members(F,m=>({w:Math.max(1.3,bw(m,F.s,.55)),col:'var(--ink)',op:.9}))+pinRings(F,null,0);
-  return {svg:ground(F)+s,panel:INFO,legend:'',notes:[],r:[]};
-},
-load(F){
+    const d=dark();
+    return {raw:true,vbox:'0 0 1686 1800',svg:'<image href="'+(d?'cover-dark.webp':'cover-light.webp')+'" width="1686" height="1800"/>',panel:INFO,legend:'',notes:[],r:[]};
+  },
+  load(F){
   const T=M.loads_total, w=T.LC5[0]*-1, eq=Math.abs(T.LC9[0]);
   const zf=3.55, fl=[[0,-1.5],[1.5,-1.5],[1.5,0],[0,0]].map(q=>F.pt([q[0],q[1],zf]));
   const roofB=MEM.filter(m=>m.role==='roof beam'),rp=[];roofB.forEach(m=>{rp.push(N[m.a],N[m.b]);});
