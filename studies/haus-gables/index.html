@@ -751,5 +751,207 @@ const group=()=>{
 const observer=new MutationObserver(group);
 group();observer.observe(nav,{childList:true});
 })();
-</script></body>
+</script>
+<style>
+#v5{position:absolute;left:0;top:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#p5cap{position:absolute;left:0;top:0;right:0;margin:0;font-size:13px;color:var(--mute);pointer-events:none}
+@media(max-width:900px){#stage:has(#v5){min-height:440px}}
+#p5t{width:180px;accent-color:#C2410C;vertical-align:middle}#p5step{font-size:12px;color:var(--mute);min-width:110px}
+</style>
+<script>
+(()=>{
+const flat=renderPanels;                       // 原立面图页
+const V=a=>new THREE.Vector3(...a), el_=id=>document.getElementById(id);
+const KEY=[[0,0],[1.6,0],[3.0,.38],[5.2,1],[7.4,1],[9.6,0]];
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const KINDS=[['all','Whole house'],['wall','Walls'],['floor','Floor'],['roof','Roof']];
+let mode='3d',kind='all',R=null,scene=null,cam,objs=[],built='',t=0,az=35,elv=28,playing=true,hover=-1,clock=0,last=null,raf=0,radius=1,mid0,mid1;
+
+// ---- 几何：中心、每个面的法向 / 宽度 / 切缝 ----
+const pts=P.flatMap(p=>p.p3[0]);
+const C=[0,1,2].map(k=>(Math.min(...pts.map(q=>q[k]))+Math.max(...pts.map(q=>q[k])))/2), centre=V(C);
+function newell(l){const n=new THREE.Vector3();l.forEach((a,i)=>{const b=l[(i+1)%l.length];
+  n.x+=(a[1]-b[1])*(a[2]+b[2]);n.y+=(a[2]-b[2])*(a[0]+b[0]);n.z+=(a[0]-b[0])*(a[1]+b[1]);});return n.normalize();}
+function narrow(list,u,v){                     // 最窄带宽和该方向长度
+  const q=[...new Map(list.map(p=>{const a=[V(p).dot(u),V(p).dot(v)];return [a.map(x=>x.toFixed(3)).join(),a];})).values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const half=s=>{const h=[];s.forEach(p=>{while(h.length>1&&cr(h[h.length-2],h[h.length-1],p)<=0)h.pop();h.push(p);});h.pop();return h;};
+  const hull=half(q).concat(half(q.slice().reverse()));let best=null;
+  hull.forEach((a,i)=>{const b=hull[(i+1)%hull.length],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(!L)return;
+    const s=hull.map(p=>(p[0]*dx+p[1]*dy)/L),w=hull.map(p=>(p[1]*dx-p[0]*dy)/L),r=[Math.max(...s)-Math.min(...s),Math.max(...w)-Math.min(...w)];
+    if(!best||Math.min(...r)<Math.min(...best))best=r;});
+  return best.slice().sort((a,b)=>a-b);
+}
+function onSeg(q,a,b,tol=.02){const ab=b.clone().sub(a),L=ab.length();if(L<.001)return null;
+  const s=q.clone().sub(a).dot(ab)/(L*L);if(s<-tol/L||s>1+tol/L)return null;
+  return a.clone().addScaledVector(ab,s).distanceTo(q)<tol?s:null;}
+const segsOf=p=>p.p3.flatMap(l=>l.map((a,i)=>[V(a),V(l[(i+1)%l.length])]));
+
+const FACES=D.faces.map(f=>{
+  const all=f.panels.flatMap(p=>p.p3[0]);
+  const c=[0,1,2].map(k=>all.reduce((s,q)=>s+q[k],0)/all.length);
+  const n=newell(f.panels[0].p3[0]), rel=V(c).sub(centre);
+  if(f.kind==='roof'){if(n.z<0)n.negate();}else if(f.kind==='floor'){n.set(0,0,1);}else if(n.x*rel.x+n.y*rel.y<0)n.negate();
+  let v=new THREE.Vector3(0,0,1).addScaledVector(n,-n.z);if(v.length()<.05)v.set(0,1,0);v.normalize();
+  const u=v.clone().cross(n),[w,l]=narrow(all,u,v);
+  // 整面怎么挪：外墙沿法向向外；内墙从中心散开、二层抬高；楼板略抬；屋面抬起
+  let off;
+  if(f.kind==='roof')off=new THREE.Vector3(rel.x*.14,rel.y*.14,2.6);
+  else if(f.kind==='floor')off=new THREE.Vector3(0,0,.5);
+  else if(f.ext)off=new THREE.Vector3(n.x,n.y,0).multiplyScalar(1.5);
+  else off=new THREE.Vector3(rel.x*.16,rel.y*.3,Math.min(...all.map(q=>q[2]))>2.5?1.2:0);
+  let seamLen=0;
+  f.panels.forEach((p,i)=>{
+    const others=f.panels.filter((_,j)=>j!==i).flatMap(segsOf), verts=others.map(s=>s[0]);
+    p.edge=[];p.seam=[];
+    segsOf(p).forEach(([a,b])=>{
+      const ts=[0,1];verts.forEach(q=>{const s=onSeg(q,a,b);if(s!==null&&s>0&&s<1)ts.push(s);});ts.sort((x,y)=>x-y);
+      for(let k=1;k<ts.length;k++){const A=a.clone().lerp(b,ts[k-1]),B=a.clone().lerp(b,ts[k]);if(A.distanceTo(B)<.005)continue;
+        const mid=A.clone().add(B).multiplyScalar(.5),hit=others.some(s=>onSeg(mid,s[0],s[1])!==null);
+        (hit?p.seam:p.edge).push([A,B]);if(hit)seamLen+=A.distanceTo(B);}
+    });
+    const pc=p.p3[0].reduce((s,q)=>s.add(V(q)),new THREE.Vector3()).divideScalar(p.p3[0].length);
+    p.spread=pc.sub(V(c)).multiplyScalar(.13);
+  });
+  return {f,n,u,v,w,l,off,cut:seamLen>0};
+});
+const faceOf={};FACES.forEach(F=>F.f.panels.forEach(p=>faceOf[p.id]=F));
+const inView=()=>FACES.filter(F=>kind==='all'||F.f.kind===kind);
+
+function stats(){
+  const fs=inView(),ps=fs.flatMap(F=>F.f.panels);
+  return {faces:fs.length,cut:fs.filter(F=>F.cut).length,split:fs.filter(F=>F.f.panels.length>1).length,over:fs.filter(F=>F.w>LIM.width).length,panels:ps.length,widest:Math.max(...ps.map(p=>p.w))};
+}
+function caption(){
+  const s=stats(),what={all:'walls, one floor and a folded roof',wall:'walls',floor:'floor',roof:'roof planes'}[kind];
+  if(t<.12)return (kind==='all'?s.faces+' pieces make the house: '+what+'; ':s.faces+(s.faces>1?' whole '+what+'; ':' whole floor plate; '))
+    +s.over+(s.over===1?' is':' are')+' wider than the assumed road limit of '+f2(LIM.width)+' m.';
+  if(t<.4)return 'Joints follow the openings where they can; '+(s.cut===s.faces?'every piece is cut.':s.cut+' pieces get joints'+(s.split>s.cut?', '+(s.split-s.cut)+' more come apart at openings':'')+(s.faces>s.split?(s.split>s.cut?', and ':' and ')+(s.faces-s.split)+' stay whole.':'.'));
+  return s.panels+' panels, none wider than '+f2(s.widest)+' m.';
+}
+
+function scenery(){
+  const key=kind+isDark();if(key===built)return;built=key;
+  if(scene)scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});
+  const dark=isDark(),GREY=new THREE.Color(dark?'#5d6065':'#E3E3DF'),INK=new THREE.Color(dark?'#a4a7ab':'#6f6f73'),CUT=new THREE.Color('#C2410C');
+  const light=V([.35,.55,.75]).normalize();
+  scene=new THREE.Scene();cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,400);objs=[];
+  inView().forEach(F=>F.f.panels.forEach(p=>{
+    const {n,u,v}=F,th=F.f.t,up=n.clone().multiplyScalar(th/2),down=n.clone().multiplyScalar(-th);
+    const loops=p.p3.map(l=>l.map(q=>V(q).add(up)));
+    const flat2=p.p3.map(l=>l.map(q=>new THREE.Vector2(V(q).dot(u),V(q).dot(v)))),tris=THREE.ShapeUtils.triangulateShape(flat2[0],flat2.slice(1));
+    const all=loops.flat(),pos=[],col=[];
+    const shade=nn=>(dark?.85:.8)+.22*Math.max(0,nn.dot(light));
+    const push=(q,s)=>{pos.push(q.x,q.y,q.z);col.push(s);};
+    tris.forEach(tr=>{tr.forEach(k=>push(all[k],shade(n)));tr.forEach(k=>push(all[k].clone().add(down),shade(n)*.9));});
+    loops.forEach(l=>l.forEach((a,k)=>{const b=l[(k+1)%l.length],a2=a.clone().add(down),b2=b.clone().add(down),
+      s=shade(b.clone().sub(a).cross(n).normalize())*.86;[a,b,b2,a,b2,a2].forEach(q=>push(q,s));}));
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(pos.length),3));
+    const mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
+    mesh.userData.i=objs.length;
+    const lines=(segs,color,lift)=>{const a=[];segs.forEach(([p0,p1])=>{const A=p0.clone().addScaledVector(n,lift),B=p1.clone().addScaledVector(n,lift);a.push(A.x,A.y,A.z,B.x,B.y,B.z);});
+      const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(a,3));
+      return new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color,transparent:true}));};
+    const top=th/2+.006,bot=-th/2-.006;
+    const edge=lines(p.edge,INK,top),seam=lines(p.seam,CUT,top),back=lines(p.edge.concat(p.seam),INK,bot),seamBack=lines(p.seam,CUT,bot);
+    const grp=new THREE.Group();grp.add(mesh,edge,seam,back,seamBack);scene.add(grp);
+    objs.push({p,F,grp,mesh,g,col,seam,seamBack,back,hot:null,GREY,INK,CUT});
+  }));
+  const before=new THREE.Box3(),after=new THREE.Box3();
+  objs.forEach(o=>o.p.p3[0].forEach(q=>{before.expandByPoint(V(q));after.expandByPoint(V(q).add(o.F.off).add(o.p.spread));}));
+  mid0=before.getCenter(new THREE.Vector3());mid1=after.getCenter(new THREE.Vector3());
+  radius=0;objs.forEach(o=>o.p.p3[0].forEach(q=>radius=Math.max(radius,V(q).add(o.F.off).add(o.p.spread).distanceTo(mid1))));
+  objs.forEach(o=>paint(o,false));hover=-1;
+}
+function paint(o,hot){
+  o.hot=hot;const c=o.g.attributes.color,base=hot?new THREE.Color(isDark()?'#9a6a5c':'#C9A79C'):o.GREY;
+  for(let i=0;i<o.col.length;i++)c.setXYZ(i,base.r*o.col[i],base.g*o.col[i],base.b*o.col[i]);c.needsUpdate=true;
+}
+function read(){
+  const whole=t<.12,H=hover>=0?objs[hover]:null;
+  objs.forEach((o,i)=>{const h=!!H&&(whole?o.F===H.F:i===hover);if(h!==o.hot)paint(o,h);});
+  const box=el_('read');if(!box)return;
+  let h;
+  if(!H)h=readHtml(null);
+  else if(!whole)h=readHtml(H.p);
+  else{const F=H.F;h=`<div class="read-id">${F.f.id}<span>${F.f.name}, before cutting</span></div><dl><dt>Width</dt><dd>${f2(F.w)} m</dd><dt>Length</dt><dd>${f2(F.l)} m</dd><dt>Becomes</dt><dd>${F.f.panels.length} panel${F.f.panels.length>1?'s':''}</dd></dl>`;}
+  if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h;}
+}
+function apply(){
+  const cut=ease((t-.12)/.22),out=ease((t-.4)/.5),move=ease((t-.4)/.3),fade=ease((t-.82)/.18);
+  objs.forEach(o=>{o.grp.position.set(0,0,0).addScaledVector(o.F.off,move).addScaledVector(o.p.spread,out);
+    for(const l of [o.seam,o.seamBack]){l.material.opacity=cut;l.material.color.copy(o.CUT).lerp(o.INK,fade);}
+    o.seamBack.material.opacity=cut*.55;o.back.material.opacity=.4*move;});
+  const step=el_('p5step');if(step)step.textContent=t<.12?'1 · whole pieces':t<.4?'2 · joints':'3 · panels';
+  const cap=el_('p5cap');if(cap&&cap.textContent!==caption())cap.textContent=caption();
+  if(el_('p5t'))el_('p5t').value=Math.round(t*1000);
+  read();
+}
+function frame(){
+  const cv=el_('v5');if(!cv)return;
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  R.setSize(w,h,false);
+  const asp=w/h,half=radius*.86/Math.min(1,asp);
+  cam.left=-half*asp;cam.right=half*asp;cam.top=half;cam.bottom=-half;cam.updateProjectionMatrix();
+  const a=az*Math.PI/180,e=elv*Math.PI/180;
+  const aim=mid0.clone().lerp(mid1,ease((t-.4)/.3));
+  cam.position.copy(aim).add(V([Math.sin(a)*Math.cos(e),Math.cos(a)*Math.cos(e),Math.sin(e)]).multiplyScalar(120));
+  cam.up.set(0,0,1);cam.lookAt(aim);R.render(scene,cam);
+}
+function at(s){for(let i=1;i<KEY.length;i++)if(s<=KEY[i][0]){const [s0,a]=KEY[i-1],[s1,b]=KEY[i];return a+(b-a)*(s-s0)/(s1-s0);}return 0;}
+function tick(ts){
+  if(!el_('v5')||page!=='panels'){raf=0;last=null;return;}
+  if(playing){if(last!==null)clock=(clock+Math.min(.1,(ts-last)/1000))%9.6;t=at(clock);apply();frame();}
+  last=ts;raf=requestAnimationFrame(tick);
+}
+function setPlay(v){
+  playing=v;const b=el_('p5play');if(b){b.textContent=v?'Pause':'Play';b.setAttribute('aria-pressed',v);}
+  if(v)clock=t<=0?0:t>=1?5.2:t<.38?1.6+1.4*t/.38:3+2.2*(t-.38)/.62;
+}
+function makeRenderer(){
+  R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  const cv=R.domElement;cv.id='v5';
+  let drag=null;const ray=new THREE.Raycaster(),m=new THREE.Vector2();
+  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);};
+  cv.onpointerup=()=>drag=null;
+  cv.onpointermove=e=>{
+    if(drag){az+=(e.clientX-drag[0])*.4;elv=Math.max(-10,Math.min(80,elv+(e.clientY-drag[1])*.3));drag=[e.clientX,e.clientY];frame();return;}
+    const b=cv.getBoundingClientRect();m.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);
+    scene.updateMatrixWorld();ray.setFromCamera(m,cam);
+    const hit=ray.intersectObjects(objs.map(o=>o.mesh))[0],h=hit?hit.object.userData.i:-1;
+    if(h!==hover){hover=h;read();frame();}
+  };
+  new ResizeObserver(()=>{if(cv.isConnected)frame();}).observe(cv);
+}
+const TABS=()=>[['3d','3D'],['flat','Elevations']].map(([k,n])=>`<button type="button" data-m5="${k}" aria-pressed="${k===mode}">${n}</button>`).join('');
+function bindTabs(){$('bar').querySelectorAll('[data-m5]').forEach(b=>b.onclick=()=>{mode=b.dataset.m5;zoom=null;$('stage').scrollTop=0;draw();});}
+
+renderPanels=function(){
+  flat();                                        // 右栏文字沿用原页
+  if(mode==='flat'){$('bar').innerHTML=TABS()+'<span class="sep"></span>'+$('bar').innerHTML;
+    bindTabs();if(el_('back'))el_('back').onclick=()=>{zoom=null;draw();};return;}
+  if(!R)makeRenderer();
+  scenery();
+  const st=$('stage');st.style.position='relative';st.innerHTML='<p id="p5cap"></p>';st.prepend(R.domElement);
+  $('bar').innerHTML=TABS()+'<span class="sep"></span>'
+    +KINDS.map(([k,n])=>`<button type="button" data-k5="${k}" aria-pressed="${k===kind}">${n}</button>`).join('')
+    +'<span class="sep"></span><button type="button" id="p5play"></button><input id="p5t" type="range" min="0" max="1000" aria-label="Cutting progress"><span id="p5step"></span>';
+  bindTabs();
+  $('bar').querySelectorAll('[data-k5]').forEach(b=>b.onclick=()=>{kind=b.dataset.k5;t=0;clock=0;last=null;playing=true;draw();});
+  el_('p5play').textContent=playing?'Pause':'Play';el_('p5play').setAttribute('aria-pressed',playing);
+  el_('p5play').onclick=()=>setPlay(!playing);
+  el_('p5t').oninput=e=>{const v=e.target.value/1000;setPlay(false);t=v;apply();frame();};
+  queueMicrotask(()=>{apply();});                // draw() 之后会重写右栏读数
+  requestAnimationFrame(()=>{apply();frame();});
+  if(!raf)raf=requestAnimationFrame(tick);
+};
+const q=new URLSearchParams(location.search);
+if(q.get('kind'))kind=q.get('kind');
+if(q.has('t')){playing=false;t=+q.get('t');}
+if(page==='panels')draw();
+})();
+</script>
+</body>
 </html>
