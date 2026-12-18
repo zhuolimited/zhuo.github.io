@@ -80,13 +80,13 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
 <main>
   <section data-s="intro">
 <div class="t-l">
-<h1>A roof garden overhead.<br>No column underfoot.</h1><p>A set of suspended trusses holds it up: glulam struts and steel ties meet at a single joint below each bay. Scroll to follow the loads.</p><p class="note">A typical symmetric unit, assumed for study. Its figures are not taken from the whole-roof model in 01 · Atrium.</p>
+<h1>How the roof garden<br>spans the atrium</h1><p>In each bay, glulam struts and steel ties meet at a single joint below the roof beams. The six steps below trace the load through one truss.</p><p class="note">I modelled one symmetrical bay separately. Its results are independent of the full roof model in 01 · Atrium.</p>
 </div>
 <div class="t-d"><div class="k">Structural view · one-unit model</div><h1>An inverted truss:<br>two beams, four struts, four ties, one joint</h1><p>The beams form a continuous compression chord. Struts and ties are pinned at both ends. The joint hangs 9 ft below the beams.</p><dl><dt>Span</dt><dd>16.20 m</dd><dt>Depth</dt><dd>2.74 m ≈ span / 6</dd><dt>Bay width</dt><dd>3.66 m</dd><dt>Beams</dt><dd>GL24h 900×470 (half modelled: 450×470)</dd><dt>Struts</dt><dd>GL24h Ø229</dd><dt>Ties</dt><dd>S355 Ø70</dd><dt>Model</dt><dd>Karamba, symmetric unit</dd></dl></div>
   </section>
   <section data-s="load">
 <div class="t-l">
-<div class="k">Load path 1 / 6</div><h2>The garden's weight lands on two beams first</h2><p>Soil, paving and people load the floor, which passes the weight to the glulam beam on each side. The span is 16.2 m, and the beams alone would sag badly.</p><div class="num"><div><b>20.6</b><span>kN/m · carried by each beam</span></div></div>
+<div class="k">Load path 1 / 6</div><h2>Two beams carry the garden loads</h2><p>The floor transfers the weight of soil, paving and people to a glulam beam on either side of the bay. Each beam spans 16.2 m.</p><div class="num"><div><b>20.6</b><span>kN/m · carried by each beam</span></div></div>
 </div>
 <div class="t-d"><div class="k">Loads</div><h2>Total on one unit: <span data-x="total"></span> kN</h2><p>All loads are assumed, and the real roof build-up could change them considerably. Forces up to the beam ends are unfactored; the beam-end screen uses design values (×1.42).</p><dl><dt>Dead load</dt><dd>6.0 kN/m²</dd><dt>Live load</dt><dd>4.8 kN/m²</dd><dt>Beam self-weight</dt><dd>0.89 kN/m</dd><dt>Line load</dt><dd>20.6 kN/m per beam</dd></dl></div>
   </section>
@@ -94,17 +94,17 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
 <div class="t-l">
 <div class="k">Load path 2 / 6</div><h2>Four timber struts push up from below</h2><p>They meet the beams at the third points, as if two rows of columns had been added within the span.</p><div class="num"><div><b data-v="压杆压力">183</b><span>kN · compression in each strut</span></div></div>
 </div>
-<div class="t-d"><div class="k">Struts</div><h2>Struts −<span data-v="压杆压力" data-f="0"></span> kN, with plenty in reserve</h2><p>Pinned at both ends, they carry axial force only. Their size probably follows appearance and end detailing more than strength (our inference).</p><dl><dt>Length, joint to beam pin</dt><dd><span data-x="LS"></span> m</dd><dt>Average compressive stress</dt><dd><span data-x="sigS"></span> MPa</dd><dt>Elastic Euler load</dt><dd><span data-x="euler"></span> kN (mean E, not a design value)</dd><dt>Force / Euler load</dt><dd><span data-x="ratioS"></span></dd></dl></div>
+<div class="t-d"><div class="k">Struts</div><h2>Struts −<span data-v="压杆压力" data-f="0"></span> kN in the model</h2><p>The model treats both ends as pinned, so the struts carry only axial force. Appearance and end details may have influenced their size. I could not verify the original sizing criteria.</p><dl><dt>Length, joint to beam pin</dt><dd><span data-x="LS"></span> m</dd><dt>Average compressive stress</dt><dd><span data-x="sigS"></span> MPa</dd><dt>Elastic Euler load</dt><dd><span data-x="euler"></span> kN (mean E, not a design value)</dd><dt>Force / Euler load</dt><dd><span data-x="ratioS"></span></dd></dl></div>
   </section>
   <section data-s="hub">
 <div class="t-l">
-<div class="k">Load path 3 / 6</div><h2>The "column" never reaches the floor</h2><p>All four struts run down to one point. There is nothing under it, so something else has to hold it up.</p>
+<div class="k">Load path 3 / 6</div><h2>The four struts meet above the atrium</h2><p>The struts push down on a common steel joint. Four ties suspend it from the beam ends.</p>
 </div>
 <div class="t-d"><div class="k">System</div><h2>No diagonals: the bending stiffness of the beams keeps it stable</h2><p>Only pinned members hold the joint. When live load sits on one half of the span, the struts on the two sides carry different forces, and the continuous beams take the imbalance in bending.</p></div>
   </section>
   <section data-s="rod">
 <div class="t-l">
-<div class="k">Load path 4 / 6</div><h2>Four steel ties hang the joint from the beam ends</h2><p>As the joint is pushed down, the ties are pulled tight. They are the most heavily loaded members in the unit.</p><div class="num"><div class="max"><b data-v="拉杆拉力">365</b><span>kN · tension in each tie</span></div></div>
+<div class="k">Load path 4 / 6</div><h2>Four steel ties hang the joint from the beam ends</h2><p>The ties carry the largest axial forces in this model.</p><div class="num"><div class="max"><b data-v="拉杆拉力">365</b><span>kN · tension in each tie</span></div></div>
 </div>
 <div class="t-d"><div class="k">Ties</div><h2>Ties +<span data-v="拉杆拉力" data-f="0"></span> kN, the largest force</h2><p>The steel rods are slender, so their stress and elongation are well above those of the other members.</p><dl><dt>Length, joint to end pin</dt><dd><span data-x="LB"></span> m</dd><dt>Average tensile stress</dt><dd><span data-x="sigB"></span> MPa</dd><dt>Elongation</dt><dd><span data-v="拉杆伸长_mm" data-f="1"></span> mm</dd><dt>Diameter</dt><dd>Ø70 (assumed)</dd></dl></div>
   </section>
@@ -116,7 +116,7 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
   </section>
   <section data-s="slider">
 <div class="t-l">
-<div class="k">Load path 6 / 6 · try it</div><h2>Most of the sag comes from the thin steel ties</h2><p>Drag the tie diameter. The wireframe shows the sag magnified 40 times.</p>
+<div class="k">Load path 6 / 6 · try it</div><h2>Most of the sag comes from the thin steel ties</h2><p>Drag the slider to change the tie diameter. The wireframe exaggerates deflection by a factor of 40.</p>
 </div>
 <div class="t-d"><div class="k">Stiffness</div><h2>Thicker ties bring the beam closer to a three-span continuous beam</h2><p>Tie diameter sets how stiff the two elastic supports are, so deflection and beam moments change together.</p></div>
     <input id="d" type="range" min="38" max="90" step="2" value="70" aria-label="Tie diameter">
@@ -137,9 +137,9 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
   </section>
   <section data-s="pin">
 <div class="t-l">
-<div class="k">Joint 3 / 5</div><h2>Pinned: easy to assemble, axial force only</h2><p>Line up the holes, drive the pin, fit the split pins. A pin allows slight rotation, so members stay in tension or compression and are not bent by the joint.</p>
+<div class="k">Joint 3 / 5</div><h2>How the pins connect to the fins</h2><p>A pin passes through the two cheeks and the fin between them. Split pins retain it. In the model, the ends rotate freely and transfer axial force only.</p>
 </div>
-<div class="t-d"><div class="k">Joint · pins</div><h2>Shear in the pins is modest</h2><p>Each pin has two shear planes. The fins and the bearing at the holes are more likely to govern; the joint body still needs its own analysis.</p><dl><dt>Pin diameter</dt><dd>ties Ø76 · struts Ø64 (assumed)</dd></dl></div>
+<div class="t-d"><div class="k">Joint · pins</div><h2>Pin shear and bearing at the holes</h2><p>Each pin has two shear planes. The fins and the bearing at the holes are more likely to govern; the joint body still needs its own analysis.</p><dl><dt>Pin diameter</dt><dd>ties Ø76 · struts Ø64 (assumed)</dd></dl></div>
   </section>
   <section data-s="head">
 <div class="t-l">
@@ -149,29 +149,29 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
   </section>
   <section data-s="force">
 <div class="t-l">
-<div class="k">Joint 5 / 5</div><h2>The forces cancel here</h2><p>Ties pull outward and up, struts push inward and down. Horizontal parts cancel in pairs; what goes up equals what goes down.</p><div class="num"><div class="max"><b>4 × <i data-v="P_压杆竖向分力" style="font-style:normal">119</i></b><span>kN ↑ vertical part of the ties</span></div><div><b>4 × <i data-v="P_压杆竖向分力" style="font-style:normal">119</i></b><span>kN ↓ vertical part of the struts</span></div></div><p class="note">Idealised as symmetric; the real bays are trapezoidal.</p>
+<div class="k">Joint 5 / 5</div><h2>The forces cancel here</h2><p>Ties pull outward and up, struts push inward and down. Horizontal parts cancel in pairs; the vertical components balance in this symmetrical model.</p><div class="num"><div class="max"><b>4 × <i data-v="P_压杆竖向分力" style="font-style:normal">119</i></b><span>kN ↑ vertical part of the ties</span></div><div><b>4 × <i data-v="P_压杆竖向分力" style="font-style:normal">119</i></b><span>kN ↓ vertical part of the struts</span></div></div><p class="note">Idealised as symmetric; the real bays are trapezoidal.</p>
 </div>
 <div class="t-d"><div class="k">Joint · equilibrium</div><h2>The force polygon closes</h2><p>In elevation the ties lie flatter and the struts stand steeper, yet both groups rise by the same amount.</p><dl><dt>Not yet checked</dt><dd>fins, tube, welds</dd></dl></div>
   </section>
   <section data-s="fea1">
-<div class="t-l"><div class="k">Joint · stress check 1 / 2</div><h2>Cast head: stress stays low in compression</h2><p>A trial finite element run on a simplified cast head at 200 kN. Left, compression, the working case. Right, tension, for comparison only.</p><div class="num"><div><b>64</b><span>MPa · peak, compression</span></div><div><b>82</b><span>MPa · peak, tension</span></div></div></div>
+<div class="t-l"><div class="k">Joint · stress check 1 / 2</div><h2>Cast head in compression and tension</h2><p>A trial finite element run on a simplified cast head at 200 kN. Left, compression, the working case. Right, tension, for comparison only.</p><div class="num"><div><b>64</b><span>MPa · peak, compression</span></div><div><b>82</b><span>MPa · peak, tension</span></div></div></div>
 <div class="t-d"><div class="k">Joint · stress check 1 / 2</div><h2>Cast head at 200 kN</h2><p>Linear elastic, simplified geometry. The peak sits at the pin hole.</p><dl><dt>Compression / tension</dt><dd>64 / 82 MPa</dd><dt>Bearing on collar face</dt><dd>4.86 MPa</dd><dt>Yield strength</dt><dd>345 MPa (assumed)</dd></dl></div>
   </section>
   <section data-s="fea2">
-<div class="t-l"><div class="k">Joint · stress check 2 / 2</div><h2>Central piece: stress gathers around the tie pin holes</h2><p>A separate study of the steel core and its eight fins, with assumed dimensions and loads. They are not the forces of the unit above. It shows where to look next, not whether the piece is safe.</p><div class="num"><div><b>404</b><span>MPa · tie hole, even load</span></div><div class="max"><b>566</b><span>MPa · same hole, imbalance</span></div></div></div>
+<div class="t-l"><div class="k">Joint · stress check 2 / 2</div><h2>Central piece: stress gathers around the tie pin holes</h2><p>A separate study of the steel core and its eight fins, with assumed dimensions and loads. They are not the forces of the unit above. The results identify areas for further investigation. They do not establish the capacity of the joint.</p><div class="num"><div><b>404</b><span>MPa · tie hole, even load</span></div><div class="max"><b>566</b><span>MPa · same hole, imbalance</span></div></div></div>
 <div class="t-d"><div class="k">Joint · stress check 2 / 2</div><h2>Unbalanced load raises the hole stress</h2><p>95th percentile of nodal stress on one tie hole wall. Pin contact, clearance and welds are not modelled.</p><dl><dt>Even load</dt><dd>404 MPa</dd><dt>Diagonal imbalance</dt><dd>566 MPa</dd><dt>Material model</dt><dd>linear elastic</dd></dl></div>
   </section>
   <section data-s="end1">
 <div class="t-l">
 <div class="k">Beam end 1 / 2</div><h2>At the beam end, the tie pulls inward and down</h2><p>The joint below hangs from the ties, so each tie drags on the beam end: along the beam toward mid-span, and downward. The beam takes the first part in compression. The second has to reach a support.</p>
 </div>
-<div class="t-d"><div class="k">Beam end · pull</div><h2>One pull, two directions</h2><p>Per tie, design values. The connection itself is shown in grey because it is not resolved.</p><dl><dt>Tie force</dt><dd><span data-sh="T" data-p=""></span> kN</dd><dt>Along / vertical / sideways</dt><dd><span data-sh="Fx" data-p=""></span> / <span data-sh="Fz" data-p=""></span> / <span data-sh="Fy" data-p=""></span> kN</dd></dl></div>
+<div class="t-d"><div class="k">Beam end · pull</div><h2>Tie force components</h2><p>Per tie, design values. The connection itself is shown in grey because it is not resolved.</p><dl><dt>Tie force</dt><dd><span data-sh="T" data-p=""></span> kN</dd><dt>Along / vertical / sideways</dt><dd><span data-sh="Fx" data-p=""></span> / <span data-sh="Fz" data-p=""></span> / <span data-sh="Fy" data-p=""></span> kN</dd></dl></div>
   </section>
   <section data-s="end2">
 <div class="t-l">
-<div class="k">Beam end 2 / 2</div><h2>Two ends, two supports, both steel</h2><p>On the north side the beam ends are carried by a steel truss. On the south side they rest on a steel beam, with timber columns below.</p><p class="note">Shown in grey: connection not resolved. We could not establish how the built joint is made. The steel beam size and the column position are assumptions.</p>
+<div class="k">Beam end 2 / 2</div><h2>Steel supports at the north and south edges</h2><p>On the north side the beam ends are carried by a steel truss. On the south side they rest on a steel beam, with timber columns below.</p><p class="note">Shown in grey: connection not resolved. I could not verify the as-built connection detail. The steel beam size and the column position are assumptions.</p>
 </div>
-<div class="t-d"><div class="k">Beam end · supports</div><h2>Where the unit hands over its load</h2><dl><dt>North</dt><dd>steel truss</dd><dt>South</dt><dd>steel beam on timber columns</dd><dt>Connection</dt><dd>not resolved</dd><dt>Assumed</dt><dd>steel beam size, column position</dd></dl></div>
+<div class="t-d"><div class="k">Beam end · supports</div><h2>Support conditions</h2><dl><dt>North</dt><dd>steel truss</dd><dt>South</dt><dd>steel beam on timber columns</dd><dt>Connection</dt><dd>not resolved</dd><dt>Assumed</dt><dd>steel beam size, column position</dd></dl></div>
   </section>
 </main>
 
