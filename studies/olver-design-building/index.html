@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>John W. Olver Design Building | ZHUO</title><meta name="description" content="How do timber trusses carry a roof garden over a column-free atrium? Independent study."><meta property="og:type" content="website"><meta property="og:site_name" content="ZHUO"><meta property="og:title" content="John W. Olver Design Building | ZHUO"><meta property="og:description" content="How do timber trusses carry a roof garden over a column-free atrium? Independent study."><meta property="og:url" content="https://zhuo.nz/studies/olver-design-building/"><meta property="og:image" content="https://zhuo.nz/assets/og/olver.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>John W. Olver Design Building | ZHUO</title>
 <link rel="stylesheet" href="site.css">
 <style>
 #stage{display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr)}
@@ -33,7 +33,7 @@ button:hover{border-color:var(--mute)}
 #bar small{color:var(--mute);font:400 13px var(--f);padding:0 10px}
 #nav h2{margin-top:10px}
 @media(max-width:900px){#bar{position:static}#nav button{min-height:36px}}
-:root{--ghost:#BDBDC0}:root[data-theme="dark"]{--ghost:#55585C}
+:root{--ghost:#BDBDC0;--tens:#B93A15;--comp:#3A3A3D;--load:#57575A}:root[data-theme="dark"]{--ghost:#55585C;--tens:#D2603A;--comp:#C9CACD;--load:#B4B4B2}
 #take{flex:0 0 100%;margin-top:6px;border-top:1px solid var(--soft);padding-top:8px;display:grid;gap:2px}#take:empty{display:none}
 #head{flex-wrap:wrap}#head>div:first-child{flex:1 1 0;min-width:0}
 #take b{font-weight:400;font-size:16px;line-height:1.35;color:var(--ink)}#take span{font-size:13px;color:var(--mute)}
@@ -41,26 +41,31 @@ button:hover{border-color:var(--mute)}
 #svgbox{flex:1;min-height:0;position:relative}#svgbox svg{position:absolute;inset:0;width:100%;height:100%}
 #svgbox text{font:400 12px var(--f);fill:var(--text)}@media(max-width:900px){#svgbox text.tag{font-size:26px;display:inline}}#svgbox .lab rect{fill:var(--bg);stroke:var(--soft)}#svgbox g.lab text{fill:var(--ink)}
 #svgbox text.tag{display:none}@media(max-width:900px){#svgbox text.tag{display:inline;font-size:26px}}
-.case{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border-radius:4px;border-color:transparent;background:none;padding:5px 6px;font-size:12px}.case[aria-pressed="true"]{background:var(--page);border-color:var(--soft)}.case small{display:block;color:var(--mute);font-size:11px}.case b{font-weight:400;color:var(--ink);white-space:nowrap}
+.case{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border-radius:4px;border-color:transparent;background:none;padding:5px 6px;font-size:13px}.case[aria-pressed="true"]{background:var(--page);border-color:var(--soft)}.case small{display:block;color:var(--mute);font-size:13px}.case b{font-weight:400;color:var(--ink);white-space:nowrap}
 #bar input[type=range]{width:120px;accent-color:#EA580C}
-#legend{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;color:var(--text);font-size:11px;padding-top:6px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;color:var(--text);font-size:13px;padding-top:6px}
 #legend i{display:inline-block;width:22px;height:0;margin-right:6px;vertical-align:middle}#legend i.sq{width:10px;height:10px}
-#note{font-size:11px;color:var(--mute);padding-top:3px}
-#info table{border-collapse:collapse;width:100%;font-size:12px;color:var(--text)}#info td,#info th{padding:2px 0;text-align:right;font-weight:400}#info th{color:var(--mute);font-size:11px}#info td:first-child,#info th:first-child{text-align:left}
-@media(max-width:900px){#stage.perf{height:auto}#svgbox{flex:none}#svgbox svg{position:static;display:block;height:auto}#svgbox .lab{display:none}#legend,#note{font-size:12px}}
+#note{font-size:13px;color:var(--mute);padding-top:3px}
+#info table{border-collapse:collapse;width:100%;font-size:13px;color:var(--text)}#info td,#info th{padding:2px 0;text-align:right;font-weight:400}#info th{color:var(--mute);font-size:13px}#info td:first-child,#info th:first-child{text-align:left}
+@media(max-width:900px){#stage.perf{height:auto}#svgbox{flex:none}#svgbox svg{position:static;display:block;height:auto}#svgbox .lab{display:none}}
 #asm{display:none;grid-column:1/-1;grid-row:2;width:100%;height:100%;min-height:0;border:0}
 #frame.asm #asm{display:block}#frame.asm #stage,#frame.asm #info{display:none}#frame.asm+#bar{display:none}
 @media(max-width:900px){#asm{grid-row:auto;height:1100px}}
 #truss{display:none;grid-column:1/-1;grid-row:2;width:100%;height:100%;min-height:0;border:0}
 #frame.truss #truss{display:block}#frame.truss #stage,#frame.truss #info{display:none}#frame.truss+#bar{display:none}
 @media(max-width:900px){#truss{grid-row:auto;height:82vh}}
+.ls{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;align-content:start;overflow:auto}
+.ls figure{min-width:0}.ls h3{font-size:14px;font-weight:400;color:var(--ink)}.ls p{font-size:13px;color:var(--text);min-height:38px;margin:2px 0 8px}
+#svgbox .ls svg{position:static;display:block;width:100%;height:auto;max-width:440px}#svgbox .ls text{font-size:13px;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+@media(min-width:901px){#asm{height:100%!important}}
+@media(max-width:900px){.ls{grid-template-columns:1fr;gap:22px}.ls p{min-height:0}}
 </style></head>
-<body><nav id="nav" aria-label="Pages"><a class="home" href="https://zhuo.nz/">ZHUO</a><h2>01 · Atrium</h2><button id="theme">Dark view</button></nav>
-<main><section id="frame"><header id="head"><div><h1>John W. Olver Design Building</h1><p id="sub">Original design: Leers Weinzapfel Associates · Independent study using my model of the atrium roof</p></div><div id="kind"></div><div id="take"></div></header>
+<body><nav id="nav" aria-label="Pages"><a class="home" href="https://zhuo.nz/">ZHUO <span lang="zh">拙</span></a><h2>01 · Atrium</h2><button id="theme">Dark view</button></nav>
+<main><section id="frame"><header id="head"><div><h1>John W. Olver Design Building</h1><p id="sub">Original design: Leers Weinzapfel Associates · Independent study using my model, not the original engineering</p></div><div id="kind"></div><div id="take"></div></header>
 <div id="stage"><img id="drawing" alt=""><div id="perf"><div id="svgbox" role="img"></div><div id="legend"></div><div id="note"></div></div></div><aside id="info" aria-live="polite"></aside><iframe id="asm" title="Column assembly animation"></iframe><iframe id="truss" title="One truss unit, scroll to follow the loads"></iframe>
 <footer id="foot">Preliminary analysis for design exploration only. Not for construction. To be verified by a qualified structural engineer.</footer></section>
 <div id="bar" role="group" aria-label="View controls"></div></main>
-<script>const PERF={}</script><script src="perf/loads.js?v=1797539328"></script><script src="perf/flow.js?v=1797539328"></script><script src="perf/util.js?v=1797539328"></script><script src="perf/deform.js?v=1797539328"></script><script src="perf/moment.js?v=1797539328"></script><script src="perf/react.js?v=1797539328"></script>
+<script>const PERF={}</script><script src="perf/loads.js?v=1798000200"></script><script src="perf/flow.js?v=1798000200"></script><script src="perf/util.js?v=1798000200"></script><script src="perf/deform.js?v=1798000200"></script><script src="perf/moment.js?v=1798000200"></script><script src="perf/react.js?v=1798000200"></script><script src="perf/lessons.js?v=1798000200"></script>
 <script>
 const pages=[
 ['overview','Overview','A long-span roof on timber trusses carries a garden above a column-free atrium.',
@@ -89,8 +94,10 @@ const pages=[
 ['moment','Bending moment','','','','','',[['Bending moment','','Bending moment of the atrium roof']]],
 ['react','Support reactions','','','','','',[['Support reactions','','Support reactions of the atrium roof']]]
 ,
-['assembly','Column assembly','','','','','',[['Assembly','','']]]
+['assembly','Column assembly','','','','','',[['Assembly','','']]],
+['lessons','Lessons','','','','','',[['Lessons','','Four lessons from the atrium roof study']]]
 ]
+const OVERVIEW="<dl class=\"ov-facts\"><dt>Location</dt><dd>Amherst, Massachusetts</dd><dt>Completed</dt><dd>2017</dd><dt>Floor area</dt><dd>about 8,130 m²</dd><dt>Truss spans</dt><dd>about 10–17 m</dd><dt>Original engineers</dt><dd>Equilibrium Consulting; Simpson Gumpertz &amp; Heger</dd></dl><div class=\"ov-sec\"><h3>Early risk</h3><p>The garden load, tie diameter and south column positions drive the results, and I had to assume all three. The central steel joint is the least resolved part: in a separate linear study, stress at a tie hole goes above the assumed yield strength.</p></div><div class=\"ov-sec\"><h3>Reference approach</h3><p>Settle the garden build-up and south column positions early. Size the ties for stiffness as well as strength, and develop the central joint with a steel fabricator at the same time.</p></div><div class=\"ov-sec\"><h3>About the original</h3><p><a href=\"https://www.aia.org/design-excellence/award-winners/john-w-olver-design-building-university-of-massachusetts-amherst\" target=\"_blank\" rel=\"noopener\">AIA award page ↗</a></p></div><div class=\"ov-sec\"><h3>Assumed</h3><p>Roof loads, tie diameter (50 mm in the roof model, 70 mm in the single-truss model), steel sections, south columns and connection details.</p></div><div class=\"ov-sec\"><h3>Not checked</h3><p>Snow, wind, earthquake, deflection limits, vibration, overall buckling, fire, foundations and the strength of the connections.</p></div>"
 const $=id=>document.getElementById(id)
 let dark=false,current=0,view=0
 const buttons=pages.map(([id,title])=>{
@@ -102,7 +109,8 @@ const buttons=pages.map(([id,title])=>{
 function assembly(){location.hash='assembly'}
 const heading=document.createElement('h2');heading.textContent='03 · Connections'
 const entry=document.createElement('button');entry.textContent='Column assembly';entry.onclick=assembly
-$('theme').before(heading,buttons[10])
+const heading4=document.createElement('h2');heading4.textContent='04 · Reflection'
+$('theme').before(heading,buttons[10],heading4,buttons[11])
 for(const i of [5,1,6,7,8,9])$('nav').insertBefore(buttons[i],buttons[2].previousElementSibling)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let request=0,position=0,active=-1,sequence=[]
@@ -157,27 +165,30 @@ function defPage(){
 function perfKey(){return current>4?pages[current][0]:current===1&&view===0?'flow':''}
 function drawPerf(){
  const P=PERF[perfKey()],d=dark?1:0
- $('stage').className='perf';$('svgbox').innerHTML=P.svg[d];$('svgbox').setAttribute('aria-label',pages[current][1])
+ $('stage').className='perf';$('svgbox').innerHTML=P.svg[d];if(perfKey()==='lessons'){$('svgbox').removeAttribute('role');$('svgbox').removeAttribute('aria-label')}else{$('svgbox').setAttribute('role','img');$('svgbox').setAttribute('aria-label',pages[current][1])}
  $('legend').innerHTML=P.legend[d];$('note').textContent=P.note
  $('take').innerHTML='<b>'+P.take[d][0]+'</b><span>'+P.take[d][1]+'</span>';$('info').innerHTML=P.panel[d]
  if(perfKey()==='deform')defPage()
 }
 function showAsm(){
  const f=$('asm')
- if(!f.getAttribute('src'))f.src='assembly.html?v=1797539328'+(dark?'#dark':'');else f.contentWindow.postMessage({dark},'*')
- $('take').innerHTML=dark?'<b>Weight goes down through steel; sideways load goes through the brace into the base.</b><span>Unfactored loads and assumed spans.</span>':'<b>One timber column shows two joints: a braced steel base, and a steel pintle that carries the column above through the floor.</b><span>Sizes and erection order are our assumptions.</span>'
+ if(!f.getAttribute('src'))f.src='assembly.html?v=1798000200'+(dark?'#dark':'');else f.contentWindow.postMessage({dark},'*')
+ $('take').innerHTML=dark?'<b>Weight goes down through steel; sideways load goes through the brace into the base.</b><span>Unfactored loads and assumed spans.</span>':'<b>One timber column shows two joints: a braced steel base, and a steel pintle that carries the column above through the floor.</b><span>Sizes and erection order are my assumptions.</span>'
 }
 $('asm').onload=()=>$('asm').contentWindow.postMessage({dark},'*')
 addEventListener('message',e=>{if(e.data&&e.data.height&&innerWidth<=900)$('asm').style.height=e.data.height+'px'})
 const SEC={structure:'intro',joint:'look',shoe:'end1'}
 const secPage=s=>s.startsWith('end')?4:['look','explode','pin','head','force','fea1','fea2'].includes(s)?3:2
-const TAKE=['<b>Four timber struts and four steel ties hold one joint in mid-air.</b><span>Scroll to follow the loads.</span>','<b>A typical symmetric unit: ties +365 kN, struts −183 kN.</b><span>Assumed loads and sizes; not the whole-roof model of 01 · Atrium.</span>']
+const tk=(b,p)=>'<b>'+b+'</b><span>'+p+'</span>'
+const TAKE={2:[tk('Four timber struts and four steel ties hold one joint in mid-air.','Size the ties for stiffness as well as strength. Scroll to follow the loads.'),tk('Typical unit with 70 mm ties: ties +365 kN, struts −183 kN.','A separate model from 01 · Atrium, which uses 50 mm ties and loads by zone.')],
+3:[tk('Eight members meet at one steel piece, each fixed by one pin.','Work through this piece with a steel fabricator early. Its strength is not established here.'),tk('In a linear study, 95th-percentile stress at one tie hole is 404–566 MPa, above assumed yield (about 355 MPa).','The joint is not resolved. The study uses its own assumed loads.')],
+4:[tk('The tie pulls each beam end inward and down.','Plan room for a steel support along both edges. The connection is not resolved.'),tk('With an assumed load factor of 1.42, each tie pulls 518 kN: 483 along the beam, 157 down and 102 sideways.','Plan a load path for all three parts. The connection is not resolved.')]}
 let trussReady=false,trussSec=''
 const trussSend=m=>$('truss').contentWindow.postMessage(m,'*')
 function showTruss(){
  const f=$('truss')
- $('take').innerHTML=TAKE[dark?1:0]
- if(!f.getAttribute('src'))f.src='truss/index.html?v=1797539328'+(dark?'#dark':'')
+ $('take').innerHTML=TAKE[current][dark?1:0]
+ if(!f.getAttribute('src'))f.src='truss/index.html?v=1798000200'+(dark?'#dark':'')
  else if(trussReady){trussSend({dark});if(secPage(trussSec)!==current)trussSend({go:SEC[pages[current][0]]})}
 }
 addEventListener('message',e=>{const m=e.data||{}
@@ -185,7 +196,7 @@ addEventListener('message',e=>{const m=e.data||{}
  if(!m.sec||!trussReady||current<2||current>4)return
  trussSec=m.sec
  const i=secPage(m.sec)
- if(i!==current){current=i;history.replaceState(null,'','#'+pages[i][0]);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('kind').textContent=pages[i][1]}
+ if(i!==current){current=i;history.replaceState(null,'','#'+pages[i][0]);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('kind').textContent=pages[i][1];$('take').innerHTML=TAKE[i][dark?1:0]}
 })
 function display(){
  cancelAnimationFrame(request);stopPlay()
@@ -213,7 +224,7 @@ function display(){
  Array.from($('bar').querySelectorAll('.choice')).forEach((b,i)=>b.setAttribute('aria-pressed',view===i))
 }
 const notes=[
- ['Each truss is hung at one end and propped at the other.','North end · steel truss','The timber beams sit on the bottom chord of a steel truss. It spans east to west and takes the load to columns at its ends.','South end · column','The beams rest on a steel edge beam carried by columns. Column positions are assumed in this study. The two beams of the west truss span about 16 and 17 m, and it is about 2.7 m deep in our model.'],
+ ['Each truss is hung at one end and propped at the other.','North end · steel truss','The timber beams sit on the bottom chord of a steel truss. It spans east to west and takes the load to columns at its ends.','South end · column','The beams rest on a steel edge beam carried by columns. Column positions are assumed in this study. The two beams of the west truss span about 16 and 17 m, and it is about 2.7 m deep in my model.'],
  ['Seven trusses deliver roof loads to two different support systems.','North · steel truss','The study model assumes support at both ends. The truss collects the reactions from the roof framing and transfers them to the end columns.','South · edge beam','Five assumed supports divide the edge beam into shorter spans. The column reactions depend on stiffness and loading as well as span.'],
  ['The ties suspend the joint below the beams.','Roof load','The arrows indicate downward loading on both beams. The thicker inclined lines are compression struts.','Tie action','The thinner lines connect the joint to the beam ends. Line weights distinguish members, not force magnitudes.'],
  ['Eight axial forces meet at the joint.','Compression','Four struts push down and inward. Four ties pull up and outward.','Equilibrium','Under symmetric geometry and loading, the horizontal components cancel and the vertical components balance.'],
@@ -227,6 +238,7 @@ function show(reset=true){
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
  $('kind').textContent=title
  $('info').innerHTML='<p class="ov-head">'+lead+'</p>'+[[h1,p1],[h2,p2]].map(([h,p])=>'<div class="ov-sec"><h3>'+h+'</h3><p>'+p+'</p></div>').join('')+(current>=3&&current<5?'<div class="ov-sec"><p>Concept detail from the study model. The built connection has not been verified.</p></div>':'')
+ if(current===0)$('info').insertAdjacentHTML('beforeend',OVERVIEW)
  $('info').scrollTop=0
  $('bar').replaceChildren()
  if(views.length>1&&(!dark||current===1))views.forEach(([label],i)=>{

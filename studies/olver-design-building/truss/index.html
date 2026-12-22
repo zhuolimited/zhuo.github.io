@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atrium truss unit · sample</title>
+<title>Atrium truss unit · John W. Olver Design Building</title>
 <style>
 :root{--bg:#F2F2EF;--ink:#18181A;--sub:#57575A;--note:#66666B;--orange:#A8735C;--blue:#7F9AAB;--col:420px}
 *{box-sizing:border-box;margin:0}
@@ -62,7 +62,7 @@ body{font:300 13px/1.55 "Zhuo Sans","Bahnschrift",sans-serif}
 main{margin-left:auto;padding:0 4px 0 22px;border-left:1px solid var(--hair)}
 h1{font-size:20px;line-height:1.35;margin-bottom:12px}
 h2{font-weight:400;font-size:16px;margin-bottom:10px}
-.k,.note,.num span,dl{font-size:12px}
+.k,.note,.num span,dl{font-size:13px}
 .num{gap:18px;flex-wrap:wrap}.num b{font-size:24px}
 #theme,#tag{display:none}
 #eng,#eng text{font-family:"Zhuo Sans","Bahnschrift",sans-serif}
@@ -76,13 +76,13 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
 <div id="stage"><img id="fea" alt="Stress plot"><svg id="eng" role="img" aria-label="Structural line drawing"></svg></div>
 <button id="theme">Structural view</button>
 <div id="err"></div>
-<div id="tag">Sample · Preliminary study only · Loads and member sizes are assumed</div>
+<div id="tag">Preliminary study only · Loads and member sizes are assumed</div>
 <main>
   <section data-s="intro">
 <div class="t-l">
-<h1>How the roof garden<br>spans the atrium</h1><p>In each bay, glulam struts and steel ties meet at a single joint below the roof beams. The six steps below trace the load through one truss.</p><p class="note">I modelled one symmetrical bay separately. Its results are independent of the full roof model in 01 · Atrium.</p>
+<h1>How the roof garden<br>spans the atrium</h1><p>In each bay, glulam struts and steel ties meet at a single joint below the roof beams. The six steps below trace the load through one truss.</p><p class="note">I modelled one symmetrical bay separately, with 70 mm ties and the heavier garden load. The roof model in 01 · Atrium uses 50 mm ties and loads by zone, so the forces differ.</p>
 </div>
-<div class="t-d"><div class="k">Structural view · one-unit model</div><h1>An inverted truss:<br>two beams, four struts, four ties, one joint</h1><p>The beams form a continuous compression chord. Struts and ties are pinned at both ends. The joint hangs 9 ft below the beams.</p><dl><dt>Span</dt><dd>16.20 m</dd><dt>Depth</dt><dd>2.74 m ≈ span / 6</dd><dt>Bay width</dt><dd>3.66 m</dd><dt>Beams</dt><dd>GL24h 900×470 (half modelled: 450×470)</dd><dt>Struts</dt><dd>GL24h Ø229</dd><dt>Ties</dt><dd>S355 Ø70</dd><dt>Model</dt><dd>Karamba, symmetric unit</dd></dl></div>
+<div class="t-d"><div class="k">Structural view · one-unit model</div><h1>An inverted truss:<br>two beams, four struts, four ties, one joint</h1><p>The beams form a continuous compression chord. Struts and ties are pinned at both ends. The joint hangs 9 ft below the beams.</p><dl><dt>Span</dt><dd>16.20 m</dd><dt>Depth</dt><dd>2.74 m ≈ span / 6</dd><dt>Bay width</dt><dd>3.66 m</dd><dt>Beams</dt><dd>GL24h 900×470 (half modelled: 450×470)</dd><dt>Struts</dt><dd>GL24h Ø229</dd><dt>Ties</dt><dd>S355 Ø70 (Ø50 in 01)</dd><dt>Model</dt><dd>Karamba, symmetric unit</dd></dl></div>
   </section>
   <section data-s="load">
 <div class="t-l">
@@ -100,23 +100,23 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
 <div class="t-l">
 <div class="k">Load path 3 / 6</div><h2>The four struts meet above the atrium</h2><p>The struts push down on a common steel joint. Four ties suspend it from the beam ends.</p>
 </div>
-<div class="t-d"><div class="k">System</div><h2>No diagonals: the bending stiffness of the beams keeps it stable</h2><p>Only pinned members hold the joint. When live load sits on one half of the span, the struts on the two sides carry different forces, and the continuous beams take the imbalance in bending.</p></div>
+<div class="t-d"><div class="k">System</div><h2>The continuous beams take the difference when strut forces are uneven</h2><p>Only pinned members hold the joint. When live load sits on one half of the span, the struts on the two sides carry different forces, and the beams take that difference in bending. I have not checked overall stability under uneven load.</p></div>
   </section>
   <section data-s="rod">
 <div class="t-l">
 <div class="k">Load path 4 / 6</div><h2>Four steel ties hang the joint from the beam ends</h2><p>The ties carry the largest axial forces in this model.</p><div class="num"><div class="max"><b data-v="拉杆拉力">365</b><span>kN · tension in each tie</span></div></div>
 </div>
-<div class="t-d"><div class="k">Ties</div><h2>Ties +<span data-v="拉杆拉力" data-f="0"></span> kN, the largest force</h2><p>The steel rods are slender, so their stress and elongation are well above those of the other members.</p><dl><dt>Length, joint to end pin</dt><dd><span data-x="LB"></span> m</dd><dt>Average tensile stress</dt><dd><span data-x="sigB"></span> MPa</dd><dt>Elongation</dt><dd><span data-v="拉杆伸长_mm" data-f="1"></span> mm</dd><dt>Diameter</dt><dd>Ø70 (assumed)</dd></dl></div>
+<div class="t-d"><div class="k">Ties</div><h2>Ties +<span data-v="拉杆拉力" data-f="0"></span> kN, the largest force</h2><p>The steel rods are slender, so their stress and elongation are well above those of the other members.</p><dl><dt>Length, joint to end pin</dt><dd><span data-x="LB"></span> m</dd><dt>Average tensile stress</dt><dd><span data-x="sigB"></span> MPa</dd><dt>Elongation</dt><dd><span data-v="拉杆伸长_mm" data-f="1"></span> mm</dd><dt>Diameter</dt><dd>Ø70 (assumed; Ø50 in 01)</dd></dl></div>
   </section>
   <section data-s="beam">
 <div class="t-l">
 <div class="k">Load path 5 / 6</div><h2>The pull returns to the beam as compression</h2><p>Each tie drags the beam end inward and the beam itself resists. The forces along the beam cancel within it; a smaller sideways part has to be taken by the floor and the neighbouring bays.</p><div class="num"><div><b data-v="梁端段轴压">340</b><span>kN · compression near the end</span></div><div><b data-v="支座竖向反力_每个">167</b><span>kN · vertical, each support</span></div></div>
 </div>
-<div class="t-d"><div class="k">Axial forces</div><h2>The beams are in compression; the unit balances itself lengthwise</h2><p>The beams take the horizontal pull of the ties. Cross struts at the third points carry the sideways part; at the ends it relies on the floor and the neighbouring bays.</p><dl><dt>Beam, end / middle</dt><dd>−<span data-v="梁端段轴压" data-f="0"></span> / −<span data-v="梁中段轴压" data-f="0"></span> kN</dd><dt>Cross struts</dt><dd>+<span data-v="横撑拉力" data-f="0"></span> kN</dd><dt>Vertical reaction</dt><dd><span data-v="支座竖向反力_每个" data-f="0"></span> kN × 4</dd><dt>Sideways reaction</dt><dd><span data-v="支座横向反力" data-f="0"></span> kN × 4</dd></dl></div>
+<div class="t-d"><div class="k">Axial forces</div><h2>The beams are in compression; the unit balances itself lengthwise</h2><p>The beams take the horizontal pull of the ties. Cross members at the third points carry the sideways part; at the ends it relies on the floor and the neighbouring bays.</p><dl><dt>Beam, end / middle</dt><dd>−<span data-v="梁端段轴压" data-f="0"></span> / −<span data-v="梁中段轴压" data-f="0"></span> kN</dd><dt>Cross members (tension)</dt><dd>+<span data-v="横撑拉力" data-f="0"></span> kN</dd><dt>Vertical reaction</dt><dd><span data-v="支座竖向反力_每个" data-f="0"></span> kN × 4</dd><dt>Sideways reaction</dt><dd><span data-v="支座横向反力" data-f="0"></span> kN × 4</dd></dl></div>
   </section>
   <section data-s="slider">
 <div class="t-l">
-<div class="k">Load path 6 / 6 · try it</div><h2>Most of the sag comes from the thin steel ties</h2><p>Drag the slider to change the tie diameter. The wireframe exaggerates deflection by a factor of 40.</p>
+<div class="k">Load path 6 / 6 · try it</div><h2>Thicker ties reduce the sag</h2><p>Drag the slider to change the tie diameter. At 50 mm it matches the ties in the 01 · Atrium model, but not its loads. The wireframe exaggerates deflection by a factor of 40.</p>
 </div>
 <div class="t-d"><div class="k">Stiffness</div><h2>Thicker ties bring the beam closer to a three-span continuous beam</h2><p>Tie diameter sets how stiff the two elastic supports are, so deflection and beam moments change together.</p></div>
     <input id="d" type="range" min="38" max="90" step="2" value="70" aria-label="Tie diameter">
@@ -125,7 +125,7 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
   </section>
   <section data-s="look">
 <div class="t-l">
-<div class="k">Joint 1 / 5</div><h2>Eight members meet one steel piece</h2><p>A short steel tube with eight fins. Each member lines up with its own fin and is fixed by one pin.</p>
+<div class="k">Joint 1 / 5</div><h2>Eight members meet one steel piece</h2><p>A solid steel core with eight connection plates, called fins here. I reconstructed it from a published design drawing and could not confirm what was built. Each member lines up with its own fin and is fixed by one pin.</p>
 </div>
 <div class="t-d"><div class="k">Joint · free body</div><h2>Eight forces through one point</h2><p>Four ties pull outward and up; four struts push inward and down. With symmetric geometry and load, each group is equal.</p><dl><dt>Ties</dt><dd><span data-v="拉杆拉力" data-f="0"></span> kN × 4</dd><dt>Struts</dt><dd><span data-v="压杆压力" data-f="0"></span> kN × 4</dd></dl></div>
   </section>
@@ -139,11 +139,11 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
 <div class="t-l">
 <div class="k">Joint 3 / 5</div><h2>How the pins connect to the fins</h2><p>A pin passes through the two cheeks and the fin between them. Split pins retain it. In the model, the ends rotate freely and transfer axial force only.</p>
 </div>
-<div class="t-d"><div class="k">Joint · pins</div><h2>Pin shear and bearing at the holes</h2><p>Each pin has two shear planes. The fins and the bearing at the holes are more likely to govern; the joint body still needs its own analysis.</p><dl><dt>Pin diameter</dt><dd>ties Ø76 · struts Ø64 (assumed)</dd></dl></div>
+<div class="t-d"><div class="k">Joint · pins</div><h2>Pin shear and bearing at the holes</h2><p>Each pin has two shear planes. The fins, the bearing at the holes and pin bending still need checking.</p><dl><dt>Pin diameter</dt><dd>ties Ø76 · struts Ø64 (assumed)</dd></dl></div>
   </section>
   <section data-s="head">
 <div class="t-l">
-<div class="k">Joint 4 / 5</div><h2>Where timber meets steel</h2><p>In compression the force passes from the collar of the cast head straight into the end grain, the strongest direction of the wood. Glued-in rods hold the two together and matter mainly in tension.</p><p class="note">Rod and glue dimensions are assumed; they only illustrate the construction.</p>
+<div class="k">Joint 4 / 5</div><h2>Where timber meets steel</h2><p>In compression the force passes from the collar of the cast head straight into the end grain, parallel to the timber fibres. Glued-in rods hold the two together and matter mainly in tension.</p><p class="note">Rod and glue dimensions are assumed; they only illustrate the construction.</p>
 </div>
 <div class="t-d"><div class="k">Joint · cast head</div><h2>Stress is low in compression</h2><p>A trial finite element run on simplified geometry. The rounded tip and nut seats are almost idle in compression and only act in tension.</p><dl><dt>Bearing on collar face</dt><dd>4.86 MPa</dd><dt>Mesh</dt><dd>6 mm and 4 mm give the same peak</dd><dt>Yield strength</dt><dd>345 MPa (assumed, not checked with a maker)</dd></dl></div>
   </section>
@@ -151,21 +151,21 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
 <div class="t-l">
 <div class="k">Joint 5 / 5</div><h2>The forces cancel here</h2><p>Ties pull outward and up, struts push inward and down. Horizontal parts cancel in pairs; the vertical components balance in this symmetrical model.</p><div class="num"><div class="max"><b>4 × <i data-v="P_压杆竖向分力" style="font-style:normal">119</i></b><span>kN ↑ vertical part of the ties</span></div><div><b>4 × <i data-v="P_压杆竖向分力" style="font-style:normal">119</i></b><span>kN ↓ vertical part of the struts</span></div></div><p class="note">Idealised as symmetric; the real bays are trapezoidal.</p>
 </div>
-<div class="t-d"><div class="k">Joint · equilibrium</div><h2>The force polygon closes</h2><p>In elevation the ties lie flatter and the struts stand steeper, yet both groups rise by the same amount.</p><dl><dt>Not yet checked</dt><dd>fins, tube, welds</dd></dl></div>
+<div class="t-d"><div class="k">Joint · equilibrium</div><h2>The force polygon closes</h2><p>In elevation the ties lie flatter and the struts stand steeper, yet their vertical force components balance.</p><dl><dt>Not yet checked</dt><dd>fins, core, welds</dd></dl></div>
   </section>
   <section data-s="fea1">
 <div class="t-l"><div class="k">Joint · stress check 1 / 2</div><h2>Cast head in compression and tension</h2><p>A trial finite element run on a simplified cast head at 200 kN. Left, compression, the working case. Right, tension, for comparison only.</p><div class="num"><div><b>64</b><span>MPa · peak, compression</span></div><div><b>82</b><span>MPa · peak, tension</span></div></div></div>
 <div class="t-d"><div class="k">Joint · stress check 1 / 2</div><h2>Cast head at 200 kN</h2><p>Linear elastic, simplified geometry. The peak sits at the pin hole.</p><dl><dt>Compression / tension</dt><dd>64 / 82 MPa</dd><dt>Bearing on collar face</dt><dd>4.86 MPa</dd><dt>Yield strength</dt><dd>345 MPa (assumed)</dd></dl></div>
   </section>
   <section data-s="fea2">
-<div class="t-l"><div class="k">Joint · stress check 2 / 2</div><h2>Central piece: stress gathers around the tie pin holes</h2><p>A separate study of the steel core and its eight fins, with assumed dimensions and loads. They are not the forces of the unit above. The results identify areas for further investigation. They do not establish the capacity of the joint.</p><div class="num"><div><b>404</b><span>MPa · tie hole, even load</span></div><div class="max"><b>566</b><span>MPa · same hole, imbalance</span></div></div></div>
-<div class="t-d"><div class="k">Joint · stress check 2 / 2</div><h2>Unbalanced load raises the hole stress</h2><p>95th percentile of nodal stress on one tie hole wall. Pin contact, clearance and welds are not modelled.</p><dl><dt>Even load</dt><dd>404 MPa</dd><dt>Diagonal imbalance</dt><dd>566 MPa</dd><dt>Material model</dt><dd>linear elastic</dd></dl></div>
+<div class="t-l"><div class="k">Joint · stress check 2 / 2</div><h2>Central piece: stress gathers around the tie pin holes</h2><p>A separate study of the steel core and its eight fins, with assumed dimensions and loads. They are not the forces of the unit above.</p><p>Both values are above about 355 MPa, the yield strength I assumed (S355 steel). In a linear study this points to a risk of local yielding. The next step would be to model pin contact and yielding. The strength of the joint is still unresolved.</p><div class="num"><div><b>404</b><span>MPa · tie hole, even load</span></div><div class="max"><b>566</b><span>MPa · same hole, imbalance</span></div></div></div>
+<div class="t-d"><div class="k">Joint · stress check 2 / 2</div><h2>Unbalanced load raises the hole stress</h2><p>95th percentile of nodal stress on one tie hole wall. Pin contact, clearance and welds are not modelled. Even load is 390 kN per tie and 180 kN per strut; the imbalance scales opposite pairs by 1.4 and 0.6. Both values are above the assumed yield, which points to a risk of local yielding. The joint is not resolved.</p><dl><dt>Even load</dt><dd>404 MPa</dd><dt>Diagonal imbalance</dt><dd>566 MPa</dd><dt>Yield strength, S355</dt><dd>about 355 MPa (assumed)</dd><dt>Material model</dt><dd>linear elastic</dd></dl></div>
   </section>
   <section data-s="end1">
 <div class="t-l">
 <div class="k">Beam end 1 / 2</div><h2>At the beam end, the tie pulls inward and down</h2><p>The joint below hangs from the ties, so each tie drags on the beam end: along the beam toward mid-span, and downward. The beam takes the first part in compression. The second has to reach a support.</p>
 </div>
-<div class="t-d"><div class="k">Beam end · pull</div><h2>Tie force components</h2><p>Per tie, design values. The connection itself is shown in grey because it is not resolved.</p><dl><dt>Tie force</dt><dd><span data-sh="T" data-p=""></span> kN</dd><dt>Along / vertical / sideways</dt><dd><span data-sh="Fx" data-p=""></span> / <span data-sh="Fz" data-p=""></span> / <span data-sh="Fy" data-p=""></span> kN</dd></dl></div>
+<div class="t-d"><div class="k">Beam end · pull</div><h2>Tie force components</h2><p>Per tie, with an assumed load factor of 1.42. The connection itself is shown in grey because it is not resolved.</p><dl><dt>Tie force</dt><dd><span data-sh="T" data-p=""></span> kN</dd><dt>Along / vertical / sideways</dt><dd><span data-sh="Fx" data-p=""></span> / <span data-sh="Fz" data-p=""></span> / <span data-sh="Fy" data-p=""></span> kN</dd></dl></div>
   </section>
   <section data-s="end2">
 <div class="t-l">
@@ -175,9 +175,9 @@ h2{font-weight:400;font-size:16px;margin-bottom:10px}
   </section>
 </main>
 
-<script src="data.js?v=1797539328"></script>
-<script src="eng.js?v=1797539328"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="data.js?v=1798000200"></script>
+<script src="eng.js?v=1798000200"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -259,7 +259,7 @@ const lines=new THREE.Group(); scene.add(lines);
   const seg=(a,b,col)=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a,b),1,.014,8),
     new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true}));m.renderOrder=7;lines.add(m)};
   seg(V(6.2,-.385-(7.2375-6.2)*RS,z),V(8.35,-.385+(8.35-7.2375)*RS,z),ORANGE);
-  seg(V(8.0975,-1.25,z),V(8.0975,.45,z),0x8FA9BA);
+  seg(V(8.0975,-1.25,z),V(8.0975,.45,z),0x8A8B90);
   seg(V(6.9,ZC,z),V(8.6,ZC,z),DARK);
   const dot=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),new THREE.MeshBasicMaterial({color:DARK,depthTest:false,transparent:true}));
   dot.position.copy(O); dot.renderOrder=8; lines.add(dot); }

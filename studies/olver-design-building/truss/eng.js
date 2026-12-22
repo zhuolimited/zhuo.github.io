@@ -4,7 +4,7 @@
 const L=16.195, B=3.6576, H=2.7432, E=.385, S=.86, DY=1.5288, q=20.639;
 const BL=Math.hypot(L/2-S,DY,H-E), SL=Math.hypot(L/6,DY,H-E);
 const NS='http://www.w3.org/2000/svg';
-const C={ink:'#E6E6E4',text:'#B4B4B2',mute:'#8D8F92',line:'#6A6D70',soft:'#3A3D42',T:'#F97316',Cm:'#6F9BF0',max:'#F97316'};
+const C={ink:'#E6E6E4',text:'#B4B4B2',mute:'#8D8F92',line:'#6A6D70',soft:'#3A3D42',T:'#D2603A',Cm:'#C9CACD',max:'#F97316'};
 const hub=[0,0,-H], Y=[-B/2,B/2];
 const ends=[], thirds=[], rods=[], struts=[], beams=[], cross=[], arms=[];
 for(const y of Y){
@@ -54,8 +54,8 @@ const all=()=>[...beams.map(m=>[m[0],m[1]]),...cross,...struts,...rods];
 function skeleton(P,col=C.line,w=1){all().forEach(([a,b])=>line(P(a),P(b),col,w)); arms.forEach(([a,b])=>line(P(a),P(b),col,.8,{'stroke-dasharray':'2 3'}))}
 function legend(items,note){
   let x=26; const y=Hh-46;
-  for(const [col,label,w] of items){line([x,y-4],[x+18,y-4],col,w||3); const t=text([x+25,y],label,{anchor:'start',size:12}); x+=40+t.getComputedTextLength()}
-  if(note) text([26,y+20],note,{anchor:'start',size:12,fill:C.mute});
+  for(const [col,label,w] of items){line([x,y-4],[x+18,y-4],col,w||3); const t=text([x+25,y],label,{anchor:'start',size:13}); x+=40+t.getComputedTextLength()}
+  if(note){let rows=[note]; if(note.length*6.3>W-40){const i=note.lastIndexOf(' ',Math.ceil(note.length/2)+4); rows=[note.slice(0,i),note.slice(i+1)]} rows.forEach((r,i)=>text([26,y+20-(rows.length-1)*3+i*15],r,{anchor:'start',size:13,fill:C.mute}))}
 }
 // 轴力图：线宽 ∝ |N|
 const wN=N=>1+Math.abs(N)/386*7;
@@ -243,7 +243,7 @@ force(c){
 }};
 
 window.ENG={draw(name,target,c){
-  svg=target; W=svg.clientWidth; Hh=svg.clientHeight;
+  svg=target; const kk=Math.max(1,430/svg.clientWidth,(name==='pin'?550:460)/svg.clientHeight); W=svg.clientWidth*kk; Hh=svg.clientHeight*kk;
   svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`); svg.replaceChildren();
   D[name](c,window.DATA.shoe);
 }};

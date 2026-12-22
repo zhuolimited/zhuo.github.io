@@ -803,7 +803,7 @@ function mode(on){
   $("kind").textContent=on?"Load path":"Connections";
   $("legend").hidden=on; $("lines").hidden=!on;
   if(on){ saved=pos; step=STEPS.length-1; pos=STEPS.length; readout.textContent="How the load travels";
-    $("text").textContent="Solid arrows: weight. Dashed arrows: sideways load. The brace takes tension or compression as the wind or ground motion reverses.";
+    $("text").textContent="Solid arrows: weight. Dashed arrows: sideways load, direction only. The brace takes tension or compression as the wind or ground motion reverses.";
     dots.forEach(b=>b.setAttribute("aria-pressed",false)); redraw(); }
   else { $("text").textContent=""; setPos(saved); }
 }

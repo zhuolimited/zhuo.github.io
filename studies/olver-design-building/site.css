@@ -86,3 +86,4 @@ body[data-take="assembly"] #stage{-webkit-mask-image:linear-gradient(to right,tr
 :root:not([data-theme="dark"]) .t-d{display:none}
 :root[data-theme="dark"] .t-d{display:inline}
 .ov-img img{filter:none!important}.ov-img img.cv-d{display:none}.dark .ov-img img.cv-l,:root[data-theme="dark"] .ov-img img.cv-l{display:none}.dark .ov-img img.cv-d,:root[data-theme="dark"] .ov-img img.cv-d{display:block}
+@media screen{html body #nav h2,html body #nav h2~h2{font-size:13px}.ov-sec h3{font-size:13px}.home{font-size:13px}}
