@@ -13,9 +13,9 @@ h1{font-size:18px;font-weight:500;margin:0}
 .take{font-size:15px;margin-top:12px}
 #stage{position:relative;min-height:600px;touch-action:none}
 #stage canvas{display:block;width:100%;cursor:grab}
-#readout,#hint{position:absolute;bottom:0;font:11px ui-monospace,Consolas,monospace;color:var(--mute)}
-#readout{right:0;text-align:right}#hint{left:0;letter-spacing:.06em;text-transform:uppercase}
-.chap{font:11px ui-monospace,Consolas,monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+#readout,#hint{position:absolute;bottom:0;color:var(--mute)}
+#readout{right:0;text-align:right}#hint{left:0}
+.chap{color:var(--mute)}
 .verdict{font-size:17px;margin:4px 0 12px;min-height:2.9em}
 #notes{padding:0;margin:0;list-style:none;min-height:7.5em}
 #notes li{border-top:1px solid var(--soft);padding:7px 0;font-size:13px}
@@ -50,20 +50,22 @@ button{font-weight:400}
 #info{min-height:0;overflow:auto}
 #chapters{margin-bottom:6px}
 @media(max-width:640px){html,body{overflow:auto}#frame{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:60vh auto auto;padding:0}#stage{min-height:0}}
+.note,.keys span,.chap,#readout,#hint{font-size:13px}.note{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--mute);padding-top:8px;margin-bottom:0}#frame{grid-template-columns:minmax(0,1fr) 288px}
+@media(max-width:640px){#frame{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <div id="frame">
  <header><h1>Timber tower · assembly</h1>
   <div class="sub">Concept-stage study with our own model</div>
-  <div class="take">In this small glulam tower, members lap flat against each other, and a single bolt clamps two, three or four layers at once.</div></header>
+  <div class="take">In this small glulam tower, members lap flat against each other, and one bolt clamps two, three or four layers at once.</div></header>
  <div id="stage"><div id="hint">Drag to turn · Space to play · ← → steps</div><div id="readout"></div></div>
  <div id="info">
   <div class="chap" id="chap"></div>
   <p class="verdict" id="title"></p>
   <ul id="notes"></ul>
-  <dl><dt>Height</dt><dd>about 6.5 m</dd><dt>Timber</dt><dd>Glulam GL24h</dd><dt>Structural members</dt><dd id="nS"></dd><dt>Bolts in timber</dt><dd>48 × M16</dd>
+  <dl id="facts"><dt>Height</dt><dd>about 6.5 m</dd><dt>Timber</dt><dd>Glulam GL24h</dd><dt>Structural members</dt><dd id="nS"></dd><dt>Bolts in timber</dt><dd>48 × M16</dd>
    <dt>Layers clamped</dt><dd>2 · 3 · 4</dd><dt>Foundations</dt><dd>8 helical piles</dd></dl>
   <div class="keys" id="keys"></div>
-  <p class="note">Indicative details. Pile sizes, strut-foot plate, toothed plates and edge distances to be confirmed by the supplier and engineer.</p>
+  <p class="note" id="nc">Indicative sequence and details. Temporary supports and wind during erection are not designed. Pile sizes, strut-foot plate, toothed plates and edge distances to be confirmed by the supplier and engineer.</p>
  </div>
  <div id="bar">
   <div id="chapters"></div>
@@ -75,34 +77,35 @@ button{font-weight:400}
 <script src="data.js"></script>
 <script>
 document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||'light';
-addEventListener('message',e=>{if(e.data&&e.data.theme)document.documentElement.dataset.theme=e.data.theme;});
+const isDark=()=>document.documentElement.dataset.theme==='dark';
+addEventListener('message',e=>{if(e.data&&e.data.theme){document.documentElement.dataset.theme=e.data.theme;paint();}});
 const $=id=>document.getElementById(id), D=window.TOWER, V3=THREE.Vector3;
 const HEX={wood:0xEAE3D6,acc:0xE4DED2,hut:0xD8D4CC,sheet:0xCFCBC4,glass:0xC4C8CC,hot:0xD39A55,steel:0xB8BDC3,pile:0x8E959D,plate:0x2E9BD0,edge:0x3a3936,
-           mark:0x55524c,b2:0x9AA3AD,b3:0x2F6E6A,b4:0xE0662F};
+           mark:0x55524c,b2:0xA9ADB2,b3:0x55585C,b4:0xEA580C};
 const CH=['Foundation','Frame','Platform','Roof','Fit-out','Joints'];
 // ---------- 步骤（时间轴）----------
 const O={x:750,y:-750,z:2600,s:9600,az:-52,el:20};
 const at=(o,k)=>Object.assign({},O,o,k);
 const STEPS=[
- {id:'intro',ch:0,dur:5.2,t:'One bolt, four layers',n:['The joint the whole tower is built around','Brace, beam, column, brace: one M16 through all four','Toothed plates hidden between the layers do the gripping']},
- {id:'layout',ch:0,dur:2.6,t:'Set out eight pile positions',n:['Four under the columns','Four under the ground struts'],cam:at({z:-200,s:7000,el:30})},
- {id:'piles',ch:0,dur:9,t:'Screw in the helical piles',n:['No concrete to carry in: steel piles are screwed into the ground','Column piles ø114, blade ø300, 1.8 m deep','Strut piles ø89, blade ø250, 1.5 m deep'],cam:at({z:-850,s:5600,el:7})},
- {id:'columns',ch:0,dur:4.6,t:'Stand the four columns',n:['A steel shoe is bolted to each column foot before lifting','Column ends stay 200 mm above the ground','4 × M12 to the pile head'],cam:at({z:2300,s:9200,el:16})},
- {id:'beams0',ch:1,dur:3.4,t:'Bottom beams, outside the columns',n:['East and west faces run 200 mm higher','So beams from two directions cross without any notching'],cam:at({z:1300,s:6200,el:18})},
+ {id:'intro',w:['Brace, beam, column, brace: one bolt through all four'],ch:0,dur:5.2,t:'One bolt, four layers',n:['The joint the whole tower is built around','Brace, beam, column, brace: one M16 through all four','Toothed plates hidden between the layers do the gripping']},
+ {id:'layout',w:['Four under the columns, four under the outer struts'],ch:0,dur:2.6,t:'Set out eight pile positions',n:['Four under the columns','Four under the outer struts'],cam:at({z:-200,s:7000,el:30})},
+ {id:'piles',w:['Steel piles are screwed into the ground; no concrete to carry in'],ch:0,dur:9,t:'Screw in the helical piles',n:['No concrete to carry in: steel piles are screwed into the ground','Column piles ø114, blade ø300, 1.8 m deep','Strut piles ø89, blade ø250, 1.5 m deep'],cam:at({z:-850,s:5600,el:7})},
+ {id:'columns',w:['A steel shoe is bolted to each foot before lifting'],ch:0,dur:4.6,t:'Stand the four columns',n:['A steel shoe is bolted to each column foot before lifting','Column ends stay 200 mm above the ground','4 × M12 to the pile head'],cam:at({z:2300,s:9200,el:16})},
+ {id:'beams0',w:['Beams from two directions sit at different heights, so they cross without notches'],ch:1,dur:3.4,t:'Bottom beams, outside the columns',n:['East and west faces run 200 mm higher','So beams from two directions cross without any notching'],cam:at({z:1300,s:6200,el:18})},
  {id:'braces0',ch:1,dur:3.4,t:'Bottom braces, inside the columns',n:['Each column is now sandwiched between beam and brace'],cam:at({z:1300,s:6200,el:18,az:-40})},
  {id:'frame2',ch:1,dur:11,t:'Middle beams and outer braces',n:['Where two tiers of bracing meet, one bolt clamps four layers','A toothed plate goes into each timber interface','The same joint occurs once on every face'],seq:2,slow:1.6,
    cam:{focus:1,s:1700,az:-66,el:14},keys:[[.54,{focus:1,s:1500,az:-58,el:14}],[.82,at({z:2300,s:7400,el:16})]]},
  {id:'platform',ch:2,dur:3,t:'Platform beams',n:['East and west beams run long at the south end to carry the platform edge'],cam:at({z:3200,s:7200,el:18})},
- {id:'struts',ch:2,dur:4,t:'Ground struts',n:['80 × 80 timber struts, one pair on the south and north faces','Lower end bolted to a plate on the pile head'],cam:at({z:1800,s:9800,el:14})},
+ {id:'struts',w:['One pair on the south face, one on the north'],ch:2,dur:4,t:'Outer struts',n:['80 × 80 timber struts, one pair on the south and north faces','Lower end bolted to a plate on the pile head'],cam:at({z:1800,s:9800,el:14})},
  {id:'deck',ch:2,dur:3,t:'Joists and platform deck',n:['Joists rest on the east and west platform beams'],cam:at({z:3700,s:5200,el:30})},
  {id:'ladder',ch:2,dur:2.6,t:'Ladder',n:['Access for the rest of the work'],cam:at({z:2000,s:8200,el:18})},
  {id:'eave',ch:3,dur:4,t:'Eave beams and short braces',n:['Short braces at roof level sit inside the columns'],cam:at({z:5300,s:6000,el:18})},
  {id:'roof',ch:3,dur:4,t:'Rafters and eave struts',n:['Eave struts lie flat on the column','Their top ends are cut to sit under the rafter'],cam:at({z:5200,s:7000,el:26})},
  {id:'hut',ch:4,dur:5,t:'The hide on the platform',n:['Light wall panels, bench, shelf, windows and door'],cam:at({z:4700,s:5000,el:22})},
  {id:'roofing',ch:4,dur:4,t:'Purlins and roof sheeting',n:['Purlins laid flat across the two rafters'],cam:at({z:4300,s:7000,el:30})},
- {id:'spin',ch:4,dur:7,t:'The complete tower',n:['44 structural members and 77 fit-out parts','48 bolts in timber, 8 helical piles'],cam:at({}),keys:[[1,at({az:308})]]},
- {id:'xray',ch:5,dur:6,t:'48 bolts, three kinds',n:['Timber made transparent: only bolts and toothed plates remain','Colour shows how many layers each bolt clamps (bolts drawn enlarged)'],cam:at({az:-40,el:16,s:7600,z:3200})},
- {id:'explode',ch:5,dur:8.5,t:'Layer by layer',n:['Every member slides out along its face by its layer','Inner brace · column · beam · outer brace','East and west faces sit 200 mm higher, so layers from two directions never collide'],cam:at({az:-36,el:22,s:11000,z:2500})}];
+ {id:'spin',w:['44 timber pieces, 48 bolts, 8 piles'],ch:4,dur:7,t:'The complete tower',n:['44 structural members and 77 fit-out parts','48 bolts in timber, 8 helical piles'],cam:at({}),keys:[[1,at({az:308})]]},
+ {id:'xray',w:['Timber made transparent; colour shows how many layers each bolt clamps'],ch:5,dur:6,t:'48 bolts, three kinds',n:['Timber made transparent: only bolts and toothed plates remain','Colour shows how many layers each bolt clamps (bolts drawn enlarged)'],cam:at({az:-40,el:16,s:7600,z:3200})},
+ {id:'explode',w:['Every member slides out by its layer'],ch:5,dur:8.5,t:'Layer by layer',n:['Every member slides out along its face by its layer','Inner brace · column · beam · outer brace','East and west faces sit 200 mm higher, so layers from two directions never collide'],cam:at({az:-36,el:22,s:11000,z:2500})}];
 let T=0;STEPS.forEach((s,i)=>{s.i=i;s.t0=T;T+=s.dur;s.t1=T;});
 const SID=Object.fromEntries(STEPS.map(s=>[s.id,s]));
 const chStart=CH.map((_,c)=>STEPS.find(s=>s.ch===c).t0);
@@ -254,8 +257,20 @@ function update(t){
   $('readout').textContent=`structure ${nS}/${D.nTimber} · bolts ${nB}/48 · fit-out ${nA}/${D.nAcc}`;
 }
 
+// ---------- 两版：浅色 = 白模、少字；深色 = 暗件 + 亮线、完整数据 ----------
+const FACTS=$('facts').innerHTML,NOTE=$('nc').innerHTML;
+const DK={wood:0x3A3B3D,acc:0x2E2F31,hut:0x2C2D2F,sheet:0x2A2B2D,glass:0x33373B};
+items.forEach(it=>{it.lt=it.base.getHex();});
+function paint(){const k=isDark();
+  items.forEach(it=>{const n=Object.keys(DK).find(q=>HEX[q]===it.lt);it.base.setHex(k&&n?DK[n]:it.lt);if(it.cat!=='wood'&&it.cat!=='acc')it.m.color.copy(it.base);it.e.color.setHex(k?0xC9CACD:HEX.edge);});
+  tparts.forEach(tp=>tp.mats.forEach(o=>{if(o.h0===undefined)o.h0=o.m.color.getHex();o.m.color.setHex(k&&o.h0===HEX.wood?DK.wood:o.h0);o.e.color.setHex(k?0xC9CACD:HEX.edge);}));
+  marks.forEach(m=>{m.grp.traverse(x=>{if(x.material)x.material.color.setHex(k?0xC9CACD:HEX.mark);});});
+  BC[3].setHex(k?0xE6E6E4:HEX.b3);BC[2].setHex(k?0x6A6D70:HEX.b2);
+  $('facts').innerHTML=k?FACTS:'<dt>Timber pieces</dt><dd id="nS"></dd><dt>Bolts in timber</dt><dd>48</dd><dt>Screw piles</dt><dd>8</dd>';
+  $('nS').textContent=D.nTimber;
+  $('nc').innerHTML=k?NOTE:'Indicative sequence. Not designed: temporary supports, wind during erection. Sizes and edge distances to be confirmed.';
+  cur=-1;dirty=true;}
 // ---------- 界面 ----------
-$('nS').textContent=D.nTimber;
 $('chapters').innerHTML=CH.map((c,i)=>`<button type="button" data-ch="${i}">${c}</button>`).join('');
 document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{seek(chStart[+b.dataset.ch]+.001);play(true);});
 const scrub=$('scrub');scrub.max=T;
@@ -263,10 +278,10 @@ $('ticks').innerHTML=STEPS.map(s=>`<i class="${chStart.includes(s.t0)?'c':''}" s
 let t=0,playing=false,dirty=true,cur=-1;
 function stepAt(t){let k=0;STEPS.forEach((s,i)=>{if(t>=s.t0)k=i;});return k;}
 function ui(){const k=stepAt(t),s=STEPS[k];scrub.value=t;
-  if(k!==cur){cur=k;$('chap').textContent=`${CH[s.ch]} · ${k+1} / ${STEPS.length}`;$('title').textContent=s.t;$('notes').innerHTML=s.n.map(x=>`<li>${x}</li>`).join('');
+  if(k!==cur){cur=k;$('chap').textContent=`${CH[s.ch]} · ${k+1} / ${STEPS.length}`;$('title').textContent=s.t;$('notes').innerHTML=(isDark()?s.n:s.w||s.n.slice(0,1)).map(x=>`<li>${x}</li>`).join('');
     document.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ch===s.ch));
-    $('keys').innerHTML=s.ch===5?[['b2','2 layers · 28'],['b3','3 layers · 16'],['b4','4 layers · 4'],['plate','Toothed plate']].map(([h,x])=>`<span><i style="background:#${HEX[h].toString(16).padStart(6,'0')}"></i>${x}</span>`).join('')
-      :[['wood','Glulam GL24h'],['hot','Being placed'],['steel','Steel'],['plate','Toothed plate']].map(([h,x])=>`<span><i style="background:#${HEX[h].toString(16).padStart(6,'0')}"></i>${x}</span>`).join('');}
+    $('keys').innerHTML=s.ch===5?[['b2','2 layers · 28'],['b3','3 layers · 16'],['b4','4 layers · 4'],['plate','Toothed plate']].map(([h,x])=>`<span><i style="background:#${(BC[h[1]]?BC[h[1]].getHex():HEX[h]).toString(16).padStart(6,'0')}"></i>${x}</span>`).join('')
+      :[['wood',isDark()?'Glulam GL24h':'Timber'],['hot','Being placed'],['steel','Steel'],['plate','Toothed plate']].map(([h,x])=>`<span><i style="background:#${(isDark()&&DK[h]||HEX[h]).toString(16).padStart(6,'0')}"></i>${x}</span>`).join('');}
   $('play').textContent=playing?'Pause':t>=T-.01?'Replay':'Play';}
 function seek(x){t=Math.max(0,Math.min(T,x));dirty=true;}
 function play(on){playing=on;if(on&&t>=T-.01)t=0;dirty=true;}
@@ -276,6 +291,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.key!==' ')return
   if(e.key===' '){e.preventDefault();play(!playing);}
   if(e.key==='ArrowRight'){e.preventDefault();play(false);seek(STEPS[Math.min(STEPS.length-1,k+1)].t0+.001);}
   if(e.key==='ArrowLeft'){e.preventDefault();play(false);seek(t-STEPS[k].t0>.6?STEPS[k].t0+.001:STEPS[Math.max(0,k-1)].t0+.001);}});
+paint();
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(playing){t+=dt;if(t>=T){t=T;playing=false;}dirty=true;}
