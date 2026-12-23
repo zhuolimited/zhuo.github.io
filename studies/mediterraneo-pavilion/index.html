@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mediterráneo Pavilion | ZHUO</title>
+<meta name="description" content="How do two rows of timber frames hold up a hanging roof the size of a square? Independent study."><meta property="og:type" content="website"><meta property="og:site_name" content="ZHUO"><meta property="og:title" content="Mediterráneo Pavilion | ZHUO"><meta property="og:description" content="How do two rows of timber frames hold up a hanging roof the size of a square? Independent study."><meta property="og:url" content="https://zhuo.nz/studies/mediterraneo-pavilion/"><meta property="og:image" content="https://zhuo.nz/assets/og/mediterraneo-pavilion.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Barlow;src:url('../../assets/fonts/barlow-latin-300-normal.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Barlow;src:url('../../assets/fonts/barlow-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url('../../assets/fonts/barlow-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{--page:#F2F2EF;--bg:#FBFBFA;--ink:#18181A;--text:#57575A;--mute:#66666B;--line:#8A8A8F;--soft:#D4D4D6;--ground:#EEEEEC;--grid:#E1E1DF;--ghost:#BDBDC0;--small:#C6C6C8;--compression:#39393D;--rust:#A2523D;--blue:#2E9BD0;--hot:#EA580C;--face:#E1E1DF;--edge:#98989A;--frame:#F6F6F4}
+:root{--moment:#e9c9b0;--pullfill:#dcb7ab}:root[data-theme=dark]{--moment:#5b4030;--pullfill:#54362f;--page:#141516;--bg:#1C1D1F;--ink:#E6E6E4;--text:#B4B4B2;--mute:#9A9C9F;--line:#6A6D70;--soft:#33363A;--ground:#232427;--grid:#303235;--ghost:#55585C;--small:#5A5C61;--compression:#BFC0C2;--rust:#C77B62;--face:#A5A7AA;--edge:#E4E5E4;--frame:#212224;color-scheme:dark}
+a{color:var(--ink)}*{box-sizing:border-box}body,h1,h2,h3,p,ul,dl,dd{margin:0}body{background:var(--page);color:var(--ink);font:400 13px/1.45 Barlow,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;display:flex;min-height:100vh}button{font:inherit;color:var(--text);cursor:pointer;background:var(--bg);border:1px solid var(--soft);border-radius:999px;padding:5px 14px;min-height:30px;white-space:nowrap}button:hover,button:focus-visible{border-color:var(--line)}button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}button:disabled{opacity:.52;cursor:default}
+nav{flex:0 0 164px;display:flex;flex-direction:column;gap:3px;padding:16px 8px;position:sticky;top:0;height:100dvh}nav .home{font:400 15px Barlow,sans-serif;color:var(--ink);text-decoration:none;display:block;margin:0 8px 19px}nav h2{font-size:13px;color:var(--mute);font-weight:400;margin:15px 8px 3px}nav button{text-align:left;white-space:normal;background:none;border-color:transparent;border-radius:6px;padding:7px 8px;line-height:1.35;font-size:14px}nav button[aria-pressed=true]{background:var(--bg);border-color:var(--ink)}#theme{margin-top:auto}
+main{flex:1;min-width:0;padding:8px 8px 0 0;display:flex;flex-direction:column}#frame{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);padding:24px 27px 14px;display:flex;flex-direction:column}#head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin-bottom:15px}#head>div:first-child{flex:1 1 270px;min-width:0}h1{font-weight:400;font-size:20px}#sub,#kind{color:var(--mute)}#kind{text-align:right}#take{flex:0 0 100%;border-top:1px solid var(--soft);margin-top:6px;padding-top:10px;display:grid;gap:4px}#take p:first-child{font-size:16px;line-height:1.4}#take p:last-child{font-size:13px;color:var(--mute)}
+#stage{flex:1;display:flex;gap:28px;align-items:stretch;min-width:0}#draw{flex:1;min-width:0;display:flex;flex-direction:column} .model{width:100%;height:clamp(410px,61vh,760px);min-height:0;position:relative;overflow:hidden;background:var(--bg)}.model svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab}.model svg.dragging{cursor:grabbing}svg text{font-family:Barlow,'Segoe UI',sans-serif;font-size:11px;font-weight:400;fill:var(--text)}svg .member:hover{filter:brightness(.85)}.readout{position:absolute;bottom:2px;left:6px;right:6px;color:var(--mute);font-size:13px;pointer-events:none;min-height:19px;background:var(--bg)}
+.under{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:4px 16px;margin-top:8px;color:var(--mute)}.legend{display:flex;flex-wrap:wrap;gap:5px 16px;color:var(--text)}.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{display:inline-block;width:24px;border-top:3px solid var(--line)}.legend i.thin{border-top-width:1px}.legend i.marker{width:10px;height:10px;border-radius:50%;border:1px solid var(--blue)}.extreme{text-align:right;color:var(--ink)}.note{color:var(--mute)}
+aside{flex:0 0 284px;min-width:0;display:flex;flex-direction:column;gap:17px;color:var(--text);padding-top:4px}aside h3,.info h3{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}aside p,.info p{line-height:1.45}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}dt{color:var(--mute)}dd{color:var(--ink)}.risks{display:grid;gap:10px}.risk{border-top:1px solid var(--soft);padding-top:8px}.risk strong{font-weight:400;color:var(--ink)}.risk span{display:block;margin-top:2px}.risk .number{color:var(--blue);display:inline;margin-right:5px}table{border-collapse:collapse;width:100%}th,td{font-weight:400;text-align:right;padding:4px 2px;vertical-align:top;border-bottom:1px solid var(--soft)}th{color:var(--mute)}th:first-child,td:first-child{text-align:left}td{color:var(--ink)}.metric{font-size:26px;font-weight:300;line-height:1.2;color:var(--ink)}.metric small{font-size:13px;font-weight:400;color:var(--mute)}.highlight{color:var(--hot)}.controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px 0}.controls .sep{height:19px;width:1px;background:var(--soft);margin:0 4px}#bar{padding:9px 0 12px;min-height:48px}#foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--soft);color:var(--mute);font-size:13px}
+.chart{width:100%;height:170px;display:block;margin-top:8px}.dot{cursor:pointer}#key{width:100%;height:130px;display:block}#status{margin-top:4px}
+details{border-top:1px solid var(--soft);padding-top:7px}summary{cursor:pointer;color:var(--ink);list-style:none;display:flex;gap:6px;min-height:24px}summary::-webkit-details-marker{display:none}summary::after{content:'+';margin-left:auto;color:var(--mute)}details[open]>summary::after{content:'−'}details p{margin-top:4px}details.risk{margin-top:7px}.number{color:var(--blue);font-weight:400;min-width:14px}.risk.on summary,.parts .on{color:var(--blue)}
+.parts,.steps{list-style:none;margin:4px 0 0;padding:0}.parts li{display:flex;gap:6px;padding:3px 0}.steps li{border-top:1px solid var(--soft)}.steps button{border:0;background:none;border-radius:0;padding:7px 0;width:100%;text-align:left;color:var(--mute);white-space:pre}.steps .on button,.steps .done button{color:var(--ink)}.steps li p{padding-left:16px}.steps li .note{padding-bottom:9px}tr.on td{font-weight:600}
+.mark{cursor:pointer;outline:none}.mark .tag{display:none;pointer-events:none}.mark.on .tag,.mark:hover .tag,.mark:focus-visible .tag{display:block}
+.readout:empty{display:none}.missing{display:flex;align-items:center;justify-content:center;height:100%;color:var(--mute);text-align:center;padding:16px;background:var(--frame)}
+@media(max-width:1150px){aside{flex-basis:250px}#stage{gap:18px}#frame{padding:20px 20px 13px}}
+@media(max-width:900px){body{flex-direction:column}nav{flex:none;position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px;padding:8px}nav .home{margin:0 10px 0 4px}nav h2{display:none}nav button{font-size:13px;padding:6px;white-space:normal}#theme{margin:0 0 0 auto}main{padding:0 8px}#frame{padding:16px 13px}#stage{flex-direction:column;gap:16px}aside{flex:initial;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.model{height:clamp(330px,55vh,520px)}}
+.nav-short{display:none}
+@media(max-width:520px){nav{padding:7px 5px;gap:2px}nav .home{flex:0 0 auto;margin:0 3px;font-size:13px}nav button{flex:1 1 auto;padding:5px 3px;white-space:nowrap}nav .nav-long{display:none}nav .nav-short{display:inline}#theme{flex:0 0 auto;margin:0}#frame{padding:13px 10px}#head{gap:4px}#kind{text-align:left}aside{grid-template-columns:minmax(0,1fr)}.model{height:350px}.under{gap:6px}.extreme{text-align:left}.controls{gap:5px}button{padding:5px 11px}}
+</style>
+</head>
+<body>
+<nav aria-label="Study pages">
+  <a class="home" href="../../index.html" aria-label="ZHUO home">ZHUO 拙</a>
+  <button data-page="overview">Overview</button>
+  <h2>Performance</h2>
+  <button data-page="path"><span class="nav-long">Load path</span><span class="nav-short">Path</span></button>
+  <button data-page="forces"><span class="nav-long">Member forces</span><span class="nav-short">Forces</span></button>
+  <button data-page="reactions"><span class="nav-long">Support reactions</span><span class="nav-short">Feet</span></button>
+  <h2>Build</h2>
+  <button data-page="connections"><span class="nav-long">Connections</span><span class="nav-short">Joints</span></button>
+  <h2>Reflection</h2>
+  <button data-page="legs"><span class="nav-long">Layered legs</span><span class="nav-short">Legs</span></button>
+  <button data-page="wind"><span class="nav-long">Open blind</span><span class="nav-short">Blind</span></button>
+  <button id="theme" aria-pressed="false">Dark view</button>
+</nav>
+<main>
+  <section id="frame">
+    <header id="head"><div><h1>Mediterráneo Pavilion</h1><p id="sub">Original design: Manuel Bouzas · Independent study using my model, not the original engineering</p></div><div id="kind"></div><div id="take"></div></header>
+    <div id="stage"><div id="draw"><div class="model"><svg id="model" aria-label="Interactive axonometric drawing, drag to rotate" role="img"></svg><div class="readout" aria-live="polite"></div></div><div class="under"><div class="legend" id="legend"></div><div class="extreme" id="extreme"></div></div><p class="note" id="status">Simplified model, assumed loads. Joints by hand only. Bolts, plates, soil and snow with wind not checked.</p></div><aside id="aside"></aside></div>
+    <footer id="foot">Preliminary analysis for design exploration only. Not for construction. To be verified by a qualified structural engineer.</footer>
+  </section>
+  <div id="bar" class="controls" aria-label="View controls"></div>
+</main>
+<script src="data.js?v=13"></script>
+<script src="scene.js?v=13"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const data=window.DATA.variants;
+const windCases=['SLS0','U05','U10','U125','U15'],windLoads=[0,.1,.2,.25,.3];
+const dark=()=>document.documentElement.dataset.theme==='dark';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,n=1)=>Number.isFinite(v)?v.toFixed(n).replace(/^-0\.0+$/,'0.'+'0'.repeat(n)):'—';
+const magnitude=v=>Math.hypot(...v);
+const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+const mid=(a,b)=>a.map((v,i)=>(v+b[i])/2);
+const add=(p,d,f)=>p.map((v,i)=>v+(d?.[i]||0)*f);
+const pointKey=p=>p.map(x=>Number(x).toFixed(4)).join(',');
+const range=(vals,n=1)=>vals.length?`${fmt(Math.min(...vals),n)} to ${fmt(Math.max(...vals),n)}`:'—';
+const signed=v=>v>0?'+'+fmt(v):fmt(v).replace('-','−');
+function line(a,b,col,w=1,extra=''){return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;}
+function arrow(a,b,col,w=1.5){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<1)return '';const ux=dx/l,uy=dy/l,h=Math.min(7,l*.45);return line(a,b,col,w)+`<path d="M${b[0]},${b[1]} L${b[0]-ux*h-uy*h*.50},${b[1]-uy*h+ux*h*.50} L${b[0]-ux*h+uy*h*.50},${b[1]-uy*h-ux*h*.50} Z" fill="${col}"/>`;}
+function polygon(points,fill,stroke='none',w=.8){return `<polygon points="${points.map(p=>p.slice(0,2).join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;}
+function text(x,y,t,extra=''){return `<text x="${x}" y="${y}" ${extra}>${esc(t)}</text>`;}
+function button(label,attr,value,selected=false){return `<button ${attr}="${esc(value)}" aria-pressed="${selected}">${esc(label)}</button>`;}
+function nodal(caseData){return (caseData?.nodes||[]).map(n=>({p:n.p,d:n.d||[0,0,0]}));}
+function normalEdges(variant,caseName){
+ const c=variant?.cases?.[caseName],nodes=nodal(c);
+ if(!c)return [];
+ const byPoint=new Map(nodes.map(n=>[pointKey(n.p),n]));
+ return (variant.elems||[]).map((e,index)=>{
+  const a=Array.isArray(e.a)?e.a:nodes[e.a]?.p,b=Array.isArray(e.b)?e.b:nodes[e.b]?.p;
+  const na=Array.isArray(e.a)?byPoint.get(pointKey(a)):nodes[e.a],nb=Array.isArray(e.b)?byPoint.get(pointKey(b)):nodes[e.b];
+  return {id:e.id,index:e.i??index,section:e.section??e.sec,a,b,da:na?.d||[0,0,0],db:nb?.d||[0,0,0],N:c.N?.[e.i??index]||c.N?.[index]};
+ }).filter(e=>e.a&&e.b);
+}
+function wholeMembers(edges){
+ const links=new Map(),used=new Set(),result=[];
+ for(const e of edges)for(const p of [e.a,e.b]){const k=pointKey(p);if(!links.has(k))links.set(k,[]);links.get(k).push(e);}
+ for(const seed of edges){if(used.has(seed))continue;used.add(seed);const whole={...seed};
+  for(const end of ['a','b']){const opposite=end==='a'?'b':'a';
+   while(true){const p=whole[end],adj=links.get(pointKey(p));if(adj?.length!==2)break;
+    const e=adj.find(e=>!used.has(e));if(!e||e.id!==whole.id||e.section!==whole.section)break;
+    const q=pointKey(p)===pointKey(e.a)?e.b:e.a;
+    const u=p.map((x,i)=>x-whole[opposite][i]),v=q.map((x,i)=>x-p[i]);
+    const dot=u.reduce((sum,x,i)=>sum+x*v[i],0)/(magnitude(u)*magnitude(v)||1);
+    if(dot<.99995)break;used.add(e);whole[end]=q;
+    if(whole.N&&e.N)whole.N=[Math.min(whole.N[0],e.N[0]),Math.max(whole.N[1],e.N[1])];
+   }
+  }result.push(whole);
+ }return result;
+}
+function bounds(points){if(!points.length)return null;return [0,1,2].map(i=>[Math.min(...points.map(p=>p[i])),Math.max(...points.map(p=>p[i]))]);}
+function supportGroups(reactions){
+ const groups=[];
+ [...(reactions||[])].sort((a,b)=>a.p[0]-b.p[0]).forEach(r=>{let g=groups.find(g=>Math.abs(g.x-r.p[0])<.04);if(!g){g={x:r.p[0],items:[]};groups.push(g);}g.items.push(r);});
+ return groups.map((g,i)=>({...g,name:groups.length===4?['Left outer','Left inner','Right inner','Right outer'][i]:`Foot ${i+1}`}));
+}
+const single=data?.single;
+const baseCase=single?.cases?.SLS0||single?.cases?.SLS;
+const baseEdges=normalEdges(single,single?.cases?.SLS0?'SLS0':'SLS');
+const baseBounds=bounds(baseEdges.flatMap(e=>[e.a,e.b]));
+const baseFeet=supportGroups(baseCase?.reactions);
+const windEdges=windCases.map(k=>normalEdges(single,k));
+const maximumMove=Math.max(0,...windEdges.flatMap(es=>es.flatMap(e=>[magnitude(e.da),magnitude(e.db)])));
+const windScale=maximumMove?Math.max(1,Math.min(200,Math.floor(85/maximumMove))):1;
+const windTensions=windEdges.map(es=>Math.min(...es.filter(e=>e.id==='cable'&&e.N).map(e=>e.N[0])));
+function frame(svg,extraPoints=[],opt={}){
+ const w=Math.max(200,svg.clientWidth),h=Math.max(150,svg.clientHeight);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const b=opt.bounds||baseBounds||bounds(extraPoints);if(!b)return null;
+ const c=b.map(r=>(r[0]+r[1])/2),az=(opt.az??state.az)*Math.PI/180,el=(opt.el??state.el)*Math.PI/180;
+ function raw(p){const [x,y,z]=p.map((v,i)=>v-c[i]),u=x*Math.cos(az)-y*Math.sin(az),v=x*Math.sin(az)+y*Math.cos(az);return [u,v*Math.sin(el)-z*Math.cos(el),v*Math.cos(el)+z*Math.sin(el)];}
+ const corners=[];for(const x of b[0])for(const y of b[1])for(const z of b[2])corners.push(raw([x,y,z]));
+ const r=bounds(corners),pad=Math.min(48,w*.13);
+ const scale=Math.min((w-(opt.padX??pad)*2)/Math.max(opt.bounds?.01:1,r[0][1]-r[0][0]),(h-(opt.padY??100))/Math.max(opt.bounds?.01:1,r[1][1]-r[1][0]));
+ const fit=Math.min(scale,w*(opt.fill??.75)/Math.max(opt.bounds?.01:1,r[0][1]-r[0][0]));
+ const pt=p=>{const v=raw(p);return [w/2+(v[0]-(r[0][1]+r[0][0])/2)*fit,h/2+(v[1]-(r[1][1]+r[1][0])/2)*fit,v[2]];};
+ const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);return {pt,w,h,s:fit,b,eye:[sa*ce,ca*ce,se]};
+}
+function ground(F,reactions){
+ const [x,y,z]=F.b,m=.6,gz=Math.min(0,z[0]);const x0=x[0]-m,x1=x[1]+m,y0=y[0]-m,y1=y[1]+m;
+ let s=polygon([[x0,y0,gz],[x1,y0,gz],[x1,y1,gz],[x0,y1,gz]].map(F.pt),'var(--ground)','var(--soft)');
+ for(let i=Math.ceil(x0/3)*3;i<x1;i+=3)s+=line(F.pt([i,y0,gz]),F.pt([i,y1,gz]),'var(--grid)',.65);
+ for(let i=Math.ceil(y0/3)*3;i<y1;i+=3)s+=line(F.pt([x0,i,gz]),F.pt([x1,i,gz]),'var(--grid)',.65);
+ for(const r of reactions||[]){const [px,py,pz]=r.p,d=.25;s+=polygon([[px-d,py-d,pz],[px+d,py-d,pz],[px+d,py+d,pz],[px-d,py+d,pz]].map(F.pt),'var(--bg)','var(--line)');}
+ return s;
+}
+function memberMarkup(F,edge,style,phase=0){
+ const p=add(edge.a,edge.da,phase),q=add(edge.b,edge.db,phase),a=F.pt(p),b=F.pt(q),w=style.w,col=style.col;
+ const tip=style.tip?` data-tip="${esc(style.tip)}" class="member"`:'',hit=style.tip?line(a,b,'transparent',Math.max(12,w),`pointer-events="stroke"`):'';
+ const lines=line(a,b,col,w);
+ return {depth:(a[2]+b[2])/2,html:`<g${tip} opacity="${style.opacity??1}">${lines}${hit}${style.tip?`<title>${esc(style.tip)}</title>`:''}</g>`};
+}
+function renderMembers(F,edges,styler,phase=0){return edges.map(e=>memberMarkup(F,e,styler(e),phase)).sort((a,b)=>a.depth-b.depth).map(e=>e.html).join('');}
+const keepIn=(F,x,t,anchor)=>{const w=t.length*5.9+12;return anchor==='end'?Math.max(w,x):anchor==='start'?Math.min(F.w-w,x):Math.max(w/2,Math.min(F.w-w/2,x));};
+function label(x,y,t,col='var(--text)',anchor='middle'){
+ const w=t.length*5.7+10,left=anchor==='start'?x:anchor==='end'?x-w:x-w/2;
+ return `<g><rect x="${left}" y="${y-12}" width="${w}" height="17" rx="4" fill="var(--bg)" stroke="var(--soft)" stroke-width=".6"/>${text(left+w/2,y,t,`text-anchor="middle" style="fill:${col}"`)}</g>`;
+}
+function moveColor(m){const from=dark()?[170,172,175]:[62,62,65],to=[234,88,12],f=Math.max(0,Math.min(1,m));return `rgb(${from.map((v,i)=>Math.round(v+(to[i]-v)*f)).join(',')})`;}
+function legEdges(k){const b=F1[k];return b.elems.map((e,index)=>{const a=b.nodes[e[1]],z=b.nodes[e[2]];return {id:e[0],index,a:a.slice(0,3),b:z.slice(0,3),da:a.slice(3),db:z.slice(3)};});}
+const isLeg=e=>Math.abs(e.a[1]-e.b[1])<.01&&Math.abs(e.a[2]-e.b[2])>1&&!(Math.abs(e.a[0]-e.b[0])>1.4&&Math.max(e.a[2],e.b[2])===4.3&&Math.max(e.a[0],e.b[0])===16);
+const NAMES={
+ cable:{beam:'Pine sawn beam 270 × 90 mm',seat:'Steel connection plate for catenaries',turnbuckle:'Stainless steel turnbuckle M12',rope:'Wire rope ø12 mm, two per line',blind:'Mediterranean blind 1370 mm',osb:'OSB substructure 12 mm',board:'OSB board 40 mm'},
+ blind:{rope:'Wire rope ø12 mm, two per line',blind:'Mediterranean blind 1370 mm',osb:'OSB substructure 12 mm',tube:'Steel round tube ø60 mm',clamp:'Steel clamp ø60 mm',tie:'Tie-down rope ø12 mm'},
+ leg:{layer:'Pine sawn beam 270 × 90 mm',outer:'Joint in both outer boards',middle:'Middle board across the joint',gap:'Open gap between boards',fix:'Fixings between layers'},
+ foot:{layer:'Pine sawn beam 270 × 90 mm, outer layers',base:'Pine sawn beam 270 × 90 mm, base',plate:'Steel knife connection plate 15 mm',bolts:'Bolts through the layers',bar:'Steel bar ø24 mm',grout:'Cement grout'}
+};
+const jointInfo={
+ cable:{name:'Cable end',eng:['Cables that land between two frames bend the top beam. On its own the beam would reach about 26 MPa.','Design the beam and the deep board under it as one section, or keep cables on the frames.'],cam:[34,20],take:['Each pair of cables ends on a steel plate on the top beam. The blind spans between neighbouring pairs.','Keep the turnbuckles reachable once the blind is hung.'],model:()=>`Cable force up to ${fmt(cableMax())} kN per line, with snow, unfactored. The model has one cable per frame and none between frames. The dark view estimates the bending of the top beam by hand.`,spots:()=>jointSpots((x,y,z)=>z>4.4&&(Math.abs(x)<.01||Math.abs(x-16)<.01&&z>8.5))},
+ blind:{name:'Blind on cables',eng:['The blind bends across, the cables only pull. The bending in the blind grows with the square of its width.','Set the blind width by its bending, then space the cables to match.'],cam:[30,26],take:['The blind does not carry itself. Its edges lie on cables, and a steel tube ties the cable pairs together.','Settle blind width and cable spacing as one decision.'],model:()=>'The tie-down ropes stay almost unloaded under snow in my model. How the blind edge is fixed to the cable is not clear from the published drawings, so it is not shown.',spots:()=>baseEdges.filter(e=>e.id==='tie').flatMap(e=>[e.a,e.b]).filter(p=>p[0]>3&&p[0]<5)},
+ leg:{name:'Layered leg',eng:['Stress doubles at the joint. Two boards carry the leg, but only the middle board crosses the cut.','Keep the joints away from mid height, as the drawings do. Bending is largest there.'],cam:[36,18],take:['Each leg is two rows of boards. Where both are cut, a short middle board bridges the joint.','Size the fixings at these joints early: they decide how far the boards act as one.'],model:()=>'For forces, my model has one-layer legs in the low row and two-layer legs in the tower. The number and position of fixings shown are indicative.',spots:()=>jointSpots((x,y,z)=>Math.abs(z-2.25)<.01||Math.abs(z-3.1163)<.01)},
+ foot:{name:'Anchored foot',eng:['The leg pulls at a slant: 20.5 kN up, 6.9 kN sideways. The ground bar takes the lift.','Check the ground before the steel: the bar itself is lightly stressed.'],cam:[34,14],take:['The two outer layers clasp a steel plate. A bar grouted into the ground holds it down.','Investigate the ground first: the soil decides the bar length.'],model:()=>`An outer foot lifts by up to ${fmt(upliftMax())} kN with snow, unfactored. Bar length, grout and soil are not designed.`,spots:()=>jointSpots((x,y,z)=>Math.abs(z)<.01)}
+};
+const takes={
+ overview:{light:['Hang a hammock between two stepladders and they tip inward. This pavilion fights that pull across a whole square.','Settle the feet, the legs and the wind early.'],
+  dark:['Cable pull tips both frames inward: the outer feet go into tension, the inner legs into compression.','Settle anchors, leg section and roof weight together with the layout.']},
+ path:{light:['The roof pulls both frames inward, so one foot of each is pressed down and the other is pulled up.','Decide early how far apart the feet stand: a wider stance means less lift.'],
+  dark:['With snow, the tower head takes 17.5 kN inward. Its feet react with +52.0 and −27.3 kN.','Fix the base width early: uplift falls as the lever arm grows.']},
+ forces:{light:['Snow works the legs hard. Wind from the side pulls hardest on the thin diagonal rods.','Think of the legs for snow and of the rods for wind.'],
+  dark:['Snow drives the legs (−54.9 kN), side wind the bracing (+19.3 kN), both unfactored.','Size legs and bracing for different load cases.']},
+ reactions:{light:['Under snow the outer feet want to leave the ground. The ground has to hold them down.','Find out what the ground is like before the feet are fixed.'],
+  dark:['With snow the outer feet lift by up to 20.5 kN (low row) and 27.7 kN (tower).','Plan the ground investigation before the anchors are sized.']},
+ legs:{light:['Tall legs from short boards: sawn pine is bolted into legs, and legs into bays in the workshop.','Decide the board length first. The joints, the lorry load and the crane follow from it.'],
+  dark:['Two boards are not one solid leg: buckling factor 5.8 if they slip, at most 23.5 as one.','Design the bolts at the board joints first, then the board size.']},
+ wind:{light:['One blind shades the square and lets light and air through. It is also light enough to lift.','Draw the openings, the tie-downs and the stones together from the first sketch.'],
+  dark:['In my model weight keeps the cables tight, not pretension. Suction equal to the roof weight nearly slackens them.','Fix the roof weight first, then set pretension and anchors as a pair.']}};
+const title={overview:'Overview',path:'Load path',forces:'Member forces',reactions:'Support reactions',connections:'Connections',legs:'Layered legs',wind:'Open blind'};
+const cases={SLS0:['No snow','Self-weight + pretension'],SLS:['Snow','Self-weight + pretension + snow'],ULS:['Snow, factored','1.35 self-weight + pretension + 1.5 snow'],SLS_WY:['Side wind','Self-weight + pretension + side wind'],ULS_WY:['Side wind, factored','Self-weight + pretension + 1.5 side wind']};
+const lightCases=['SLS','SLS_WY'];
+const views=[[28,22]];
+const camOf=p=>p==='path'?'section':p==='connections'?'joint':'whole';
+const cams={whole:[...views[0]],section:[16,9],joint:[...jointInfo.cable.cam]};
+const state={page:'overview',joint:'cable',apart:0,apartTo:0,az:28,el:22,force:'SLS',step:5,leg:'one',tale:1,mech:true,wind:4,playing:false,phase:1,mark:-1};
+const F1=window.DATA.legs,FRAME_Y=6;
+const cableMax=()=>Math.max(...normalEdges(single,'SLS').filter(e=>e.id==='cable').map(e=>e.N[1]));
+const upliftMax=()=>-Math.min(...single.cases.SLS.reactions.map(r=>r.R[2]));
+const ballast=i=>fmt(-Math.min(...supportGroups(single.cases.ULS.reactions)[i].items.map(r=>r.R[2]))*2/9.81,0);
+
+/* ---------- drawing helpers ---------- */
+function setMarks(F,list){ // numbered blue marks; the name shows on hover, tap or focus
+ const m=list.map(q=>{const a=F.pt(q.p),dx=a[0]-F.w/2,dy=a[1]-F.h/2,l=Math.hypot(dx,dy)||1;return {a,x:a[0]+dx/l*38,y:a[1]+dy/l*38,name:q.name};});
+ for(let k=0;k<60;k++){for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){let dx=m[j].x-m[i].x,dy=m[j].y-m[i].y,l=Math.hypot(dx,dy)||.1;if(l<27){const s=(27-l)/2/l;m[i].x-=dx*s;m[i].y-=dy*s;m[j].x+=dx*s;m[j].y+=dy*s;}}
+  for(const q of m){q.x=Math.max(14,Math.min(F.w-14,q.x));q.y=Math.max(14,Math.min(F.h-34,q.y));}}
+ const one=(q,i)=>{const w=q.name.length*5.8+14,right=q.x+16+w<F.w,tx=right?q.x+14:Math.max(2,q.x-14-w);
+  return `<g class="mark${state.mark===i?' on':''}" data-mark="${i}" tabindex="0" role="button" aria-label="${i+1}: ${esc(q.name)}">${line(q.a,[q.x,q.y],'var(--blue)',.9)}<circle cx="${q.a[0]}" cy="${q.a[1]}" r="2.6" fill="var(--blue)"/><circle cx="${q.x}" cy="${q.y}" r="10" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.3"/>${text(q.x,q.y+4,i+1,'text-anchor="middle" style="fill:var(--blue);font-size:12px"')}<g class="tag">${label(tx,q.y+4,q.name,'var(--blue)','start')}</g></g>`;};
+ const out=m.map(one);if(state.mark>=0&&out[state.mark])out.push(out.splice(state.mark,1)[0]);return out.join('');
+}
+const secondary=e=>['cable','tie','brace','clamp'].includes(e.id);
+function lineModel(F,edges,pick){return renderMembers(F,wholeMembers(edges),pick||(e=>({w:secondary(e)?1:2.4,col:secondary(e)?'var(--line)':'var(--edge)'})));}
+function dim(F,a,b,t,dx=0,dy=0){const p=F.pt(a),q=F.pt(b),m=[(p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy];return line(p,q,'var(--mute)',.8)+`<circle cx="${p[0]}" cy="${p[1]}" r="1.8" fill="var(--mute)"/><circle cx="${q[0]}" cy="${q[1]}" r="1.8" fill="var(--mute)"/>`+label(m[0],m[1]+4,t,'var(--text)');}
+let built={};
+function solid(key,make){return built[key]||(built[key]=make());}
+const sketch=k=>solid(k,()=>{const o=overviewSolids(wholeMembers(baseEdges),k==='full');return {...o,tree:bspBuild(o.faces)};});
+
+/* ---------- Overview ---------- */
+const risks={
+ light:[['Feet that want to lift',()=>'As the ladders tip in, their outer feet lift. Steel bars peg them down like a tent, and stones add weight. Wind tugs too.'],
+  ['Thin legs that bend',()=>'Press down on a long ruler and it bows sideways. A tall, thin leg can do the same. Here, each leg is two boards joined together, so it is much harder to bend.'],
+  ['A roof the wind can lift',()=>'A light roof on cables is like washing on a line: a gust lifts it and the line goes slack. Here, gaps in the blind let air through, and ropes hold it from below.']],
+ dark:[['Uplift at the outer feet',()=>{const f=k=>fmt(-Math.min(...single.cases[k].reactions.map(r=>r.R[2])));return `Up to ${f('SLS')} kN with snow and ${f('SLS_WY')} kN with side wind, unfactored. In the original: a grouted bar under every foot. Weight alone would take about ${ballast(0)} t (low row) and ${ballast(3)} t (tower) per frame, with snow, factored.`;}],
+  ['Buckling of slender legs',()=>`Buckling factor ${fmt(F1.one.factor)} with one board, ${fmt(F1.two.factor)} with two that slip freely, at most ${fmt(F1.together.factor)} as a solid leg. In the original: two boards, joined by a middle board.`],
+  ['Cables going slack in suction',()=>`The lowest cable tension falls from ${fmt(windTensions[0])} to ${fmt(windTensions[4])} kN once suction equals the roof weight. In the original: a blind with gaps, and tie-down ropes.`]]};
+const riskList=()=>risks[dark()?'dark':'light'];
+function overviewDraw(svg){
+ const F=frame(svg,[],{fill:.86,padY:50});let s=ground(F,dark()?baseCase.reactions:[]);const full=sketch('full'),z=(()=>{const r=full.roof;let i=1;while(r[i][0]<4.2)i++;const t=(4.2-r[i-1][0])/(r[i][0]-r[i-1][0]);return r[i-1][1]+(r[i][1]-r[i-1][1])*t;})();
+ if(dark()){s+=lineModel(F,baseEdges);s+=dim(F,[0,-1.2,4.5],[16,-1.2,4.5],'16.0 m',0,0)+dim(F,[17,0,0],[17,0,8.6],'8.6 m')+dim(F,[-2.2,12,0],[-2.2,12,4.5],'4.5 m')+dim(F,[13,-1,0],[16,-1,0],'3.0 m',0,12)+dim(F,[-2.2,6,0],[-2.2,9,0],'3.0 m');}
+ else s+=bspSVG(full.tree,F,F.eye,false,.55);
+ svg.innerHTML=s+setMarks(F,[{p:[16,12,.1],name:riskList()[0][0]},{p:[16.1,12,3.1],name:riskList()[1][0]},{p:[4.2,3,z],name:riskList()[2][0]}]);
+}
+function overviewAside(){const r=riskList().map(([t,f],i)=>`<details class="risk" name="risk" data-row="${i}"${i||dark()?'':' open'}><summary><b class="number">${i+1}</b>${t}</summary><p>${f()}</p></details>`).join('');
+ const src='<p><a href="https://www.designboom.com/architecture/manuel-bouzas-mediterraneo-pavilion-doubles-as-monumental-blind-valencia-11-01-2023/" target="_blank" rel="noopener">Original project ↗</a></p>';
+ return `<section><dl><dt>Where</dt><dd>Valencia, 2023</dd><dt>What</dt><dd>Temporary timber pavilion</dd></dl>${src}</section><section><h3>${dark()?'Early risk / Reference approach':'Three things to settle early'}</h3>${r}</section>`+(dark()?`<section><h3>Model</h3><dl><dt>Frames</dt><dd>5 at 3.0 m</dd><dt>Cable span</dt><dd>16.0 m, one per frame</dd><dt>Timber</dt><dd>270 × 90 mm layers</dd><dt>Legs</dt><dd>1 layer low row, 2 layers tower</dd><dt>Roof</dt><dd>0.3 kN/m per cable</dd><dt>Snow</dt><dd>1.5 kN/m per cable</dd><dt>Pretension</dt><dd>−5‰ strain</dd></dl></section>`:'');}
+
+/* ---------- Load path: the middle frame, step by step ---------- */
+const pathEdges=()=>solid('pathEdges',()=>wholeMembers(normalEdges(single,'SLS').filter(e=>Math.abs(e.a[1]-FRAME_Y)<.01&&Math.abs(e.b[1]-FRAME_Y)<.01&&!['tie','brace','clamp'].includes(e.id))));
+const pathFeet=()=>supportGroups(single.cases.SLS.reactions).map(g=>g.items.find(r=>Math.abs(r.p[1]-FRAME_Y)<.01).R);
+const pathN=e=>e.N?(Math.abs(e.N[0])>Math.abs(e.N[1])?e.N[0]:e.N[1]):0;
+const working=e=>e.id!=='cable'&&Math.abs(pathN(e))>3;
+const cableHere=()=>Math.max(...pathEdges().filter(e=>e.id==='cable').map(e=>e.N[1]));
+const tonnes=(v,n=1)=>fmt(v/9.81,n);
+const pull=()=>{const f=pathFeet();return Math.abs(f[0][0]+f[1][0]);};
+const steps=[
+ ['Roof','Blind and snow rest on the cables.',()=>'1.8 kN/m',()=>'Roof 0.3 + snow 1.5 kN/m per cable.'],
+ ['Cables','The cables carry them in tension.',()=>fmt(cableHere())+' kN',()=>'Largest cable force, next to the tower head.'],
+ ['Frame heads','Both heads are pulled inward.',()=>fmt(pull())+' kN',()=>'Horizontal pull on each head, equal on both sides.'],
+ ['Legs','Inner legs push, outer legs pull.',()=>`${fmt(-Math.min(...pathEdges().map(pathN)))} kN`,()=>'Largest push, in the tower’s inner leg.'],
+ ['Feet','Inner feet press down, outer feet lift.',()=>`${fmt(-pathFeet()[3][2])} kN`,()=>'Largest lift in this frame, at the tower’s outer foot.']];
+const stepsLight=[['The blind and the snow hang on the cables.',()=>'About 180 kg on each metre of cable.'],
+ ['A cable can only pull, like a rope.',()=>`About ${tonnes(cableHere())} tonnes in one cable, next to the tower.`],
+ ['That pull drags the tops of both frames inward.',()=>`About ${tonnes(pull())} tonnes sideways on each side.`],
+ ['The inner legs are squeezed, the outer legs are stretched.',()=>`About ${tonnes(-Math.min(...pathEdges().map(pathN)))} tonnes of squeeze in the tower’s inner leg.`],
+ ['The inner feet press down, the outer feet want to leave the ground.',()=>`About ${tonnes(-pathFeet()[3][2])} tonnes of lift at the tower’s outer foot.`]];
+function pathDraw(svg){
+ const F=frame(svg,[],{bounds:[[-1.6,16.1],[5.2,6.8],[-1.7,9.6]],padX:26,padY:20,fill:.94}),es=pathEdges(),n=state.step,w=N=>1+7*Math.sqrt(Math.abs(N)/60);let s=ground({...F,b:[[-1.5,16],[5.2,6.8],[0,8.6]]},[]);
+ const shown=e=>e.id==='cable'?n>=2:working(e)&&n>=4;
+ if(dark())s+=renderMembers(F,es,e=>{const N=pathN(e),on=shown(e);return {w:on?w(N):1.6,col:on?(N>0?'var(--rust)':'var(--compression)'):'var(--small)',tip:`N ${fmt(e.N[0],2)} to ${fmt(e.N[1],2)} kN`};});
+ else{const P=solid('path',()=>{let fs=[];for(const e of es){const tag=f=>f.map(q=>({...q,e0:e}));if(e.id==='cable')fs=fs.concat(tag(rod(e.a,e.b,.04,'steel',6)));else fs=fs.concat(tag(member(e.a,e.b,e.a[2]+e.b[2]>.1&&Math.abs(e.a[2]-e.b[2])>.5?.27:.09,.27,'timber',Math.abs(e.a[2]-e.b[2])>.5?3:1)));}
+   const c=es.filter(e=>e.id==='cable').flatMap(e=>[e.a,e.b]).sort((a,b)=>a[0]-b[0]).filter((p,i,l)=>!i||p[0]-l[i-1][0]>1e-4);
+   for(let i=1;i<c.length;i++)for(const [t0,t1] of [[.06,.42],[.56,.92]]){const at=(t,y)=>[c[i-1][0]+(c[i][0]-c[i-1][0])*t,y,c[i-1][2]+(c[i][2]-c[i-1][2])*t+.06];for(const [y0,y1] of [[5.25,5.93],[6.07,6.75]])fs.push(face([at(t0,y0),at(t1,y0),at(t1,y1),at(t0,y1)],'blind',null,true));}
+   return bspBuild(fs);});
+  s+=bspSVG(P,F,F.eye,false,.55,f=>f.e0&&shown(f.e0)?(pathN(f.e0)>0?'pull':'push'):f.m);}
+ const c=es.filter(e=>e.id==='cable').flatMap(e=>[e.a,e.b]).sort((a,b)=>a[0]-b[0]).filter((p,i,l)=>!i||p[0]-l[i-1][0]>1e-4),ink='var(--ink)';
+ if(n===1)for(let i=2;i<c.length-1;i+=3)s+=arrow(F.pt([c[i][0],6,c[i][2]+1.25]),F.pt([c[i][0],6,c[i][2]+.15]),ink,1.5);
+ if(n===3||dark()&&n>3){const a=F.pt([0,6,4.55]),b=F.pt([16,6,8.65]);for(const [p,k] of [[a,1],[b,-1]]){const q=[p[0]+k*70,p[1]];s+=arrow([p[0],p[1]-9],[q[0],q[1]-9],ink,2.2);if(n===3||dark())s+=label(p[0]+k*35,p[1]-20,fmt(pull())+' kN',ink);}}
+ if(n>=2&&(dark()||n===2)){const p=F.pt(c.at(-4));s+=label(p[0]-12,p[1]+4,`${dark()?'+':''}${fmt(cableHere())}${dark()?'':' kN'}`,'var(--rust)','end');}
+ if(n>=4&&(dark()||n===4))for(const e of es.filter(working)){const p=F.pt(mid(e.a,e.b)),N=pathN(e),out=e.a[0]+e.b[0]<0||e.a[0]>15.9&&e.b[0]>15.9;if(e.id==='mast'&&Math.max(e.a[2],e.b[2])<5&&es.some(q=>q.id==='mast'&&q!==e))continue;const t=`${dark()?signed(N):fmt(Math.abs(N))}${dark()?'':' kN'}`,left=e.b[0]+e.a[0]<8===out,an=left?'end':'start';s+=label(keepIn(F,p[0]+(left?-10:10),t,an),p[1],t,N>0?'var(--rust)':'var(--ink)',an);}
+ if(n===5){const xs=[-1.5,1.5,13,16];pathFeet().forEach((R,i)=>{const p=F.pt([xs[i],6,0]),up=R[2]>0,l=20+34*Math.abs(R[2])/52,q=[p[0],p[1]+l];s+=(up?arrow(q,p,ink,2.2):arrow(p,q,ink,2.2))+label(p[0],p[1]+l+14,(dark()?signed(R[2]):fmt(Math.abs(R[2]))+' kN'),i===3?'var(--hot)':ink);if(dark())s+=label(p[0],p[1]+l+32,`H ${fmt(Math.hypot(R[0],R[1]))}`);});}
+ svg.innerHTML=s;
+}
+function pathAside(){return `<ol class="steps">${steps.map(([t,c,v,x],i)=>`<li class="${state.step===i+1?'on':state.step>i?'done':''}"><button data-step="${i+1}">${i+1}  ${t}</button>${state.step===i+1?`<p>${dark()?c:stepsLight[i][0]}</p><p class="metric">${v()}</p><p class="note">${dark()?x():stepsLight[i][1]()}</p>`:''}</li>`).join('')}</ol>${dark()?`<p class="note">${cases.SLS[1]}, unfactored. Middle frame. Forces in kN, tension positive. H = horizontal reaction.</p>`:''}`;}
+
+/* ---------- Member forces ---------- */
+const forceGroups=[['Cables',e=>e.id==='cable'],['Low-row legs',e=>e.id==='beam'&&isLeg(e)&&e.a[0]<2],['Tower inner legs',e=>e.id==='diag'],['Tower posts',e=>e.id==='mast'],['Bracing',e=>e.id==='brace']];
+const peakAll=()=>solid('peak',()=>Math.max(...Object.keys(cases).flatMap(c=>normalEdges(single,c).flatMap(e=>e.N?e.N.map(Math.abs):[]))));
+function extremes(c){const es=normalEdges(single,c).filter(e=>e.N);return {T:es.reduce((a,e)=>e.N[1]>a.N[1]?e:a),C:es.reduce((a,e)=>e.N[0]<a.N[0]?e:a)};}
+const windArrow=F=>[2,6.5].map(z=>arrow(F.pt([14.5,-5,z]),F.pt([14.5,-1,z]),'var(--ink)',2.4)).join('')+(()=>{const p=F.pt([14.5,-5,6.5]);return label(p[0],p[1]-10,'Wind','var(--ink)');})();
+function forcesDraw(svg){
+ const F=frame(svg,[],{fill:.8,padY:70}),peak=peakAll();
+ let s=ground(F,baseCase.reactions)+renderMembers(F,wholeMembers(normalEdges(single,state.force)),e=>{const [lo,hi]=e.N||[0,0],n=Math.abs(lo)>Math.abs(hi)?lo:hi,t=Math.abs(n)/peak;return {w:t<.03?.8:1+7*Math.sqrt(t),col:t<.03?'var(--small)':n>=0?'var(--rust)':'var(--compression)',tip:`N ${fmt(lo,2)} to ${fmt(hi,2)} kN`};});
+ if(state.force.endsWith('WY'))s+=windArrow(F);
+ const x=extremes(state.force);for(const [e,v] of [[x.T,x.T.N[1]],[x.C,x.C.N[0]]]){const p=F.pt(mid(e.a,e.b)),k=p[0]>F.w/2?1:-1;s+=line(p,[p[0]+k*26,p[1]-14],'var(--hot)',1)+(()=>{const t=dark()?signed(v):`${fmt(Math.abs(v))} kN`,an=k>0?'start':'end';return label(keepIn(F,p[0]+k*26,t,an),p[1]-12,t,'var(--hot)',an);})();}
+ svg.innerHTML=s;
+}
+function forcesAside(){const x=extremes(state.force);
+ if(!dark())return `<section><h3>Largest push</h3><p class="metric">${fmt(-x.C.N[0])} kN</p><p class="note">About ${tonnes(-x.C.N[0])} tonnes.</p></section><section><h3>Largest pull</h3><p class="metric">${fmt(x.T.N[1])} kN</p><p class="note">About ${tonnes(x.T.N[1])} tonnes.</p></section>`;
+ const es=normalEdges(single,state.force).filter(e=>e.N);
+ return `<section><h3>${cases[state.force][0]}</h3><p>${cases[state.force][1]}</p></section><section><h3>Axial force N (kN)</h3><table><thead><tr><th>Member</th><th>Min</th><th>Max</th></tr></thead><tbody>${forceGroups.map(([t,f])=>{const g=es.filter(f);return `<tr><td>${t}</td><td>${signed(Math.min(...g.map(e=>e.N[0])))}</td><td>${signed(Math.max(...g.map(e=>e.N[1])))}</td></tr>`;}).join('')}</tbody></table><p class="note">Tension positive. Bending is not shown. Point at a member to read it.</p></section>`;}
+
+/* ---------- Support reactions ---------- */
+const rowNames=['Low row, outer','Low row, inner','Tower, inner','Tower, outer'];
+function reactionsDraw(svg){
+ const F=frame(svg,[],{fill:.8,padY:110}),rs=single.cases[state.force].reactions,maxR=75;
+ let s=ground(F,rs);s+=dark()?lineModel(F,baseEdges,e=>({w:secondary(e)?.7:1.3,col:'var(--ghost)'})):bspSVG(sketch('bare').tree,F,F.eye,false,.5);
+ if(state.force.endsWith('WY'))s+=windArrow(F);
+ const up=Math.max(...rs.map(r=>r.R[2])),down=Math.min(...rs.map(r=>r.R[2])),placed=[],big=new Set();
+ if(dark())rs.forEach(r=>big.add(r));else for(const g of supportGroups(rs))big.add(g.items.reduce((a,r)=>Math.abs(r.R[2])>Math.abs(a.R[2])+.02?r:a));
+ let tags='';
+ for(const r of [...rs].sort((a,b)=>F.pt(a.p)[1]-F.pt(b.p)[1])){
+  const a=F.pt(r.p),v=r.R[2],lift=v<0,l=12+44*Math.abs(v)/maxR,far=[a[0],a[1]+l],peak=v===down||v===up,col=peak?'var(--hot)':lift?'var(--rust)':'var(--compression)',tip=`Rx ${signed(r.R[0])} · Ry ${signed(r.R[1])} · Rz ${signed(v)} kN`;
+  s+=`<g data-tip="${esc(tip)}">${lift?arrow(a,far,col,2.4):arrow(far,a,col,2.4)}${line(a,far,'transparent',14)}</g>`;
+  if(!big.has(r))continue;const t=dark()?signed(v):`${fmt(Math.abs(v))} kN`,tw=t.length*5.7+10;
+  const q=[[0,14],[tw/2+8,4],[-tw/2-8,4],[0,30],[tw/2+8,20],[-tw/2-8,20],[0,46]].map(([dx,dy])=>[Math.max(tw/2+1,Math.min(F.w-tw/2-1,far[0]+dx)),Math.min(F.h-6,far[1]+dy)]).find(([x,y])=>placed.every(p=>Math.abs(p[0]-x)>(p[2]+tw)/2+2||Math.abs(p[1]-y)>17))||[far[0],far[1]+14];
+  placed.push([...q,tw]);tags+=label(q[0],q[1],t,col);
+ }
+ svg.innerHTML=s+tags;
+}
+function reactionsAside(){const c=single.cases[state.force],g=supportGroups(c.reactions),all=c.reactions.map(r=>r.R[2]);
+ const why=more('Why not weight alone',dark()?`<p>Ballast would take about ${ballast(0)} t (low row) and ${ballast(3)} t (tower) per frame in the factored snow case. Hand calculation: weight centred on the 3 m base, sliding not checked.</p>`:`<p>Weight alone would take about ${ballast(0)} tonnes per frame in the low row and ${ballast(3)} in the tower. Rough hand calculation with extra snow for safety. Sliding not checked.</p>`);
+ if(!dark())return `<section><h3>Largest lift</h3><p class="metric">${fmt(-Math.min(...all))} kN</p><p class="note">About ${tonnes(-Math.min(...all))} tonnes.</p></section><section><h3>Largest press</h3><p class="metric">${fmt(Math.max(...all))} kN</p><p class="note">About ${tonnes(Math.max(...all))} tonnes.</p></section>${why}`;
+ return `<section><h3>${cases[state.force][0]}</h3><p>${cases[state.force][1]}</p></section><section><h3>Reactions (kN)</h3><table><thead><tr><th>Feet</th><th>Rz min</th><th>Rz max</th><th>H max</th></tr></thead><tbody>${g.map((q,i)=>{const z=q.items.map(r=>r.R[2]);return `<tr><td>${rowNames[i]}</td><td>${signed(Math.min(...z))}</td><td>${signed(Math.max(...z))}</td><td>${fmt(Math.max(...q.items.map(r=>Math.hypot(r.R[0],r.R[1]))))}</td></tr>`;}).join('')}</tbody></table><p class="note">Negative Rz = the anchor holds the foot down. H = √(Rx² + Ry²). Point at an arrow to read Rx, Ry, Rz.</p></section>${why}`;}
+
+/* ---------- Connections ---------- */
+function jointSpots(test){const seen=new Set(),out=[];for(const e of baseEdges)if(!secondary(e))for(const p of [e.a,e.b])if(test(...p)&&!seen.has(pointKey(p))){seen.add(pointKey(p));out.push(p);}return out;}
+const jointNames=()=>joints[state.joint]().marks.map(([k])=>NAMES[state.joint][k]);
+function jointDraw(svg){if(dark()&&state.mech){mechDraw[state.joint](svg);keyDraw();return;}
+ const J=solid('j-'+state.joint,()=>joints[state.joint]()),t=state.apart,k=t*t*(3-2*t);
+ const faces=J.parts.flatMap(p=>{let f=shift(p.f,V.mul(p.o,k));if(p.long)f=f.map(q=>({...q,p:q.p.map(v=>[v[0],v[1]*(1+2.4*k),v[2]])}));return f;});
+ const F=frame(svg,[],{bounds:bounds(faces.flatMap(f=>f.p).concat(J.arrow?J.arrow.slice(0,2).map(p=>V.add(p,V.mul(J.parts[J.arrow[2]].o,k))):[])),padX:46,padY:84,fill:.9});
+ if(J.ground!==undefined)faces.push(face([[-.6,-.55,J.ground],[1.15,-.55,J.ground],[1.15,.55,J.ground],[-.6,.55,J.ground]],'earth',null,true));
+ const tree=k===0||k===1?solid(`t-${state.joint}-${k}`,()=>bspBuild(faces)):bspBuild(faces);
+ let s=bspSVG(tree,F,F.eye,dark(),.7);
+ if(J.arrow){const [p,q,i,c]=J.arrow,o=V.mul(J.parts[i].o,k);s+=arrow(F.pt(V.add(p,o)),F.pt(V.add(q,o)),`var(--${c})`,3);}
+ s+=setMarks(F,J.marks.map(([n,p,i])=>({name:NAMES[state.joint][n],p:J.parts[i].long?[p[0],p[1]*(1+2.4*k),p[2]]:V.add(p,V.mul(J.parts[i].o,k))})));
+ svg.innerHTML=s;keyDraw();
+}
+function keyDraw(){const svg=$('#key');if(!svg)return;const F=frame(svg,[],{bounds:baseBounds,padX:12,padY:24,fill:.95,az:28,el:22});let s='';for(const e of wholeMembers(baseEdges))s+=line(F.pt(e.a),F.pt(e.b),secondary(e)?'var(--soft)':'var(--line)',secondary(e)?.7:1.3);for(const p of jointInfo[state.joint].spots()){const a=F.pt(p);s+=`<circle cx="${a[0]}" cy="${a[1]}" r="3.2" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/>`;}svg.innerHTML=s;}
+function jointAside(){if(dark()&&state.mech)return mechAside();const list=`<ol class="parts">${jointNames().map((n,i)=>`<li data-row="${i}"><b class="number">${i+1}</b>${n}</li>`).join('')}</ol><p class="note">Names and sizes follow the published drawings.</p>`;
+ return `<section><svg id="key" aria-label="Position of this joint in the model" role="img"></svg></section>${more('Parts',list,dark())}${more('In my model',`<p>${jointInfo[state.joint].model()}</p>`,dark())}`;}
+
+/* ---------- Connections, dark view: hand calculations from the model's snow case (unfactored) ---------- */
+const TW=window.DATA.tower,G={b:270,t:90,L:3,s:1.5}; // mm, mm, m frame spacing, m cable spacing
+const calc=()=>solid('calc',()=>{const es=normalEdges(single,'SLS'),cab=es.filter(e=>e.id==='cable'&&Math.abs(e.a[1]-6)<.01),T=Math.max(...cab.map(e=>e.N[1])),R=single.cases.SLS.reactions.filter(r=>Math.abs(r.p[1]-6)<.01&&r.p[2]<.01).sort((a,b)=>a.p[0]-b.p[0]).map(r=>r.R);
+ const H=R[2][0]+R[3][0],P=T/2,Ph=H/2,Pv=Math.sqrt(T*T-H*H)/2,M=P*G.L/4,sh=Ph*G.L/4*1e6/(G.t*G.b**2/6),sv=Pv*G.L/4*1e6/(G.b*G.t**2/6);
+ const w=.6,m=w*G.s**2/8,edge=w*G.s/2,rope=T/4,ropeS=rope*1e3/(Math.PI*36);
+ const post=TW[3],N=post.N[4],Mj=post.M[4],A=G.b*G.t,W=G.t*G.b**2/6,mid=[N*1e3/A,Mj*1e6/W],pair=[N*1e3/A/2,Mj*1e6/W/2];
+ const up=-R[0][2],side=-R[0][0],barS=v=>v*1e3/(Math.PI*144);
+ return {cab,T,H,P,Ph,Pv,M,sh,sv,w,m,edge,rope,ropeS,N,Mj,mid,pair,up,side,pull:Math.hypot(up,side),bar:barS(up),barMax:barS(upliftMax()),bond:up*1e3/(Math.PI*24*1000)};});
+const fill3=(F,pts,f,st='var(--rust)')=>polygon(pts.map(F.pt),f,st,1);
+const mechFrame=(svg,pts,padY=80)=>frame(svg,[],{bounds:bounds(pts),padX:Math.min(70,svg.clientWidth*.07),padY,fill:.92});
+const ghost=(faces,F,k)=>`<g opacity=".8">${bspSVG(solid(k,()=>bspBuild(faces())),F,F.eye,true,.6)}</g>`;
+const mechDraw={
+ cable(svg){const c=calc(),u=[c.Ph/c.P,0,-c.Pv/c.P],q=(y,k)=>[u[0]*k,y,u[2]*k],F=mechFrame(svg,[[-.5,-3.2,-1.7],[1.5,3.2,.3]]);
+  const beam=()=>[...member([0,-3.15,0],[0,3.15,0],.27,.09,'wood'),...[-3,0,3].flatMap(y=>[...member([.02,y,-.05],[-.35,y,-1.3],.2,.2,'timber')])];
+  let s=ghost(beam,F,'g-cable');
+  for(const y of [-3,0])s+=fill3(F,[[0,y,0],q(y+1.5,.8),[0,y+3,0]],'var(--moment)','var(--hot)');
+  for(const y of [-3,-1.5,0,1.5,3])s+=arrow(F.pt(q(y,.12)),F.pt(q(y,1.45)),'var(--rust)',2.2);
+  const a=F.pt(q(-1.5,.8)),b=F.pt(q(1.5,.8)),e=F.pt(q(1.5,1.45)),f=F.pt([0,-3,.05]),g=F.pt([0,0,.05]);
+  s+=(F.w<500?'':label(a[0]-8,a[1]+4,`M ${fmt(c.M)} kNm`,'var(--hot)','end'))+label(b[0]-8,b[1]+4,`M ${fmt(c.M)} kNm`,'var(--hot)','end')+label(e[0],e[1]+16,`${fmt(c.P)} kN per cable pair`,'var(--rust)')+label(f[0],f[1]-14,'Frame')+label(g[0],g[1]-14,'Frame')+dim(F,[-.45,0,.12],[-.45,3,.12],'3.0 m',0,-6);svg.innerHTML=s;},
+ blind(svg){const c=calc(),L=1.5,F=mechFrame(svg,[[-.8,-.15,-.75],[.8,1.65,.75]]),par=(x,k,n=24)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return [x,L*t,-k*4*t*(1-t)];});let s='';
+  s+=fill3(F,[[-.8,0,0],[.8,0,0],[.8,L,0],[-.8,L,0]],'var(--soft)','var(--line)');for(let x=-.7;x<.8;x+=.1)s+=line(F.pt([x,0,0]),F.pt([x,L,0]),'var(--line)',.5);
+  s+=fill3(F,[...par(.8,.45),[.8,0,0]],'var(--moment)','var(--hot)');
+  for(const y of [0,L])for(const d of [-.035,.035])s+=line(F.pt([-1,y+d,0]),F.pt([1,y+d,0]),'var(--edge)',1.8);
+  for(let i=0;i<=6;i++){const y=L*i/6;s+=arrow(F.pt([.8,y,.42]),F.pt([.8,y,.04]),'var(--ink)',1.2);}s+=line(F.pt([.8,0,.42]),F.pt([.8,L,.42]),'var(--ink)',1.2);
+  for(const y of [0,L]){s+=arrow(F.pt([.8,y,-.6]),F.pt([.8,y,-.08]),'var(--compression)',2.2);const p=F.pt([.8,y,-.6]);s+=label(p[0],p[1]+16,`${fmt(c.edge,2)} kN/m`);}
+  const p=F.pt([.8,L/2,-.45]),q=F.pt([.8,L/2,.42]);s+=label(p[0]+12,p[1]+18,`M ${fmt(c.m,2)} kNm per metre`,'var(--hot)')+label(q[0]-34,q[1]-22,`${fmt(c.w)} kN/m² snow and weight`)+dim(F,[-.8,0,.12],[-.8,L,.12],'1.5 m',0,-6);svg.innerHTML=s;},
+ leg(svg){const c=calc(),gap=.62,rows=[.12,.3,.5,.68],k=.34/c.N,F=mechFrame(svg,[[-.2,-.8,-1.35],[.55,.8,1.35]]);
+  const parts=()=>[-1,1].flatMap(l=>[[-1.25,-.015],[.015,1.25]].flatMap(([a,b])=>box([0,l*gap,(a+b)/2],[.135,.045,(b-a)/2],'wood'))).concat(box([0,0,0],[.135,.045,.83],'wood'));
+  let s=ghost(parts,F,'g-leg');
+  const prof=(at,z0,z1)=>{const zs=[z0,...rows.flatMap(z=>[-z,z]).filter(z=>z>z0&&z<z1),z1].sort((a,b)=>a-b),o=[];for(let i=0;i<zs.length-1;i++){const n=at((zs[i]+zs[i+1])/2);o.push([n,zs[i]],[n,zs[i+1]]);}return o;};
+  const outer=z=>c.N/2*rows.filter(r=>r<Math.abs(z)).length/4,inner=z=>c.N*(1-rows.filter(r=>r<Math.abs(z)).length/4),shape=(y,p)=>fill3(F,[[.135,y,p[0][1]],...p.map(([n,z])=>[.135+n*k,y,z]),[.135,y,p.at(-1)[1]]],'var(--pullfill)');
+  for(const l of [-1,1]){s+=shape(l*gap,prof(outer,-1.25,0))+shape(l*gap,prof(outer,0,1.25));for(const z of [1,-1]){const a=[0,l*gap,z*1.27],b=[0,l*gap,z*1.5];s+=arrow(F.pt(a),F.pt(b),'var(--rust)',2.2);}const p=F.pt([.135,l*gap,1.27]);s+=label(l>0?F.pt([-.135,l*gap,1.27])[0]:p[0]+26,p[1]-(l>0?14:2),`${fmt(c.N/2)} kN`,'var(--rust)',l>0?'end':'start');}
+  s+=shape(0,prof(inner,-.83,.83));const p=F.pt([.135+c.N*k,0,0]);s+=label(p[0]+6,p[1]+4,`${fmt(c.N)} kN`,'var(--hot)','start');
+  const o=F.pt([-.135,gap,0]),m=F.pt([0,0,.83]);s+=label(o[0]-6,o[1]+4,'Cut: 0 kN','var(--text)','end')+label(m[0],m[1]-12,'Middle board');svg.innerHTML=s;},
+ foot(svg){const c=calc(),J=joints.foot(),F=mechFrame(svg,[[-.75,-.2,-.95],[1.1,.2,1.65]],70);
+  let s=ghost(()=>J.parts.flatMap(p=>p.f),F,'g-foot');const k=.62/c.up,a=[.33,0,1.0],b=[a[0]+c.side*k,0,a[2]+c.up*k],g=[b[0],0,a[2]];
+  const z0=-.06,z1=-.95,d=.42;s+=fill3(F,[[0,0,z0],[-d,0,z0],[0,0,z1]],'var(--pullfill)');
+  s+=arrow(F.pt(a),F.pt(b),'var(--rust)',3)+line(F.pt(a),F.pt(g),'var(--rust)',1.2,'stroke-dasharray="4 3"')+line(F.pt(g),F.pt(b),'var(--rust)',1.2,'stroke-dasharray="4 3"');
+  const pb=F.pt(b),pg=F.pt([(a[0]+g[0])/2,0,a[2]]),pu=F.pt([b[0],0,(a[2]+b[2])/2]),pd=F.pt([-d,0,z0]);
+  s+=label(pb[0],pb[1]-10,`Leg pull ${fmt(c.pull)} kN`,'var(--rust)')+label(pu[0]+8,pu[1]+4,`${fmt(c.up)} kN up`,'var(--text)','start')+label(pg[0]+12,pg[1]+18,`${fmt(c.side)} kN sideways`,'var(--text)','start')+label(pd[0]-6,pd[1]+16,`Bar ${fmt(c.up)} kN`,'var(--rust)','end');
+  const e=F.pt([0,0,z1]);s+=label(e[0]-14,e[1]+4,'0 kN','var(--text)','end');svg.innerHTML=s;}
+};
+/* section with a linear stress field: s = mean + gx (-1..1 across the width) + gy (-1..1 over the height); tension positive */
+function sectionSVG({w,h,mean=0,gx=0,gy=0,round=false,cap}){const W=250,H=132,k=Math.min(150/w,74/h),x0=(W-w*k)/2,y0=(H-h*k)/2-6,cx=x0+w*k/2,cy=y0+h*k/2,mx=Math.abs(mean)+Math.abs(gx)+Math.abs(gy);
+ const col=v=>{const f=Math.abs(v)/mx,z=[58,60,63],e=v>0?[214,104,74]:[196,198,202];return `rgb(${z.map((q,i)=>Math.round(q+(e[i]-q)*f)).join(',')})`;};
+ let g='',fillc=col(mean),lab='';if(gx||gy){const vx=gx/(w*k/2),vy=gy/(h*k/2),l2=vx*vx+vy*vy,r=(Math.abs(gx)+Math.abs(gy))/l2,hi=mean+Math.abs(gx)+Math.abs(gy),lo=mean-Math.abs(gx)-Math.abs(gy),stops=[0,.25,.5,.75,1].map(t=>`<stop offset="${t}" stop-color="${col(lo+(hi-lo)*t)}"/>`).join('');
+  g=`<defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="${cx-vx*r}" y1="${cy-vy*r}" x2="${cx+vx*r}" y2="${cy+vy*r}">${stops}</linearGradient></defs>`;fillc='url(#sg)';
+  const at=t=>[gx?cx+t*Math.sign(gx)*w*k/2:cx,gy?cy+t*Math.sign(gy)*h*k/2:cy],tag=(v,t)=>{const p=at(t),right=p[0]>=cx;return `<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="var(--ink)"/>`+text(p[0]+(right?7:-7),p[1]+4,signed(v),`text-anchor="${right?'start':'end'}"`);};lab=tag(hi,1)+tag(lo,-1);}
+ else lab=text(cx+w*k/2+8,cy+4,signed(mean));
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:132px;display:block" role="img" aria-label="${cap}">${g}${round?`<circle cx="${cx}" cy="${cy}" r="${w*k/2}" fill="${fillc}" stroke="var(--edge)"/>`:`<rect x="${x0}" y="${y0}" width="${w*k}" height="${h*k}" fill="${fillc}" stroke="var(--edge)"/>`}${lab}${text(W/2,H-6,cap,'text-anchor="middle"')}</svg>`;}
+function towerMoments(){const W=250,H=190,k=17.5,X=x=>78+(x-13)*k,Z=z=>H-18-z*k,m=26;let s='',top={M:0};
+ for(const e of TW){const n=e.M.length-1,d=[e.b[0]-e.a[0],e.b[1]-e.a[1]],l=Math.hypot(...d),nx=[-d[1]/l,d[0]/l],sg=nx[0]>0?1:-1,pt=i=>[e.a[0]+d[0]*i/n,e.a[1]+d[1]*i/n];
+  const base=[...Array(n+1).keys()].map(i=>{const p=pt(i);return [X(p[0]),Z(p[1])];}),off=base.map((p,i)=>[p[0]+nx[0]*sg*e.M[i]*m,p[1]-nx[1]*sg*e.M[i]*m]);
+  s+=polygon([base[0],...off,base[n]],'var(--moment)','var(--hot)',.9)+line(base[0],base[n],'var(--edge)',1.8);e.M.forEach((M,i)=>{if(Math.abs(M)>Math.abs(top.M))top={M,p:off[i]};});}
+ for(const t of [.4,.6])for(const p of [[16,8.6*t],[13+3*t,8.6*t]])s+=`<circle cx="${X(p[0])}" cy="${Z(p[1])}" r="3" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.4"/>`;
+ s+=text(top.p[0]+6,top.p[1]+4,`${fmt(Math.abs(top.M),2)} kNm`);
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:190px;display:block" role="img" aria-label="Bending moment in the tower frame">${s}</svg>`;}
+function cablePull(){const c=calc(),W=250,H=104,cs=[...c.cab].sort((a,b)=>a.a[0]+a.b[0]-b.a[0]-b.b[0]),pts=[[0,cs[0].N[1]],...cs.map(e=>[(e.a[0]+e.b[0])/2,(e.N[0]+e.N[1])/2]),[16,cs.at(-1).N[1]]],x=v=>12+v/16*(W-24),y=v=>H-20-v/30*(H-34);
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:104px;display:block" role="img" aria-label="Pull along the cable">${polygon([[x(0),y(0)],...pts.map(p=>[x(p[0]),y(p[1])]),[x(16),y(0)]],'var(--pullfill)','var(--rust)')}${text(x(0),y(pts[0][1])-6,fmt(pts[0][1]))}${text(x(16),y(pts.at(-1)[1])-6,fmt(pts.at(-1)[1]),'text-anchor="end"')}${text(x(7),y(Math.min(...pts.map(p=>p[1])))-6,fmt(Math.min(...pts.map(p=>p[1]))),'text-anchor="middle"')}${text(W/2,H-4,'Pull along one cable line (kN)','text-anchor="middle"')}</svg>`;}
+const tbl=r=>`<table>${r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`;
+const mechText={
+ cable(){const c=calc();return `<section><h3>Stress in the beam alone (MPa)</h3>${sectionSVG({w:270,h:90,gx:c.sh,gy:c.sv,cap:'270 × 90 mm, between two frames'})}${tbl([['Bending downwards',fmt(c.sv)],['Bending sideways',fmt(c.sh)]])}</section>${more('How it is worked out',`<p>M = P L / 4 = ${fmt(c.P)} × 3.0 / 4. The pair takes half of the model’s cable force. Each beam spans simply between frames.</p><p>Timber grade is not published. For scale, C24 softwood has a characteristic bending strength of 24 MPa, before safety factors. My reading: this is why the drawings add a 40 mm board. How beam and board share the load is not calculated.</p>`)}`;},
+ blind(){const c=calc();return `<section>${cablePull()}</section><section><h3>Stress in one rope (MPa)</h3>${sectionSVG({w:12,h:12,mean:c.ropeS,round:true,cap:'ø12 mm, over the full circle'})}</section>${more('How it is worked out',`<p>M = w L² / 8 = ${fmt(c.w)} × 1.5² / 8, for a blind spanning simply between cables. The slat size is not published, so no stress is given for the blind.</p><p>One model line stands for two pairs, so four ropes: ${fmt(c.T)} / 4 = ${fmt(c.rope)} kN each. Strands fill only part of the circle, so the real steel stress is higher.</p>`)}`;},
+ leg(){const c=calc();return `<section><h3>Stress in the middle board (MPa)</h3>${sectionSVG({w:270,h:90,mean:c.mid[0],gx:c.mid[1],cap:'270 × 90 mm, at the cut'})}${tbl([['Peak at the cut, one board',fmt(c.mid[0]+c.mid[1])],['Peak away from it, two boards',fmt(c.pair[0]+c.pair[1])]])}</section><section><h3>Bending in the tower</h3>${towerMoments()}</section>${more('How it is worked out',`<p>Tower post, upper joint, middle frame: ${fmt(c.N)} kN and ${fmt(c.Mj,2)} kNm. Stress = N / A + M / W, bolt holes not deducted.</p><p>The fixings share the force equally here. Their real number and slip are not known. The moments come from the stiff joints of my model.</p>`)}`;},
+ foot(){const c=calc();return `<section><h3>Stress in the bar (MPa)</h3>${sectionSVG({w:24,h:24,mean:c.bar,round:true,cap:'ø24 mm, outer foot of the low row'})}${tbl([['Same bar under the tower',fmt(c.barMax)],['Grip between bar and grout',fmt(c.bond,2)]])}</section>${more('How it is worked out',`<p>√(${fmt(c.up)}² + ${fmt(c.side)}²) = ${fmt(c.pull)} kN, which matches the leg force in the model.</p><p>The grip is spread evenly over about 1.0 m, scaled from the drawing. In reality it peaks near the top. The steel grade is not published; mild steel yields at about 235 MPa.</p><p>Not calculated: how the sideways force reaches the ground, the plate, the bolts, and the soil.</p>`)}`;}
+};
+function mechAside(){return mechText[state.joint]()+'<p class="note">Snow, unfactored. Stresses are not compared with a design limit.</p>';}
+
+
+/* ---------- Reflection. Light: why it was built this way (architect). Dark: what the numbers ask for (engineer) ---------- */
+const DB='https://www.designboom.com/architecture/manuel-bouzas-mediterraneo-pavilion-doubles-as-monumental-blind-valencia-11-01-2023/',ML='https://www.metalocus.es/es/noticias/yuxtaposicion-de-necesidades-y-metodos-tradicionales-pabellon-mediterraneo-por-manuel-bouzas-2',IE='https://www.interempresas.net/Construccion/492020-Persax-presente-con-sus-alicantinas-en-el-TAC-Festival-en-Valencia.html';
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
+const tales={ // [button, text, where the reason comes from]
+ legs:[['Short boards','The tower is about 10 m high, its longest boards about 4.3 m. At roughly 50 kg, two people can carry one.','Scaled from the drawings. Reason: my reading.'],
+  ['Layered leg','A middle board bridges each joint. Beam and brace slot into the same gap. The price: more cutting, drilling and bolts.','Layout from the drawings. Reason: my reading.'],
+  ['Workshop bay','Bays are put together in the workshop. This cuts cost, time and risk.','Reason given by the architect. Lifting slings: my reading.'],
+  ['On the square','The bay repeats along the row. After the festival the timber went back to the industry.','Reported by Designboom.']],
+ wind:[['Light','The slats shade the square. The round opening lights a small garden below.','Reason given by the architect.'],
+  ['Air','Air passes between the slats, which should ease the wind load. The round opening is only about 5% of the roof.','Air flow: the architect’s aim. Wind effect: my reading, not calculated.'],
+  ['Uplift','The same lightness is a risk: wind can lift the roof from below, and hanging cables cannot push back.','My reading.'],
+  ['Hold down','So the cables are tightened and tied down in advance. That pull ends at the feet, held by ground bars and by stones that double as seats.','Parts from the drawings. Link to wind: my reading.']]};
+function taleAside(p){const src=p==='legs'?`<p>${link(ML,'Architect’s text, Metalocus')}</p><p>${link(DB,'Designboom')}</p><p>A one-piece 10 m leg would still fit a standard 13.6 m trailer. So I read the short boards as a matter of timber length, weight and handling more than of road limits. Board weight assumes 500 kg/m³.</p>`:`<p>${link(ML,'Architect’s text, Metalocus')}</p><p>${link(IE,'Architect on air flow, Interempresas')}</p><p>Opening about 4 m wide in a roof of about 18 × 14 m, scaled from the drawings.</p>`;
+ return `<ol class="steps">${tales[p].map(([t,x,w],i)=>`<li class="${state.tale===i+1?'on':state.tale>i?'done':''}"><button data-tale="${i+1}">${i+1}  ${t}</button>${state.tale===i+1?`<p>${x}</p><p class="note">${w}</p>`:''}</li>`).join('')}</ol>${more('Sources and reasoning',src)}`;}
+function legsTale(svg){const n=state.tale,full=n===4;
+ if(full){const F=frame(svg,[],{fill:.86,padY:50});svg.innerHTML=ground(F,[])+bspSVG(solid('row',()=>bspBuild(overviewSolids(wholeMembers(baseEdges),true,[3,6]).faces)),F,F.eye,false,.55);return;}
+ const faces=solid('tale'+n,()=>n===1?towerFrame(0,1.1):n===2?towerFrame(0,0,[.27,.73]):towerBay()),tree=solid('taletree'+n,()=>bspBuild(faces));
+ const F=frame(svg,[],{bounds:bounds(faces.flatMap(f=>f.p)),padX:60,padY:n===2?70:60,fill:.9});let s=bspSVG(tree,F,F.eye,false,.7);
+ if(n===1){const a=[16.35,1.19,4.95+.3],b=[16.35,1.19,8.6+.3];s+=dim(F,a,b,'one board');}
+ if(n===2)s+=setMarks(F,[{p:along(LEAN,.6).map((v,i)=>i===1?-.135:v),name:'Joint in both outer boards'},{p:V.add(along(LEAN,.655),[.13,0,0]),name:'Middle board bridges the joint'},{p:along(POST,.29),name:'Open gap'},{p:[15.1,-.045,4.3],name:'Cross beam slots into the gap'},{p:[14.8,-.045,3.2],name:'Brace slots into the gap'}]);
+ svg.innerHTML=s;}
+function roofZ(x){const r=sketch('full').roof;let i=1;while(i<r.length-1&&r[i][0]<x)i++;const t=(x-r[i-1][0])/(r[i][0]-r[i-1][0]);return r[i-1][1]+(r[i][1]-r[i-1][1])*t;}
+function windTale(svg){const n=state.tale,F=frame(svg,[],{fill:.86,padY:50}),full=sketch('full'),h=full.hole,ring=(z,dx=0)=>Array.from({length:36},(_,i)=>{const a=i*Math.PI/18,x=h.x+h.r*Math.cos(a),y=h.y+h.r*Math.sin(a);return F.pt([x+dx,y,z??roofZ(x)]);});
+ let s=ground(F,[]);if(n===1)s+=polygon(ring(0),'#fff','var(--ink)');
+ s+=bspSVG(full.tree,F,F.eye,false,.55);
+ if(n===1){const t=ring(),g=ring(0),k=[t,g].map(q=>[q.reduce((a,b)=>b[0]<a[0]?b:a),q.reduce((a,b)=>b[0]>a[0]?b:a)]);
+  s+=`<g opacity=".28">${polygon([k[0][0],k[0][1],k[1][1],k[1][0]],'#fff','none')}</g>`+[0,1].map(i=>line(k[0][i],k[1][i],'var(--ink)',.9,'stroke-dasharray="4 3"')).join('')+`<polygon points="${t.map(p=>p.slice(0,2).join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
+  const c=F.pt([h.x,h.y,0]);s+=label(c[0],c[1]+5,'Garden');}
+ if(n===2||n===3)for(const y of [1.5,4.5,7.5,10.5])for(const x of n===2?[2.5,5,7.5,10,12.5]:[3.5,7.5,11.5]){if(Math.hypot(x-h.x,y-h.y)<h.r+.3)continue;const z=roofZ(x);s+=n===2?arrow(F.pt([x,y,z-.5]),F.pt([x,y,z+.9]),'var(--ink)',1.2):arrow(F.pt([x,y,z+.1]),F.pt([x,y,z+1.9]),'var(--ink)',2.6);}
+ if(n===4){for(const e of wholeMembers(baseEdges).filter(e=>e.id==='tie')){const low=e.a[2]<e.b[2]?e.a:e.b,hi=low===e.a?e.b:e.a;s+=line(F.pt(low),F.pt(hi),'var(--rust)',2);}
+  for(const x of [0,16])for(const y of [0,3,6,9,12]){const a=x?14.6:1.4;s+=arrow(F.pt([a,y,roofZ(a)+.1]),F.pt([x,y,roofZ(x)+.1]),'var(--rust)',2.2);}
+  s+=setMarks(F,[{p:[.5,0,roofZ(.5)],name:'Turnbuckles tighten the cables'},{p:[2.4,0,2.65],name:'Tie-down ropes'},{p:[13.9,.7,.5],name:'Stones: weight and seats'},{p:[16,0,.05],name:'Bars grouted into the ground'}]);}
+ svg.innerHTML=s;}
+function legsDraw(svg){if(!dark())return legsTale(svg);const edges=legEdges(state.leg),F=frame(svg,[],{fill:.8,padY:70});
+ let s=ground(F,baseCase.reactions)+renderMembers(F,edges,()=>({w:1.1,col:'var(--ghost)',opacity:.75}));
+ s+=renderMembers(F,edges,e=>({w:isLeg(e)?(state.leg==='one'?2.4:5):1.8,col:moveColor(Math.max(magnitude(e.da),magnitude(e.db)))}),.85*state.phase);
+ let top=null;for(const e of edges)for(const [p,d] of [[e.a,e.da],[e.b,e.db]])if(!top||magnitude(d)>magnitude(top.d)+1e-6)top={p,d};
+ const q=F.pt(add(top.p,top.d,.85*state.phase)),k=q[0]<150?1:-1;svg.innerHTML=s+line(q,[q[0]+k*34,q[1]-26],'var(--blue)',.9)+`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/>`+label(q[0]+k*34,q[1]-22,state.leg==='one'?'Tower leg bows':'Tower mid level sways','var(--blue)',k>0?'start':'end');}
+const legRows=[['one','One board'],['two','Two boards, free to slip'],['together','Solid, upper limit']];
+function legsAside(){if(!dark())return taleAside('legs');const pull=Math.max(...normalEdges(single,'SLS').filter(e=>e.id==='mast').map(e=>e.N[1]));
+ return `<section><h3>Buckling factor</h3><p class="metric">${fmt(F1[state.leg].factor)}</p><table>${legRows.map(([k,t])=>`<tr class="${state.leg===k?'on':''}"><td>${t}</td><td>${fmt(F1[k].factor)}</td></tr>`).join('')}</table><p class="note">Linear, snow, unfactored. 1 = an ideal frame buckles.</p></section><section><h3>At the joint</h3><p>In the drawings both outer boards are cut at the same height. With snow a tower post pulls with ${fmt(pull)} kN, and all of it crosses through the bolts and one middle board.</p></section>${more('How far to trust this','<p>The upper limit treats the leg as a solid 270 × 270 mm section, stiffer than two boards with a gap. The lower value adds two separate boards.</p><p>My model has stiff joints. If they turned freely, two loose 4.55 m boards would reach only about 3.0 (Euler, by hand). Bolt slip is not checked. The drawings show a cross-braced frame at the tower’s mid level, which my model leaves out.</p>')}`;}
+function windDraw(svg){if(!dark())return windTale(svg);const edges=windEdges[state.wind],F=frame(svg,[],{fill:.8,padY:70});
+ let s=ground(F,baseCase.reactions)+renderMembers(F,edges,()=>({w:.9,col:'var(--ghost)',opacity:.7}));
+ s+=renderMembers(F,edges,e=>({w:e.id==='cable'?2.5:1.8,col:moveColor(Math.max(magnitude(e.da),magnitude(e.db))/maximumMove),tip:`Movement at the ends ${fmt(magnitude(e.da),1)} / ${fmt(magnitude(e.db),1)} cm`}),windScale/100);
+ if(state.wind)for(const y of [3,9])for(const x of [4,7,10]){const l=22+20*state.wind/4,p=F.pt([x,y,5.2+(x>9?1.2:0)]);s+=arrow([p[0],p[1]],[p[0],p[1]-l],'var(--ink)',1.6);}
+ svg.innerHTML=s;chartDraw();}
+function chartDraw(){const svg=$('#tension-chart');if(!svg)return;const w=Math.max(200,svg.clientWidth),h=170,l=24,r=20,t=22,b=36,top=4,x=v=>l+v/.3*(w-l-r),y=v=>h-b-v/top*(h-b-t);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ let s='';for(let k=0;k<=top;k++)s+=line([l,y(k)],[w-r,y(k)],'var(--grid)',.8)+text(l-7,y(k)+4,k,'text-anchor="end"');s+=text(2,10,'kN');
+ s+=`<polyline points="${windLoads.map((v,i)=>[x(v),y(windTensions[i])].join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+ windLoads.forEach((v,i)=>{const px=x(v),py=y(windTensions[i]),on=i===state.wind;s+=`<g class="dot" data-wind="${i}" role="button" tabindex="0" aria-label="Lowest cable tension ${fmt(windTensions[i],2)} kN" aria-pressed="${on}">${on?`<circle cx="${px}" cy="${py}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>`:''}<circle cx="${px}" cy="${py}" r="3" fill="var(--ink)"/><circle cx="${px}" cy="${py}" r="12" fill="transparent"/>${text(px+(i?0:10),py-(i?10:4),fmt(windTensions[i],2),`text-anchor="${i?'middle':'start'}"`)}</g>`+text(px,h-b+15,v,'text-anchor="middle"');});
+ s+=text((l+w-r)/2,h-4,'Net suction per cable (kN/m)','text-anchor="middle"');svg.innerHTML=s;}
+function windAside(){if(!dark())return taleAside('wind');const all=normalEdges(single,'U15'),left=Math.max(...all.filter(e=>e.id==='cable').map(e=>e.N[1])),ties=Math.max(...windEdges.flat().filter(e=>e.id==='tie').flatMap(e=>e.N.map(Math.abs)));
+ return `<section><h3>Lowest cable tension</h3><p class="metric">${fmt(windTensions[state.wind],2)} kN</p><svg id="tension-chart" class="chart" aria-label="Lowest cable tension versus net wind suction"></svg></section><section><p>At 0.3 kN/m suction cancels the roof weight. What pretension leaves in the cables is only ${fmt(windTensions[4],1)} to ${fmt(left,1)} kN, and the tie-downs never carry more than ${fmt(ties,1)} kN.</p></section>${more('What this does not show','<p>My pretension is an assumption, the original value is not published. More pretension would hold the roof longer, but it also pulls harder on the feet. Beyond 0.3 kN/m the model no longer applies.</p><p>Not calculated: how much suction the gaps take away, and flutter.</p>')}`;}
+
+/* ---------- page frame ---------- */
+function more(t,html,open=false){return `<details${open?' open':''}><summary>${t}</summary>${html}</details>`;}
+const limits=()=>more('Assumptions and limits',`<p>My model is simplified: 5 frames at 3 m with one cable each. The published drawings show 6 frames at closer spacing and pairs of cables. The numbers show how the system behaves, not the forces in the built pavilion.</p><p>Snow 0.5 kN/m² assumed, above the 0.2 kN/m² ground value for Valencia in the Spanish code${dark()?' (CTE DB SE-AE)':''}. Wind values and pretension (−5‰ strain) assumed. Wire rope modelled as an equivalent section.</p><p>Joints: forces and stresses by hand only. Not checked: bolts, plates, anchorage length, soil, combined snow and wind, serviceability limits, blind flutter.</p>`);
+const pages={overview:{draw:overviewDraw,aside:overviewAside},path:{draw:pathDraw,aside:pathAside},forces:{draw:forcesDraw,aside:forcesAside},reactions:{draw:reactionsDraw,aside:reactionsAside},connections:{draw:jointDraw,aside:jointAside},legs:{draw:legsDraw,aside:legsAside},wind:{draw:windDraw,aside:windAside}};
+const key=(c,t,cls='')=>`<span><i class="${cls}" style="${c}"></i>${t}</span>`;
+const pullKey=()=>key('border-color:var(--rust)','Tension')+key('border-color:var(--compression)','Compression');
+const moveKey=()=>key('border-color:var(--ghost)','Undeformed','thin')+key(`border:0;height:4px;background:linear-gradient(90deg,${moveColor(0)},${moveColor(1)})`,'Movement, small to largest');
+const legend={overview:()=>'',path:()=>pullKey(),forces:()=>pullKey()+key('border-color:var(--hot)','Largest'),reactions:()=>key('border-color:var(--rust)','Ground holds foot down')+key('border-color:var(--compression)','Ground pushes back')+key('border-color:var(--hot)','Largest'),connections:()=>dark()&&state.mech?key('border-color:var(--rust)','Pull')+(state.joint==='cable'||state.joint==='blind'?key('border-top:10px solid var(--moment);width:16px','Bending moment, tension side'):key('border-top:10px solid var(--pullfill);width:16px','Pull along the part')):(state.joint==='blind'?'':key(`border-top:10px solid ${dark()?'#96805f':'#EBD9BD'};width:16px`,'Timber'))+key('border-top:10px solid #9A9A9C;width:16px','Steel')+(['cable','blind'].includes(state.joint)?key(`border-top:10px solid ${dark()?'#4a4a4a':'#DCDCDA'};width:16px`,'Board'):'')+(joints[state.joint]().arrow?key('border-color:var(--rust)','Pull, direction only'):''),legs:()=>dark()?moveKey():key('border-top:10px solid #EBD9BD;width:16px',state.tale===4?'One bay':'Sawn pine boards'),wind:()=>dark()?moveKey():state.tale===4?key('border-color:var(--rust)','Pull'):''};
+const right={overview:()=>dark()?'':'Blind, decks and stones drawn, not analysed',path:()=>state.step===5?'Arrows: ground on frame':'Middle frame, with snow',forces:()=>'Thicker line = larger force',reactions:()=>'',connections:()=>dark()&&state.mech?'Hand calculation · Not verified':'Schematic · Not verified',legs:()=>dark()?'First mode, shape only':'Schematic, after the published drawings',wind:()=>!dark()?(state.tale>1?'Arrows show direction only':''):`Largest movement ${fmt(Math.max(...windEdges[state.wind].flatMap(e=>[magnitude(e.da),magnitude(e.db)])),1)} cm · drawn ×${windScale}`};
+function bar(){const p=state.page,sep='<span class="sep"></span>';let m='';
+ if(p==='path')m=steps.map((s,i)=>button(s[0],'data-step',i+1,state.step===i+1)).join('')+sep+button(state.playing?'Pause':'Play','data-play',1,state.playing)+sep+button('Reset view','data-reset',1);
+ else if(p==='connections')m=Object.keys(jointInfo).map(k=>button(jointInfo[k].name,'data-joint',k,state.joint===k)).join('')+sep+(dark()?button('Forces','data-mech',1,state.mech):'')+button('Assembled','data-apart',0,!state.apartTo&&!(dark()&&state.mech))+button('Taken apart','data-apart',1,!!state.apartTo&&!(dark()&&state.mech))+sep+button('Reset view','data-reset',1);
+ else{
+  if(p==='forces'||p==='reactions')m+=(dark()?Object.keys(cases):lightCases).map(k=>button(cases[k][0],'data-force',k,state.force===k)).join('');
+  if(!dark()&&tales[p])m+=tales[p].map((t,i)=>button(t[0],'data-tale',i+1,state.tale===i+1)).join('');
+  else if(p==='legs')m+=legRows.map(([k,t])=>button(t,'data-leg',k,state.leg===k)).join('')+sep+button(state.playing?'Pause':'Play','data-play',1,state.playing);
+  else if(p==='wind')m+=windLoads.map((v,i)=>button(v+' kN/m','data-wind',i,state.wind===i)).join('');
+  m+=(m?sep:'')+button('Reset view','data-reset',1);}
+ $('#bar').innerHTML=m;$('#legend').innerHTML=legend[p]();$('#extreme').textContent=right[p]();
+ document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===p));}
+function draw(){const svg=$('#model');if(svg)pages[state.page].draw(svg);}
+function side(){const open=[...document.querySelectorAll('#aside details')].map(d=>d.open),same=side.at===state.page+state.joint+dark();side.at=state.page+state.joint+dark();$('#aside').innerHTML=pages[state.page].aside()+limits();if(same)document.querySelectorAll('#aside details').forEach((d,i)=>d.open=!!open[i]);}
+function refresh(){const t=state.page==='connections'?jointInfo[state.joint][dark()?'eng':'take']:takes[state.page][dark()?'dark':'light']||takes[state.page];$('#take').innerHTML=t.map(v=>`<p>${esc(v)}</p>`).join('');side();bar();draw();}
+function setCam(){[state.az,state.el]=cams[camOf(state.page)];}
+function page(name){cams[camOf(state.page)]=[state.az,state.el];name={force:'forces',lessons:'legs'}[name]||name;state.page=title[name]?name:'overview';state.playing=false;state.phase=1;state.mark=-1;state.tale=1;if(!dark()&&!lightCases.includes(state.force))state.force=state.force.endsWith('WY')?'SLS_WY':'SLS';setCam();$('#kind').textContent=title[state.page];refresh();}
+
+/* ---------- interaction ---------- */
+let drag=null;
+function drawSoon(){if(drawSoon.pending)return;drawSoon.pending=true;requestAnimationFrame(()=>{drawSoon.pending=false;draw();});}
+function setMark(i){state.mark=i;document.querySelectorAll('.mark').forEach(m=>{const on=+m.dataset.mark===i;m.classList.toggle('on',on);if(on&&m.nextSibling)m.parentNode.appendChild(m);});document.querySelectorAll('[data-row]').forEach(r=>r.classList.toggle('on',+r.dataset.row===i));}
+document.addEventListener('pointerdown',e=>{const svg=e.target.closest('.model svg');if(!svg)return;const m=e.target.closest('.mark');drag={id:e.pointerId,x:e.clientX,y:e.clientY,az:state.az,el:state.el,svg,mark:m?+m.dataset.mark:-1,was:state.mark,touch:e.pointerType!=='mouse',moved:false};svg.classList.add('dragging');svg.setPointerCapture(e.pointerId);});
+document.addEventListener('pointermove',e=>{
+ if(drag&&e.pointerId===drag.id){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<4)return;drag.moved=true;state.az=drag.az+dx*.45;state.el=Math.max(-35,Math.min(85,drag.el+dy*.35));drawSoon();return;}
+ const row=e.target.closest('[data-row]'),m=e.target.closest('.mark'),i=m?+m.dataset.mark:row?+row.dataset.row:-1;if(e.pointerType==='mouse'&&i!==state.mark)setMark(i);
+ const box=$('.readout');if(box)box.textContent=e.target.closest('[data-tip]')?.dataset.tip||'';});
+function finishDrag(e){if(!drag||e.pointerId!==drag.id)return;drag.svg.classList.remove('dragging');if(!drag.moved){setMark(drag.touch&&drag.mark===drag.was?-1:drag.mark);}drag=null;}
+document.addEventListener('pointerup',finishDrag);document.addEventListener('pointercancel',finishDrag);
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-wind]');if(!b)return;const d=b.dataset;
+ if(d.page){location.hash=d.page;if(state.page!==d.page)page(d.page);}
+ else if(b.id==='theme'){document.documentElement.dataset.theme=dark()?'light':'dark';b.textContent=dark()?'Light view':'Dark view';b.setAttribute('aria-pressed',dark());page(state.page);}
+ else if(d.joint){state.joint=d.joint;state.mark=-1;cams.joint=[...jointInfo[d.joint].cam];setCam();refresh();}
+ else if(d.mech){state.mech=true;state.mark=-1;refresh();}
+ else if(d.apart!==undefined){const was=state.mech;state.mech=false;state.apartTo=+d.apart;if(was&&dark())refresh();else{state.mech=was;bar();}}
+ else if(d.reset){[state.az,state.el]=state.page==='path'?[16,9]:state.page==='connections'?jointInfo[state.joint].cam:views[0];draw();}
+ else if(d.force){state.force=d.force;refresh();}
+ else if(d.step){state.step=+d.step;state.playing=false;refresh();}
+ else if(d.tale){state.tale=+d.tale;state.mark=-1;refresh();}
+ else if(d.leg){state.leg=d.leg;state.phase=1;refresh();}
+ else if(d.wind!==undefined){state.wind=+d.wind;refresh();}
+ else if(d.play){state.playing=!state.playing;state.phase=1;if(state.playing&&state.page==='path'){state.step=1;animate.next=performance.now()+2200;}refresh();}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.dot,.mark')){e.preventDefault();if(e.target.matches('.mark'))setMark(+e.target.dataset.mark);else e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+window.addEventListener('hashchange',()=>{const name=location.hash.slice(1)||'overview';if(name!==state.page)page(name);});
+window.addEventListener('resize',drawSoon);
+let last=0;function animate(t){
+ if(state.page==='connections'&&state.apart!==state.apartTo){const d=(t-(animate.t||t))/700;state.apart=state.apartTo>state.apart?Math.min(state.apartTo,state.apart+d):Math.max(state.apartTo,state.apart-d);draw();}
+ animate.t=t;
+ if(state.playing&&state.page==='legs'&&t-last>40){last=t;state.phase=Math.sin(t/460);draw();}
+ if(state.playing&&state.page==='path'&&t>animate.next){animate.next=t+2200;if(state.step<5)state.step++;else state.playing=false;refresh();}
+ requestAnimationFrame(animate);}
+page(location.hash.slice(1)||'overview');requestAnimationFrame(animate);
+</script>
+</body>
+</html>
