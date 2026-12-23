@@ -318,9 +318,9 @@ function renderDelivery(){
    <div class="loads">${opt('OPTION 1 · DIRECT TO SITE',false,`${D.ship.ordered} trips`,`About ${D.ship.km} km each, loaded in install order`)}
     ${opt('OPTION 2 · VIA A STAGING YARD',true,`${D.trucks.length} trips + short shuttles`,'Reload in install order at the yard, then deliver in batches')}</div>
    <p style="font-size:10px;color:var(--mute);margin-top:10px">Route: OSRM, © OpenStreetMap contributors. Schematic; yard position not chosen.</p>`;
-  $('info').innerHTML=`<p class="verdict">Standard flatbeds. No stockpile on site.</p>
+  $('info').innerHTML=`<p class="verdict">Standard flatbeds, if the assumed road limits hold. No stockpile planned on site.</p>
    <ul><li>Option 2 saves two long hauls but adds yard rent, one more handling and shuttles</li><li>Costs to be quoted</li></ul>
-   <p style="font-size:11px;color:var(--mute)">¹ Assumed road limits, width has ${Math.round((LIM.width-maxW)*100)} cm to spare; route not checked. Weights at 420 kg/m³, southern pine may be heavier. Plant shown for concept, not the supplier.</p>`;
+   <p style="font-size:11px;color:var(--mute)">¹ Assumed road limits, width has ${Math.round((LIM.width-maxW)*100)} cm to spare; route not checked. Weights at 420 kg/m³. Southern pine may be heavier: at 560 kg/m³ the heaviest panel is about 2.5 t. Plant shown for concept, not the supplier.</p>`;
 }
 function renderCrane(){
   const HX=-7, HY=-2.6, cx=HX+7, cy=HY+9.5, tx=-11.6, TL=16.15;
@@ -612,6 +612,7 @@ const CMP=[
  ['Wall compression, highest','71 % ¹','49 %'],
  ['Floor bending, highest ²','12 %','11 %'],
  ['Floor deflection, long term, limit 3.34 cm ²','0.17 cm','0.17 cm'],
+ ['Same, upper walls ignored, edges hinged ²','about 2.3 cm','about 1.6 cm'],
  ['Sway, limit 3.35 cm','0.73 cm','0.73 cm'],
  ['Uplift at one support','22.8 kN','22.8 kN'],
  ['Added glulam beams, 75 or 100 × 150','none','6, about 30 m'],
@@ -660,26 +661,27 @@ function renderOptimization(){
     ${fig(pv,slab+walls+beams,'<b>After</b>six glulam beams under the floor','Floor plan after')}</div>
    <table class="cmp"><thead><tr><th>Concept-stage results, share of assumed capacity</th><th>Before</th><th>After</th></tr></thead>
     <tbody>${CMP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  $('info').innerHTML=`<p class="verdict">Both versions stay below the assumed limits. The steel frame is mainly a buildability choice.</p>
+  $('info').innerHTML=`<p class="verdict">Both versions stay below the assumed limits; the shear limits are placeholders. The steel frame is mainly a buildability choice.</p>
    <div><h3>Door frame</h3><ul>
    <li>The 0.25 m pier beside the door is hard to make and fix</li>
    <li>It also carried the highest wall compression in the model, 71 %</li>
    <li>So the opening is widened to the corner and framed in steel</li></ul></div>
    <div><h3>Floor beams</h3><ul>
    <li>Small effect on in-plane shear</li>
-   <li>Not needed for floor bending or deflection in this study</li></ul></div>
+   <li>Little effect on floor sag if the upper floor walls hold the floor up. That needs tension joints, not yet designed</li></ul></div>
    <div><h3>Read the numbers with care</h3><ul>
    <li>¹ In the narrow pier</li>
    <li>² Here Before means without the beams, with the steel frame</li>
-   <li>Deflection assumes the upper floor walls act with the floor. Ignoring them, with hinged edges, it is about 2.3 cm without beams and 1.6 cm with them (about 12% added for CLT shear)</li>
+   <li>The 0.17 cm assumes the upper floor walls act with the floor. The 2.3 and 1.6 cm ignore them and add about 12% for CLT shear</li>
+   <li>The 3.34 cm limit is the 8.35 m length ÷ 250. Taken on the 5.3 m width it is 2.12 cm, and the 2.3 cm case would exceed it</li>
    <li>Wall, floor and roof shear capacity is a placeholder. Thickness, loads and connections are assumed</li>
-   <li>Vibration, rolling shear, snow, earthquake and fire are not checked</li></ul></div>`;
+   <li>Connections, vibration, rolling shear, snow, earthquake and fire are not checked</li></ul></div>`;
   mount3d($('o3d'));
 }
 
 function renderOverview(){
   $('stage').innerHTML="<div class=\"ov-img\"><img class=\"cv-l\" src=\"cover-light.webp\" alt=\"Section through the house, from our own model\"><img class=\"cv-d\" src=\"cover-dark.webp\" alt=\"Section through the CLT shell, from our own model\"></div>";
-  $('info').innerHTML="<p class=\"ov-head\">A house planned from its roof: a folded CLT shell sets the rooms below, and is cut into panels that can be made, trucked and assembled.</p><dl class=\"ov-facts\"><dt>Location</dt><dd>Atlanta, GA, USA</dd></dl><div class=\"ov-sec\"><h3 style=\"font-size:13px\">Early risk</h3><p style=\"font-size:13px\">Wall, floor and roof shear values are placeholders and need supplier data. The narrow pier beside the door is hard to make and fix. A folded roof needs a clear path for water to leave the building.</p></div><div class=\"ov-sec\"><h3 style=\"font-size:13px\">Reference approach</h3><p style=\"font-size:13px\">Fix panel layout and window positions together so joints follow the openings (all 88 panels fit the assumed press and road limits); design out the narrow pier early; plan the temporary posts under the folded roof into the design; try a single crane position and verify it.</p></div><div class=\"ov-sec\"><h3>About the original</h3><p><a href=\"https://archdaily.com/916457/haus-gables-mall\" target=\"_blank\" rel=\"noopener\">ArchDaily ↗</a></p><p><a href=\"https://www.dezeen.com/2019/05/20/haus-gables-jennifer-bonners-mall-atlanta/\" target=\"_blank\" rel=\"noopener\">Dezeen ↗</a></p></div><div class=\"ov-sec\"><h3>Assumed</h3><p>Thickness, loads, strengths and connections. Shear capacity of walls, floor and roof is a placeholder.</p></div><div class=\"ov-sec\"><h3>Not checked</h3><p>Vibration, rolling shear, snow, earthquake and fire.</p></div>";
+  $('info').innerHTML="<p class=\"ov-head\">A house planned from its roof: a folded CLT shell sets the rooms below, and is cut into panels that can be made, trucked and assembled.</p><dl class=\"ov-facts\"><dt>Location</dt><dd>Atlanta, GA, USA</dd></dl><div class=\"ov-sec\"><h3 style=\"font-size:13px\">Early risk</h3><p style=\"font-size:13px\">Wall, floor and roof shear values are placeholders and need supplier data. The narrow pier beside the door is hard to make and fix. A folded roof needs a clear path for water to leave the building.</p></div><div class=\"ov-sec\"><h3>Not checked</h3><p>Connections and hold-downs, foundations, lifting and temporary works, vibration, rolling shear, out-of-plane bending of walls and roof, snow, earthquake and fire.</p></div><div class=\"ov-sec\"><h3>Assumed</h3><p>Thickness, loads, strengths and connections. Shear capacity of walls, floor and roof is a placeholder.</p></div><div class=\"ov-sec\"><h3 style=\"font-size:13px\">Reference approach</h3><p style=\"font-size:13px\">Fix panel layout and window positions together so joints follow the openings (all 88 panels fit the assumed press and road limits); design out the narrow pier early; plan the temporary posts under the folded roof into the design; try a single crane position and verify it.</p></div><div class=\"ov-sec\"><h3>About the original</h3><p><a href=\"https://archdaily.com/916457/haus-gables-mall\" target=\"_blank\" rel=\"noopener\">ArchDaily ↗</a></p><p><a href=\"https://www.dezeen.com/2019/05/20/haus-gables-jennifer-bonners-mall-atlanta/\" target=\"_blank\" rel=\"noopener\">Dezeen ↗</a></p></div>";
   $('info').scrollTop=0;$('bar').innerHTML='';
 }
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;};
@@ -712,7 +714,7 @@ draw();
 </script>
 <script>/* 每页结论：浅色 = 发现 + 对设计的意思；深色 = 带数值的说法 + 同一句意思。按右上角页名取。 */
 (()=>{
-const T={"lessons": ["Haus Gables is a CLT house by Jennifer Bonner.", "Our early-stage design notes focus on drainage and the folded roof.", "Haus Gables is a CLT house by Jennifer Bonner."], "overview": ["On the assumptions used here, the house can be made, trucked and lifted with ordinary means.", "The open items are structural: wall, floor and roof shear values are placeholders and need supplier data.", "88 CLT panels · heaviest 1.8 t · shear capacity 100 kN/m is a placeholder."], "panels": ["All 88 panels fit the assumed press and road limits.", "Joints can follow the openings, so fix panel layout and window positions together.", "Short side ≤ 2.59 m, long side ≤ 16.15 m (assumed, to be verified) · joint flush with an opening or at least 0.50 m away."], "structure": ["Checked values stay below the assumed limits. The steel door frame is mainly a buildability choice.", "Design out the narrow pier beside the door early: it is hard to make and fix.", "Pier wall compression reached 71% before the steel frame · wall, floor and roof shear capacity is a placeholder."], "connections": ["We show where each joint type occurs; connector sizes are not yet designed.", "Allow space for the connectors; their type, size and number depend on supplier data and an engineer.", "Where forces are not extracted from the model, arrows show direction only."], "transport & lifting": ["Standard flatbeds are enough. A single crane position is proposed, to be verified.", "No oversize permit and no stockpile on site if the assumed road limits hold, but plan for a lane closure permit.", "88 panels · 6 trips direct to site · 40 US-ton truck crane · outriggers need about 6.9 m of an 8 m side yard."], "assembly": ["The house goes up bay by bay: corner walls hold each other first, then floor, then roof on temporary posts.", "Plan the temporary posts under the folded roof into the design; they stay until every joint is fixed.", "Indicative sequence · temporary works and wind during erection are not designed."]};
+const T={"lessons": ["Haus Gables is a CLT house by Jennifer Bonner.", "Our early-stage design notes focus on drainage and the folded roof.", "Haus Gables is a CLT house by Jennifer Bonner."], "overview": ["On these assumptions, the panels look feasible to make and truck. Lifting and joints still need checking.", "The open items are structural: wall, floor and roof shear values are placeholders and need supplier data.", "88 CLT panels · heaviest 1.8 t · shear capacity 100 kN/m is a placeholder."], "panels": ["All 88 panels fit the assumed press and road limits.", "Joints can follow the openings, so fix panel layout and window positions together.", "Short side ≤ 2.59 m, long side ≤ 16.15 m (assumed, to be verified) · joint flush with an opening or at least 0.50 m away."], "structure": ["Checked values stay below the assumed limits, but shear is compared with a placeholder, not supplier data.", "Design out the narrow pier beside the door early: it is hard to make and fix.", "Pier wall compression reached 71% before the steel frame · wall, floor and roof shear capacity is a placeholder."], "connections": ["We show where each joint type occurs; connector sizes are not yet designed.", "Allow space for the connectors; their type, size and number depend on supplier data and an engineer.", "Where forces are not extracted from the model, arrows show direction only."], "transport & lifting": ["Standard flatbeds look enough on the assumed road limits. A single crane position is proposed, to be verified.", "No oversize permit and no stockpile on site if the assumed road limits hold, but plan for a lane closure permit.", "88 panels · 6 trips direct to site · 40 US-ton truck crane · outriggers need about 6.9 m of an 8 m side yard."], "assembly": ["The house goes up bay by bay: corner walls hold each other first, then floor, then roof on temporary posts.", "Plan the temporary posts under the folded roof into the design; they stay until every joint is fixed.", "Indicative sequence · temporary works and wind during erection are not designed."]};
 const kind=document.getElementById('kind'), head=document.getElementById('head');
 if(!kind||!head)return;
 const css=document.createElement('style');
