@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brock Commons Tallwood House | ZHUO</title>
+<meta name="description" content="Would you live on the 18th floor of a timber building? Six fair questions about Brock Commons Tallwood House. Independent study."><meta property="og:type" content="website"><meta property="og:site_name" content="ZHUO"><meta property="og:title" content="Brock Commons Tallwood House | ZHUO"><meta property="og:description" content="Would you live on the 18th floor of a timber building? Six fair questions. Independent study."><meta property="og:url" content="https://zhuo.nz/studies/tallwood-house/"><meta property="og:image" content="https://zhuo.nz/assets/og/tallwood-house.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Barlow;src:url('../../assets/fonts/barlow-latin-300-normal.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Barlow;src:url('../../assets/fonts/barlow-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url('../../assets/fonts/barlow-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{--page:#F2F2EF;--bg:#FBFBFA;--ink:#18181A;--text:#57575A;--mute:#66666B;--line:#8A8A8F;--soft:#D4D4D6;--blue:#2E9BD0;--num:#1F7DAB}
+:root[data-theme=dark]{--page:#141516;--bg:#1C1D1F;--ink:#E6E6E4;--text:#B4B4B2;--mute:#9A9C9F;--line:#6A6D70;--soft:#33363A;--num:#7CC4EA;color-scheme:dark}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,dl,dd{margin:0}a{color:var(--ink)}
+body{background:var(--page);color:var(--ink);font:400 13px/1.45 Barlow,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;display:flex;min-height:100vh}
+button{font:inherit;color:var(--text);cursor:pointer;background:var(--bg);border:1px solid var(--soft);border-radius:999px;padding:5px 14px;min-height:30px;white-space:nowrap}button:hover,button:focus-visible{border-color:var(--line)}button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+nav{flex:0 0 164px;display:flex;flex-direction:column;gap:3px;padding:16px 8px;position:sticky;top:0;height:100dvh;overflow:auto}nav .home{font-size:15px;color:var(--ink);text-decoration:none;margin:0 8px 13px}nav h2{font-size:13px;color:var(--mute);font-weight:400;margin:10px 8px 2px}nav button{text-align:left;white-space:normal;background:none;border-color:transparent;border-radius:6px;padding:6px 8px;line-height:1.3;font-size:14px}nav button[aria-pressed=true]{background:var(--bg);border-color:var(--ink)}#theme{margin-top:auto}
+main{flex:1;min-width:0;min-height:100dvh;padding:8px 8px 0 0;display:flex;flex-direction:column}
+#frame{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);padding:24px 27px 14px;display:flex;flex-direction:column}
+h1{font-weight:400;font-size:20px}#head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin-bottom:12px}#sub,#kind{color:var(--mute)}
+#take{flex:0 0 100%;border-top:1px solid var(--soft);margin-top:6px;padding-top:10px;font-size:16px;line-height:1.4}
+#stage{flex:1;display:flex;gap:28px;align-items:stretch;min-width:0}#draw{flex:1;min-width:0;display:flex;flex-direction:column}
+#tabs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:6px}#tabs:empty{display:none}#tabs button{border:0;border-radius:0;border-bottom:1px solid transparent;background:none;padding:3px 0;min-height:26px}#tabs button[aria-pressed=true]{border-color:var(--ink)}
+#view,#fig{flex:1 1 430px;min-height:430px;max-height:900px;width:100%;position:relative;overflow:hidden}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}#view.drag canvas{cursor:grabbing}#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}#fig text{font-family:Barlow,'Segoe UI',sans-serif}
+#ov text{font-size:13px;fill:var(--ink)}#fig .pin text{font-size:16px}:is(#ov,#fig) .pin{pointer-events:auto;cursor:pointer;outline:none}:is(#ov,#fig) .pin circle{fill:var(--bg);stroke:var(--blue);stroke-width:1.5}:is(#ov,#fig) .pin text{text-anchor:middle;fill:var(--num)}:is(#ov,#fig) .pin.on circle,:is(#ov,#fig) .pin:hover circle{fill:var(--blue)}:is(#ov,#fig) .pin.on .n,:is(#ov,#fig) .pin:hover .n{fill:#fff}:is(#ov,#fig) .pin .hit{fill:transparent!important;stroke:none}
+:is(#ov,#fig) .tag{opacity:0}:is(#ov,#fig) .tag rect{fill:var(--bg);stroke:var(--soft)}:is(#ov,#fig) .tag text{text-anchor:start;fill:var(--ink)}:is(#ov,#fig) .on .tag,:is(#ov,#fig) .pin:hover .tag{opacity:1}:is(#ov,#fig) .dim{opacity:.28}
+.s1,.s2{transition:opacity .7s}#fig[data-step='0'] :is(.s1,.s2),#fig[data-step='1'] .s2{opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.s1,.s2{transition:none}}
+.bd{cursor:pointer}.bd.on circle{fill:#2E9BD0}.bd.on text{fill:#fff}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;margin-top:8px;color:var(--mute);min-height:20px}#legend{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--text)}#legend span{display:inline-flex;gap:6px;align-items:center}#legend i{width:11px;height:11px;border:1px solid var(--line)}
+aside{flex:0 0 288px;min-width:0;display:flex;flex-direction:column;gap:13px;color:var(--text);padding-top:4px}aside h3{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.parts{list-style:none;padding:0;margin:0}.parts li{border-top:1px solid var(--soft)}.parts button{border:0;border-radius:0;background:none;width:100%;display:flex;gap:9px;padding:6px 0;text-align:left;white-space:normal;color:var(--ink)}.parts b{font-weight:400;color:var(--num);flex:0 0 16px}.parts small{display:block;font-size:13px;color:var(--text)}.parts .on button{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.notes{display:grid;gap:8px}.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}.facts dt{color:var(--mute)}.facts dd{color:var(--ink)}
+table{border-collapse:collapse;width:100%}th,td{font-weight:400;text-align:right;padding:3px 2px;border-bottom:1px solid var(--soft)}th{color:var(--mute)}th:first-child,td:first-child{text-align:left}td{color:var(--ink)}tr:last-child td{font-weight:600}.k{display:inline-block;width:10px;height:10px;margin-right:7px}
+details{border-top:1px solid var(--soft);padding-top:6px}summary{cursor:pointer;color:var(--ink);list-style:none;display:flex}summary::-webkit-details-marker{display:none}summary::after{content:'+';margin-left:auto;color:var(--mute)}details[open]>summary::after{content:'−'}
+#next{margin-top:auto;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:9px 0 2px;text-align:left;color:var(--ink);white-space:normal;display:flex;justify-content:space-between;gap:10px}#next:hover{color:var(--num)}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:5px 9px;align-items:center;color:var(--ink)}.bars i{height:12px;background:#A9ADB0;display:block}.bars i+i{margin:0}.bars .x{display:flex}.bars .x i:last-child{background:var(--ink)}
+#foot{margin-top:12px;padding-top:9px;border-top:1px solid var(--soft);color:var(--mute)}
+#bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:9px 0 12px;min-height:51px}#bar .sep{height:19px;width:1px;background:var(--soft);margin:0 4px}#bar label{display:flex;gap:9px;align-items:center;color:var(--text)}input[type=range]{accent-color:var(--blue);width:180px}
+#src{max-width:760px;display:grid;grid-template-columns:auto 1fr;gap:9px 22px;font-size:14px;padding-top:6px}#src dt{color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:1250px){aside{flex-basis:264px}#stage{gap:20px}#frame{padding:20px 20px 13px}}
+@media(max-width:900px){body{flex-direction:column}nav{position:static;height:auto;flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:8px}nav h2{display:none}nav .home{margin:0 8px}nav button{font-size:13px;padding:5px}#theme{margin:0 0 0 auto}main{padding:0 8px}#frame{padding:16px 13px}#stage{flex-direction:column}aside{flex:initial}#view,#fig{flex:none;min-height:0;height:clamp(330px,55vh,520px)}}
+</style>
+</head>
+<body>
+<nav aria-label="Study pages"><a class="home" href="../../index.html" aria-label="ZHUO home">ZHUO 拙</a><div id="menu" style="display:contents"></div><button id="theme" aria-pressed="false">Dark view</button></nav>
+<main>
+ <section id="frame">
+  <header id="head"><div><h1>Brock Commons Tallwood House</h1><p id="sub">Architect: Acton Ostry Architects · Structural engineer: Fast + Epp · Independent study from published reports</p></div><div id="kind"></div><p id="take" aria-live="polite"></p></header>
+  <div id="stage"><div id="draw"><div id="tabs"></div><div id="view"><svg id="ov" aria-hidden="false"></svg></div><div id="fig" hidden></div><dl id="src" hidden></dl><div class="under"><div id="legend"></div><p id="note"></p></div></div><aside id="aside"></aside></div>
+  <footer id="foot">Preliminary analysis for design exploration only. Not for construction. To be verified by a qualified structural engineer.</footer>
+ </section>
+ <div id="bar" aria-label="View controls"></div>
+</main>
+<!--3d--><script src="cover.js"></script><script src="figs.js"></script><script src="facts.js"></script><script src="pages.js"></script>
+<script src="app.js"></script><script src="back.js"></script>
+</body>
+</html>
