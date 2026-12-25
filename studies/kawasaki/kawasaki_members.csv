@@ -1,4 +1,14 @@
-﻿id,role,section,length_m,utilization_pct,governing_check,combination,N_envelope_kN,M_envelope_kNm
+﻿# ZHUO | House in Kawasaki | independent study | original design: Go Hasegawa with Taiki Yoshino
+# Early-stage reference only. Not independently reviewed. Not for construction or building consent.
+# To be verified by a qualified structural engineer before use on a real project.
+# Units: length in m; utilization in percent of ASSUMED strength; N in kN; M in kNm.
+# N and M are envelope values over all load combinations and need not occur together.
+# Assumed: GL24h glulam and S355 steel (original species and grades not known); loads and limits; footings fully fixed.
+# Assumed loads in kN/m2: added dead 1.5 floor and 1.0 roof; live 2.0 floor and 0.4 roof; wind 1.10. Seismic coefficient 0.20.
+# Not checked: connections; steel buckling; lateral-torsional buckling; foundations; roof wind suction; snow; fire; Japanese code compliance.
+# Table version 2026-12-26 | latest version and sources: https://zhuo.nz/studies/kawasaki/sources.html
+# (c) 2026 ZHUO | CC BY 4.0 | credit: ZHUO https://zhuo.nz | https://creativecommons.org/licenses/by/4.0/
+id,role,section,length_m,utilization_pct,governing_check,combination,N_envelope_kN,M_envelope_kNm
 B55,beam floor long,GL24h_200x300,1.57,88,bending + tension,ULS_WYp,-11.3,35.2
 B38,beam floor sec,GL24h_200x300,1.57,75,compression,ULS_WYn,-17.3,25.6
 B39,beam floor sec,GL24h_200x300,1.57,74,compression,ULS_WYp,-18.9,24.4

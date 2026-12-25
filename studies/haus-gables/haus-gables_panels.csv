@@ -1,4 +1,14 @@
-﻿panel,face,kind,external,thickness_mm,width_m,length_m,area_m2,weight_est_kg,wall_compression_pct,wall_shear_pct,floor_roof_shear_pct(placeholder capacity),truck
+﻿# ZHUO | Haus Gables | independent study | original design: Jennifer Bonner (MALL)
+# Early-stage reference only. Not independently reviewed. Not for construction or building consent.
+# To be verified by a qualified structural engineer before use on a real project.
+# Units: thickness in mm; width and length in m; area in m2; weight in kg; pct = percent of ASSUMED capacity.
+# WARNING: all shear percentages use a placeholder capacity (100 kN/m) and not supplier data. Do not use them for design.
+# Weights are estimates at 420 kg/m3. Southern pine may be heavier.
+# Assumed: thickness; loads; connections; press and road limits.
+# Not checked: connections and hold-downs; vibration; rolling shear; snow; earthquake; fire; lifting.
+# Table version 2026-12-26 | latest version and sources: https://zhuo.nz/studies/haus-gables/sources.html
+# (c) 2026 ZHUO | CC BY 4.0 | credit: ZHUO https://zhuo.nz | https://creativecommons.org/licenses/by/4.0/
+panel,face,kind,external,thickness_mm,width_m,length_m,area_m2,weight_est_kg,wall_compression_pct,wall_shear_pct(placeholder capacity),floor_roof_shear_pct(placeholder capacity),truck
 W-A1,W-A,wall,yes,175,2.20,9.32,14.9,1090,5,4,,3
 W-A2,W-A,wall,yes,175,2.56,10.04,21.2,1560,12,4,,2
 W-A3,W-A,wall,yes,175,1.88,9.12,14.0,1030,14,4,,2

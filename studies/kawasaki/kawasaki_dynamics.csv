@@ -1,4 +1,15 @@
-﻿check,case,result,unit,guide,guide_source,note
+﻿# ZHUO | House in Kawasaki | independent study | original design: Go Hasegawa with Taiki Yoshino
+# Early-stage reference only. Not independently reviewed. Not for construction or building consent.
+# To be verified by a qualified structural engineer before use on a real project.
+# Units: see the unit column. A dash means a load multiplier without unit.
+# Guide values come from secondary sources. The standard text itself has not been checked. Not a pass or fail.
+# Ideal elastic frame: no imperfections; joint slip or creep. Point-load deflection and walking impact not checked.
+# Assumed: GL24h glulam and S355 steel (original species and grades not known); loads and limits; footings fully fixed.
+# Assumed loads in kN/m2: added dead 1.5 floor and 1.0 roof; live 2.0 floor and 0.4 roof; wind 1.10. Seismic coefficient 0.20.
+# Not checked: connections; steel buckling; lateral-torsional buckling; foundations; roof wind suction; snow; fire; Japanese code compliance.
+# Table version 2026-12-26 | latest version and sources: https://zhuo.nz/studies/kawasaki/sources.html
+# (c) 2026 ZHUO | CC BY 4.0 | credit: ZHUO https://zhuo.nz | https://creativecommons.org/licenses/by/4.0/
+check,case,result,unit,guide,guide_source,note
 Global buckling,"Lowest load multiplier, worst of 18 ULS / seismic combinations",29.8,-,>= 10,EN 1993-1-1 5.2.1 (borrowed),"ULS_WYp; governed by one diagonal, L = 4.62 m, N = 56 kN"
 Global buckling,"Same, timber stiffness divided by 1.25",23.8,-,>= 10,EN 1993-1-1 5.2.1 (borrowed),
 Global buckling,Hand check of the governing diagonal (Euler),31.4,-,,,5% from the model

@@ -1,4 +1,14 @@
-﻿support,x_m,y_m,z_m,down_max_kN,down_combination,uplift_max_kN,uplift_combination,sideways_max_kN,sideways_combination
+﻿# ZHUO | House in Kawasaki | independent study | original design: Go Hasegawa with Taiki Yoshino
+# Early-stage reference only. Not independently reviewed. Not for construction or building consent.
+# To be verified by a qualified structural engineer before use on a real project.
+# Units: m and kN. x y z are local model coordinates and not a site location.
+# Each maximum has its own load combination and need not occur together with the others.
+# Assumed: GL24h glulam and S355 steel (original species and grades not known); loads and limits; footings fully fixed.
+# Assumed loads in kN/m2: added dead 1.5 floor and 1.0 roof; live 2.0 floor and 0.4 roof; wind 1.10. Seismic coefficient 0.20.
+# Not checked: connections; steel buckling; lateral-torsional buckling; foundations; roof wind suction; snow; fire; Japanese code compliance.
+# Table version 2026-12-26 | latest version and sources: https://zhuo.nz/studies/kawasaki/sources.html
+# (c) 2026 ZHUO | CC BY 4.0 | credit: ZHUO https://zhuo.nz | https://creativecommons.org/licenses/by/4.0/
+support,x_m,y_m,z_m,down_max_kN,down_combination,uplift_max_kN,uplift_combination,sideways_max_kN,sideways_combination
 S1,0.00,-3.14,-0.00,195.9,ULS_WYn,13.4,EQU_WYp,39.5,ULS_WYn
 S2,0.00,0.00,0.00,214.4,ULS_WYp,7.0,EQU_WYn,38.7,ULS_WYp
 S3,5.38,-3.14,1.89,121.5,ULS_WYn,22.0,EQU_WYp,61.1,ULS_WYn

@@ -1,4 +1,14 @@
-﻿case,description,long_term_deflection_cm_no_beams,bending_pct_no_beams,long_term_deflection_cm_with_beams,bending_pct_with_beams
+﻿# ZHUO | Haus Gables | independent study | original design: Jennifer Bonner (MALL)
+# Early-stage reference only. Not independently reviewed. Not for construction or building consent.
+# To be verified by a qualified structural engineer before use on a real project.
+# Units: deflection in cm; bending in percent of ASSUMED capacity. Long-term deflection limit used for comparison: 3.34 cm.
+# Cases C and D are hypothetical and shown for comparison only.
+# A and B assume the upper-floor interior walls are tied to the floor and can carry tension; and that floor joints pass vertical force. Neither is verified.
+# Deflection leaves out CLT shear deformation; which adds roughly 12 percent (case D without beams: about 2.3 cm).
+# Not checked: rolling shear; concentrated loads; vibration.
+# Table version 2026-12-26 | latest version and sources: https://zhuo.nz/studies/haus-gables/sources.html
+# (c) 2026 ZHUO | CC BY 4.0 | credit: ZHUO https://zhuo.nz | https://creativecommons.org/licenses/by/4.0/
+case,description,long_term_deflection_cm_no_beams,bending_pct_no_beams,long_term_deflection_cm_with_beams,bending_pct_with_beams
 A,"Current model, floor edges fixed to walls",0.17,12,0.17,11
 B,Floor edges hinged,0.20,12,0.20,11
 C,"Upper-floor interior walls removed, edges fixed",0.93,28,0.92,27
